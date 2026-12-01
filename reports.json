@@ -2,13 +2,32 @@
   "lastUpdated": "2026-12-01",
   "reports": [
     {
+      "title": "Intel EMIB-T 良率「接近 0%」說法查證",
+      "slug": "INTC_EMIB-T_Yield_Check_2026",
+      "path": "INTC_EMIB-T_Yield_Check_2026.html",
+      "date": "2026-12-01",
+      "summary": "查證 X 帳號一再宣稱的「EMIB-T 零良率」。結論：載板良率確實很差、還不能量產，但公開證據都落在 20–60%，沒有任何可查來源支持「接近 0%」。資料截至 2026-12-01（台北時間）。",
+      "tags": ["半導體", "查證"],
+      "featured": true,
+      "cta": "閱讀查證報告",
+      "art": {
+        "file": "card-art/INTC_EMIB-T_Yield_Check_2026.svg",
+        "background": "#0a1418"
+      },
+      "stats": [
+        { "value": "不成立", "label": "「接近 0%」幾乎可以確定不成立", "tone": "teal", "mono": false },
+        { "value": "35–45%", "label": "業界載板良率，3Q26 至 9 月", "tone": "gold" },
+        { "value": "2028", "label": "聯發科風險在 v9，非 2027 年營收", "tone": "red" }
+      ]
+    },
+    {
       "title": "CoreWeave（CRWV）43 億美元 Meta 擔保貸款與財務體檢",
       "slug": "CRWV_Meta_Loan_Report_2026",
       "path": "CRWV_Meta_Loan_Report_2026.html",
       "date": "2026-12-01",
       "summary": "新貸款本身條件不差（SOFR+3.25%，預期投資等級），但 CoreWeave 母公司層級已是高槓桿、負自由現金流、利息遠超營業利益的狀態，債市正在定價違約風險。資料截至 2026-12-01（台北時間）。",
       "tags": ["公司財務", "信用風險"],
-      "featured": true,
+      "featured": false,
       "cta": "閱讀財務體檢",
       "art": {
         "file": "card-art/CRWV_Meta_Loan_Report_2026.svg",

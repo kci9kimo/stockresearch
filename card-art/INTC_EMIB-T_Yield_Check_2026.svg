@@ -1,0 +1,30 @@
+<svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+          <defs>
+            <radialGradient id="emibg1" cx="78%" cy="12%" r="82%"><stop offset="0" stop-color="#163445"/><stop offset="1" stop-color="#0a1418"/></radialGradient>
+            <linearGradient id="emibg2" x1="0" x2="1"><stop offset="0" stop-color="#47d1bd"/><stop offset="1" stop-color="#e9b35a"/></linearGradient>
+          </defs>
+          <rect width="600" height="400" fill="url(#emibg1)"/>
+          <g stroke="rgba(255,255,255,.06)"><path d="M0 100H600M0 200H600M0 300H600M150 0V400M300 0V400M450 0V400"/></g>
+          <text x="40" y="44" fill="rgba(255,255,255,.6)" font-family="JetBrains Mono,monospace" font-size="12" letter-spacing="2">EMIB-T · SUBSTRATE YIELD CHECK</text>
+          <g font-family="Noto Sans TC,sans-serif" font-size="13" fill="rgba(255,255,255,.75)">
+            <text x="40" y="96">揖斐電</text>
+            <rect x="150" y="82" width="275" height="16" rx="3" fill="#47d1bd"/>
+            <text x="434" y="95" font-family="JetBrains Mono,monospace" fill="#fff">50–60%</text>
+            <text x="40" y="136">業界平均</text>
+            <rect x="150" y="122" width="200" height="16" rx="3" fill="url(#emibg2)"/>
+            <text x="360" y="135" font-family="JetBrains Mono,monospace" fill="#fff">35–45%</text>
+            <text x="40" y="176">欣興</text>
+            <rect x="150" y="162" width="125" height="16" rx="3" fill="#e9b35a"/>
+            <text x="286" y="175" font-family="JetBrains Mono,monospace" fill="#fff">20–30%</text>
+            <text x="40" y="216" fill="#f0716a" font-weight="700">「接近 0%」</text>
+            <rect x="150" y="202" width="12" height="16" rx="3" fill="#f0716a"/>
+            <text x="174" y="215" font-family="JetBrains Mono,monospace" fill="#f0716a" font-weight="700">無公開證據</text>
+          </g>
+          <g font-family="JetBrains Mono,monospace" font-size="12" fill="rgba(255,255,255,.7)">
+            <text x="40" y="292">ASSEMBLY  90–98%</text>
+            <text x="280" y="292">MP THRESHOLD  ~90%</text>
+            <text x="40" y="322" fill="#47d1bd" font-weight="700">VERDICT  NOT NEAR 0%</text>
+            <text x="280" y="322">RAMP  STILL SLOW</text>
+          </g>
+          <text x="40" y="368" fill="rgba(255,255,255,.5)" font-family="Noto Sans TC,sans-serif" font-size="12">公開報數落在 20–60%，瓶頸在載板而非組裝</text>
+        </svg>
