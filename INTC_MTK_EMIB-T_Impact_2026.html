@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EMIB-T 對聯發科（2454）與 Intel（INTC）的意義</title>
-<meta name="description" content="聯發科「原本要用 EMIB-T、後來不能用」目前不成立：v9 仍以 EMIB-T 為主，只是良率落後、正準備台積電 CoWoS-L 備援。估算 Google TPU 產量、聯發科 2028 年 EPS、Intel 股價各受多大影響，以及市場在 EMIB-T 上押了多少。資料截至 2026-12-01（台北時間）。">
-<meta property="og:title" content="EMIB-T 對聯發科（2454）與 Intel（INTC）的意義">
-<meta property="og:description" content="聯發科「原本要用 EMIB-T、後來不能用」目前不成立：v9 仍以 EMIB-T 為主，只是良率落後、正準備台積電 CoWoS-L 備援。估算 Google TPU 產量、聯發科 2028 年 EPS、Intel 股價各受多大影響，以及市場在 EMIB-T 上押了多少。資料截至 2026-12-01（台北時間）。">
+<title>EMIB-T 只剩揖斐電供貨：對聯發科、Intel、欣興與揖斐電的影響</title>
+<meta name="description" content="前提假設：欣興的 EMIB-T 載板良率為 0，揖斐電實質上是唯一能出貨的載板供應商。在這個前提下，試算 2028 年 TPU v9 能做出多少顆、Google 怎麼補、聯發科 2028 年 EPS、Intel 下檔，以及欣興與揖斐電的股價意義。股價資料截至 2026-12-01（台北時間）。">
+<meta property="og:title" content="EMIB-T 只剩揖斐電供貨：對聯發科、Intel、欣興與揖斐電的影響">
+<meta property="og:description" content="前提假設：欣興的 EMIB-T 載板良率為 0，揖斐電實質上是唯一能出貨的載板供應商。在這個前提下，試算 2028 年 TPU v9 能做出多少顆、Google 怎麼補、聯發科 2028 年 EPS、Intel 下檔，以及欣興與揖斐電的股價意義。股價資料截至 2026-12-01（台北時間）。">
 <meta name="theme-color" content="#141413">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0f17'/%3E%3Cpath d='M12 44 L24 32 L33 38 L52 18' stroke='%23e9b35a' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='52' cy='18' r='5' fill='%2347d1bd'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -183,159 +183,129 @@
 </nav>
 <main>
 <header class="hero">
-  <div class="eyebrow">研究基準日：2026-12-01（台北時間）・繁體中文研究報告</div>
-  <h1>EMIB-T 對聯發科（2454）與 Intel（INTC）的意義</h1>
-  <p class="lede">聯發科「原本要用 EMIB-T、後來不能用」目前不成立：v9 仍以 EMIB-T 為主，只是良率落後、正準備台積電 CoWoS-L 備援。估算 Google TPU 產量、聯發科 2028 年 EPS、Intel 股價各受多大影響，以及市場在 EMIB-T 上押了多少。資料截至 2026-12-01（台北時間）。</p>
+  <div class="eyebrow">研究基準日：2026-12-01（台北時間）・情境分析・繁體中文研究報告</div>
+  <h1>EMIB-T 只剩揖斐電供貨：對聯發科、Intel、欣興與揖斐電的影響</h1>
+  <p class="lede">前提假設：欣興的 EMIB-T 載板良率為 0，揖斐電實質上是唯一能出貨的載板供應商。在這個前提下，試算 2028 年 TPU v9 能做出多少顆、Google 怎麼補、聯發科 2028 年 EPS、Intel 下檔，以及欣興與揖斐電的股價意義。股價資料截至 2026-12-01（台北時間）。</p>
   <div class="legend-tags" aria-label="內容標示說明">
     <span><span class="tag fact">事實</span>已公布的法說、報導或可查來源</span>
-    <span><span class="tag infer">推論</span>研究者根據證據的分析與判斷</span>
+    <span><span class="tag infer">推論</span>研究者根據前提與證據的分析與判斷</span>
     <span><span class="tag forecast">預測</span>機構或研究者對未來的估計</span>
   </div>
 </header>
 
 <section class="chapter" id="ch-1">
   <div class="ch-num">01</div>
-  <h2>結論</h2>
+  <h2>前提假設與結論</h2>
   
   
-  <div class="note"><strong>判斷：EMIB-T 出問題是真的，但它傷的是 2028 年，而且兩家公司受傷的程度都比股價曾經反映的小。</strong>
-  前提「聯發科原本用 EMIB-T、後來不能用」目前沒有被證實。比較準確的說法是：TPU v9 HumuFish 仍以 Intel EMIB-T 為主，載板良率落後（3Q26 約 35%），Google 已回頭找台積電評估 CoWoS-L 備援，可能部分轉單。2027 年聯發科的主力 TPU v8t 用台積電 CoWoS，不受影響。</div>
-  <div class="kpis">
-    <div class="kpi"><div class="q">聯發科 2028 EPS 悲觀衝擊</div><div class="n warn">−14%</div><div class="d">基本 280 元 → 悲觀 240 元 <span class="tag infer">推論</span></div></div>
-    <div class="kpi"><div class="q">聯發科 12/1 收盤</div><div class="n">4,160 元</div><div class="d">約為基本情境 15 倍本益比；11/20 低點 3,350 元接近悲觀情境</div></div>
-    <div class="kpi"><div class="q">Intel 距 6/30 高點</div><div class="n warn">−58%</div><div class="d">$142.35 → $59.20（11/30 美股收盤）；主因是 PC 與財測</div></div>
-    <div class="kpi"><div class="q">Intel 每股押在 Google EMIB-T</div><div class="n">$3–9</div><div class="d">約市值 5–16% <span class="tag infer">推論</span></div></div>
-  </div>
-  <ul>
-    <li>TPU 產量：2027 年幾乎不受影響；2028 年 v9 若延期，Google 會延長 v8t 出貨補算力，總顆數受傷有限，但世代升級延後。<span class="tag infer">推論</span></li>
-    <li>台積電產能不是瓶頸：100 萬顆 v9 改用 CoWoS-L 約需 2 萬片晶圓，約占 2028 年 CoWoS 名目產能 1%（依大摩比例推算）；真正的成本是重新設計與驗證時間。<span class="tag infer">推論</span></li>
-    <li>聯發科：v9 每 100 萬顆約值 2028 年 EPS 16–22 元。EMIB-T 失敗的淨衝擊估 EPS −14%，股價含本益比壓縮約 −14% 至 −26%。<span class="tag infer">推論</span></li>
-    <li>Intel：10 月以來的下跌主要來自 PC 需求與第四季財測。若 Google 確定不用 EMIB-T，估計再跌 4–10%；若正式宣布採用，可能有類似幅度反彈。<span class="tag infer">推論</span></li>
-  </ul>
-
+<div class="note info"><strong>本報告的前提假設：欣興 EMIB-T 載板良率為 0，揖斐電是唯一能出貨的 EMIB-T 載板供應商，良率採 KeyBanc 10/15 報的 50–60%。</strong>
+這是分析前提，不是引用來源的說法。公開報數方面，KeyBanc 10/15 報欣興 20–30%；新光電氣也是供應商之一，但沒有公開良率，本報告視為 2028 年貢獻有限。以下所有試算都建立在這個前提上。</div>
+<div class="kpis">
+ <div class="kpi"><div class="q">2028 年 v9 可出貨（基本）</div><div class="n warn">150 萬顆</div><div class="d">揖斐電 80–130 萬＋CoWoS-L 30–70 萬；原規劃 300 萬 <span class="tag infer">推論</span></div></div>
+ <div class="kpi"><div class="q">聯發科 2028 EPS（基本）</div><div class="n">265 元</div><div class="d">原基本 280 元；區間 240–275 元 <span class="tag infer">推論</span></div></div>
+ <div class="kpi"><div class="q">Intel 估計再跌幅度</div><div class="n warn">−3%～−10%</div><div class="d">主情境；問題在載板商，不是 Intel 製程 <span class="tag infer">推論</span></div></div>
+ <div class="kpi"><div class="q">欣興估計衝擊</div><div class="n warn">−5%～−15%</div><div class="d">敘事傷大於財務傷；12/1 收 781 元漲停 <span class="tag infer">推論</span></div></div>
+</div><ul><li>供給：原規劃 2028 年 EMIB-T 約 250 萬顆（大摩 9/29）。只剩揖斐電時，全年產能約 100–165 萬顆，扣掉 1H28 爬坡，2028 年實際約 80–130 萬顆。<span class="tag infer">推論</span></li><li>Google 的應對：加大 CoWoS-L 版本（多 3 層光罩、重新 tape-out），v9 部分批次延 2–3 季，並延長 v8t 出貨補算力。台積電產能不是瓶頸。<span class="tag infer">推論</span></li><li>聯發科：2028 年 EPS 從原基本 280 元降到約 265 元（−5%），機率加權股價約 3,880 元，比 12/1 收盤低約 7%。傷的是時間，不是訂單。<span class="tag infer">推論</span></li><li>Intel：EMIB-T 押注價值從每股 3–9 美元降到約 1.4–6.6 美元；問題出在載板商，Intel 製程沒被否定，但最大風險轉向 v10 的封裝選擇。<span class="tag infer">推論</span></li><li>欣興：EMIB-T 專屬設備估僅約 8–11 億元，且有客戶獲利保障，財務衝擊小；但「先進封裝護城河」敘事受傷。揖斐電成為唯一供應商，有定價權，但 2029 年前產能加不上去。<span class="tag infer">推論</span></li></ul>
 </section>
 
 <section class="chapter" id="ch-2">
   <div class="ch-num">02</div>
-  <h2>前提查證：聯發科是不是「不能用 EMIB-T 了」</h2>
+  <h2>載板供給試算：只剩揖斐電</h2>
   
-  <div class="table-wrap"><table><thead><tr><th>說法</th><th>狀態</th><th>證據</th></tr></thead><tbody><tr><td>聯發科第二代 ASIC（TPU v9 HumuFish）原本規劃用 Intel EMIB-T</td><td><span class="lvl ok">已確認（公司間接承認）</span></td><td>蔡力行 10/30 法說稱第二代 ASIC 採「美國 IDM 的先進封裝」並列最高優先；SemiAnalysis 7 月首報；TrendForce 10/22：HumuFish 100% EMIB-T</td></tr><tr><td>EMIB-T 良率未達預期</td><td><span class="lvl ok">已確認</span></td><td>載板 3Q26 約 35%，低於年底 50% 目標（TrendForce 10/22）；揖斐電社長說「相當有挑戰」（10/30）</td></tr><tr><td>Google 實測良率未達預期，回頭找台積電</td><td><span class="lvl m">單一來源報導</span></td><td>MoneyDJ 11/20 引供應鏈；ChosunBiz 11/25 轉述；Google、Intel、聯發科都未證實</td></tr><tr><td>已經改用台積電，不用 EMIB-T 了</td><td><span class="lvl h">未證實，反證較多</span></td><td>Economy Tribune 11/27：Google 從 v9 起導入 EMIB-T；美系外資 11/26：聯發科已完成多次測試晶片、距量產約一年；蔡力行：1Q28 量產不變</td></tr><tr><td>改成 EMIB-T 加 CoWoS-L 雙軌</td><td><span class="lvl m">可能性最高</span></td><td>大摩 9/29：v9 2028 年 300 萬顆，EMIB-T 250 萬、CoWoS-L 50 萬；TrendForce 11/6 稱聯發科走 CoWoS 與 EMIB 雙軌</td></tr><tr><td>聯發科挖角 Intel 封裝主管，代表 EMIB-T 失敗</td><td><span class="lvl m">過度解讀</span></td><td>Navid Shahriari 11/9 到任資深副總，管良率與封裝，任務之一是深化與台積電合作；更像同時押兩邊</td></tr><tr><td>台積電 10/15 暗示接手</td><td><span class="lvl ok">已確認（原話）</span></td><td>魏哲家：首要是確保客戶產品上市，「我想這個暗示已經很足夠了」</td></tr></tbody></table></div>
-  <p>判斷：前提要改寫成「EMIB-T 良率落後，Google 和聯發科正準備台積電備援，部分 v9 可能轉 CoWoS-L」。完全放棄 EMIB-T 目前沒有任何可查證的來源。v10 封裝也還沒定案（美系外資 11/26）。<span class="tag infer">推論</span></p>
-  <p>另一個常被混在一起的延期原因，是 Google 自己設計的 Core A。廣發 11/3 降評時明說，即使 EMIB 載板良率符合預期，Core A 設計問題也會讓 v9 出貨延到 1Q28。所以 v9 延期不全是 EMIB-T 的錯。<span class="tag fact">事實</span></p>
-
+  <div class="table-wrap"><table><thead><tr><th>步驟</th><th>數字</th><th>來源或性質</th></tr></thead><tbody><tr><td>原規劃 2028 年 v9 需求</td><td>300 萬顆</td><td>大摩 9/29</td></tr><tr><td>原規劃 EMIB-T 載板供給</td><td>250 萬顆（另說 200 萬顆，約 4–4.5 萬片晶圓當量）</td><td>大摩 9/29</td></tr><tr><td>揖斐電占 EMIB-T 規劃產能</td><td>40–55%</td><td><span class="lvl m">研究者假設</span>（無公開份額）</td></tr><tr><td>良率係數</td><td>1.0–1.2</td><td><span class="lvl m">研究者假設</span>：揖斐電 50–60%（KeyBanc）對比原規劃 50%</td></tr><tr><td>揖斐電全年產能換算</td><td>100–165 萬顆</td><td><span class="lvl m">研究者估計</span></td></tr><tr><td>1H28 爬坡係數</td><td>0.8</td><td><span class="lvl m">研究者假設</span></td></tr><tr><td>2028 年揖斐電實際可供</td><td>80–130 萬顆</td><td><span class="lvl m">研究者估計</span></td></tr><tr><td>CoWoS-L 補量（3Q–4Q28 起）</td><td>30–70 萬顆</td><td><span class="lvl m">研究者估計</span></td></tr><tr><td>2028 年 v9 合計</td><td>110–200 萬顆，中位 150 萬顆</td><td><span class="lvl m">研究者估計</span></td></tr></tbody></table></div><div class="formula">揖斐電 2028 供給 ≈ 250 萬 × 份額 40–55% × 良率係數 1.0–1.2 × 爬坡 0.8 ≈ 80–130 萬顆</div>
+<figure class="fig"><div class="fig-title">2028 年 v9：原規劃 vs 本前提（萬顆）</div><div class="bars"><div class="bar-row"><div class="bar-label">原規劃需求（大摩）</div><div class="bar-track"><div class="bar-fill" style="width:100.0%"></div></div><div class="bar-val">300 萬</div></div><div class="bar-row"><div class="bar-label">原規劃 EMIB-T 供給</div><div class="bar-track"><div class="bar-fill" style="width:83.3%"></div></div><div class="bar-val">250 萬</div></div><div class="bar-row"><div class="bar-label">前提下 v9 合計（中位）</div><div class="bar-track"><div class="bar-fill hl" style="width:50.0%"></div></div><div class="bar-val">150 萬</div></div><div class="bar-row"><div class="bar-label">前提下揖斐電可供（中位）</div><div class="bar-track"><div class="bar-fill" style="width:35.0%"></div></div><div class="bar-val">80–130 萬</div></div><div class="bar-row"><div class="bar-label">CoWoS-L 補量（中位）</div><div class="bar-track"><div class="bar-fill" style="width:16.7%"></div></div><div class="bar-val">30–70 萬</div></div></div><div class="fig-source">前三列以下為研究者估計。</div></figure>
+<p>為什麼短期補不回來：EMIB-T 載板每片只能切約 4 顆、交期約 48–52 週（ToAlpha 10/16 引產業研究）。揖斐電 Cell 6（蒲廠）一半多給 EMIB-T、正在爬坡，追加的 1,500 億日圓 EMIB-T 投資 2029 年起才分階段投產；社長也說 EMIB-T 需求已超過產能，客戶自己的 CPU 也在搶同一批產能（揖斐電 10/30 法說）。<span class="tag fact">事實</span></p>
 </section>
 
 <section class="chapter" id="ch-3">
   <div class="ch-num">03</div>
-  <h2>Google TPU 產量會受什麼影響</h2>
+  <h2>Google 的應對與 TPU 產量</h2>
   
-  <div class="table-wrap"><table><thead><tr><th>世代</th><th>設計</th><th>封裝</th><th>量產時程</th><th>受 EMIB-T 影響</th></tr></thead><tbody><tr><td>v8i Sunfish</td><td>博通</td><td>CoWoS-L</td><td>4Q26</td><td><span class="lvl ok">無</span></td></tr><tr><td>v8t Zebrafish</td><td>Google＋聯發科</td><td>CoWoS-S</td><td>4Q26 起，2027 年約 350 萬顆</td><td><span class="lvl ok">無；v9 延期時延長出貨</span></td></tr><tr><td>v9 WhaleFish</td><td>博通</td><td>CoWoS-L</td><td>2H27</td><td><span class="lvl ok">無；可能小幅受惠</span></td></tr><tr><td>v9 HumuFish</td><td>Google＋聯發科</td><td>EMIB-T</td><td>1Q–1H28；KeyBanc 估 2Q28</td><td><span class="lvl h">直接受影響</span></td></tr><tr><td>v9 TriggerFish</td><td>聯發科</td><td>EMIB-T</td><td>2H28 以後</td><td><span class="lvl h">直接受影響</span></td></tr><tr><td>v10 Icefish／Quillfish</td><td>未定</td><td>EMIB-T 或 CoWoS，未定案</td><td>4Q28–2029</td><td><span class="lvl m">封裝與份額都未定</span></td></tr></tbody></table></div><p class="muted small">來源：TrendForce 10/22、股溜 10/9、工商時報 11/23、Economy Tribune 11/27。WhaleFish 的封裝與時程各家說法不一，股溜寫 1Q28、CoWoS-S／SoIC。</p>
-  <figure class="fig"><div class="fig-title">TPU 出貨估計（萬顆）</div><p class="fig-take">2027 年總量與 2028 年 v9 單一世代是不同口徑，只看量級。</p><div class="bars"><div class="bar-row"><div class="bar-label">2027 總量（大摩）</div><div class="bar-track"><div class="bar-fill" style="width:82.4%"></div></div><div class="bar-val">735–750 萬</div></div><div class="bar-row"><div class="bar-label">2027 總量（廣發）</div><div class="bar-track"><div class="bar-fill" style="width:98.2%"></div></div><div class="bar-val">884 萬</div></div><div class="bar-row"><div class="bar-label">2027 總量（瑞銀）</div><div class="bar-track"><div class="bar-fill" style="width:100.0%"></div></div><div class="bar-val">900 萬</div></div><div class="bar-row"><div class="bar-label">2028 v9 需求（大摩）</div><div class="bar-track"><div class="bar-fill" style="width:33.3%"></div></div><div class="bar-val">300 萬</div></div><div class="bar-row"><div class="bar-label">2028 v9（廣發）</div><div class="bar-track"><div class="bar-fill hl" style="width:25.6%"></div></div><div class="bar-val">230 萬</div></div></div><div class="fig-source">股溜 10/9 整理、工商時報 9/29（大摩）、旺得富 11/3（廣發）。</div></figure>
-  <div class="prop-list">
-   <div class="card"><h4>2027 年</h4>TPU 主力是 v8（CoWoS），跟 EMIB-T 無關。郭明錤稱 v8i 2027 年可能少約 100 萬顆，v8t 可望增加；法人仍維持 v8t 350 萬顆、聯發科 160 億美元（工商時報 11/23）。</div>
-   <div class="card"><h4>2028 年 v9</h4>大摩估需求 300 萬顆，EMIB-T 載板只夠約 200–250 萬顆，缺口靠 CoWoS-L 補約 50 萬顆。廣發和財報狗已下修到 HumuFish 190 萬、TriggerFish 40 萬，並上調 v8t。</div>
-   <div class="card"><h4>台積電產能夠不夠</h4>CoWoS 月產能 2027 年底約 18 萬片、2028 年底約 22 萬片（經濟日報 6/9）；野村估 2028 年名目 260 萬片、實際約 234 萬片。依大摩「200 萬顆約 4–4.5 萬片」的比例，100 萬顆 v9 約 2 萬片，約 1% 產能（研究者推算）。</div>
-   <div class="card"><h4>改封裝要付的代價</h4>CoWoS-L 版本要多 3 層光罩、重新 tape-out，成本較高，但 Google 願意為雙供應來源付費（大摩 9/29）。研究者估計整顆改走 CoWoS-L 會讓該批出貨延 2–3 季。</div>
-   <div class="card"><h4>博通 vs 聯發科</h4>v9 延期時 Google 多靠 v8t（聯發科）和 WhaleFish（博通）補算力，短期兩邊都不太傷。真正的份額之爭在 v10：財報狗模型把 Merope 給博通、Icefish 給聯發科；Economy Tribune 稱聯發科是 v10 HBM5 base die 與 SerDes 的熱門人選。</div>
-  </div>
-
+  <div class="table-wrap"><table><thead><tr><th>應對</th><th>做法</th><th>代價</th><th>時程</th></tr></thead><tbody><tr><td>加大 CoWoS-L</td><td>HumuFish 出 CoWoS-L 版本</td><td>多 3 層光罩、重新 tape-out，成本高於 EMIB-T，但 Google 願付（大摩 9/29）</td><td>研究者估計延 2–3 季，3Q–4Q28 出貨</td></tr><tr><td>延長 v8t</td><td>Zebrafish（CoWoS-S）多出一段時間</td><td>效能升級延後；聯發科仍有營收</td><td>2028 年全年</td></tr><tr><td>v9 WhaleFish</td><td>博通版本照走 CoWoS-L</td><td>無</td><td>2H27（TrendForce 10/22）</td></tr><tr><td>TriggerFish</td><td>原本也走 EMIB-T</td><td>更可能延後或改封裝</td><td>原訂 2H28 以後</td></tr><tr><td>v10</td><td>封裝尚未定案（美系外資 11/26）</td><td>前提下改走 CoWoS 的機率上升</td><td>4Q28–2029</td></tr></tbody></table></div><div class="prop-list"><div class="card"><h4>台積電產能</h4>CoWoS 月產能 2027 年底約 18 萬片、2028 年底約 22 萬片（經濟日報 6/9）；野村估 2028 年名目 260 萬片。依大摩比例，100 萬顆 v9 約 2 萬片，約 1% 產能（研究者推算）。瓶頸是設計時間，不是產能。</div><div class="card"><h4>TPU 總量</h4>2027 年 TPU 主力是 v8（CoWoS），不受影響，v8t 約 350 萬顆（工商時報 11/23）。2028 年 v9 從 300 萬降到約 150 萬，缺口大部分由 v8t 延長補，總顆數受傷有限，但算力升級延後。</div><div class="card"><h4>博通 vs 聯發科</h4>v9 期間博通的 WhaleFish 和 v8i 不受影響，相對受惠。聯發科的 v9 和 v8t 都還是它的單，損失主要是時間與單價。真正的份額之爭在 v10。</div></div>
 </section>
 
 <section class="chapter" id="ch-4">
   <div class="ch-num">04</div>
-  <h2>聯發科：營收與 EPS 情境</h2>
+  <h2>聯發科：2028 年 EPS 情境</h2>
   
-  <p>公司目標：2026 年資料中心 ASIC 約 25 億美元（4Q26 單季），2027 年約 160 億美元、市占約 20%；第二代 ASIC 1Q28 量產；2028 年不給數字，只說會延續 2027 年的強勁成長（10/30 法說）。<span class="tag fact">事實</span></p><div class="table-wrap"><table><thead><tr><th>券商</th><th>日期</th><th>評等</th><th class="num">目標價</th><th class="num">2027 EPS</th><th class="num">2028 EPS</th><th>EMIB-T 看法</th></tr></thead><tbody><tr><td>瑞銀</td><td>11/16</td><td>買進</td><td class="num">7,300</td><td class="num">—</td><td class="num">—</td><td>歐系外資估 2028–29 年 TPU 相關營收 440 億、530 億美元，目標價同為 7,300 元，應為瑞銀</td></tr><tr><td>高盛</td><td>11/16</td><td>買進</td><td class="num">7,100</td><td class="num">—</td><td class="num">—</td><td>上調 2026–2028 預估</td></tr><tr><td>花旗</td><td>11/28</td><td>買進</td><td class="num">6,800</td><td class="num">—</td><td class="num">—</td><td>以 2027–28 平均 EPS 29 倍估值，隱含平均約 234 元</td></tr><tr><td>美系外資</td><td>11/2</td><td>買進</td><td class="num">6,200</td><td class="num">168.93</td><td class="num">404.32</td><td>2028 年資料中心營收 530 億美元</td></tr><tr><td>大摩</td><td>11/28</td><td>優於大盤</td><td class="num">6,188</td><td class="num">—</td><td class="num">—</td><td>對良率與產出有信心；v9 300 萬顆、CoWoS-L 補 50 萬</td></tr><tr><td>野村</td><td>11/16、11/30</td><td>買進</td><td class="num">5,800</td><td class="num">—</td><td class="num">—</td><td>對 EMIB-T 執行審慎，仍是首選；EMIB-T 列 2028 年風險</td></tr><tr><td>廣發</td><td>11/3</td><td><span class="warn">持有（降評）</span></td><td class="num">4,380</td><td class="num">上調</td><td class="num"><span class="warn">258（原 375）</span></td><td>Core A 設計延誤才是主因；HumuFish 190 萬、TriggerFish 40 萬</td></tr></tbody></table></div><p class="muted small">「—」代表公開報導沒有寫出該數字。FactSet 12/1：27 位分析師 2026 年 EPS 中位數 73.43 元，目標價中位數 6,000 元。</p>
-  <h3>2028 年情境（可切換本益比）</h3>
-  <div class="seg no-print" role="group" aria-label="本益比">
-    <button type="button" class="filter-btn pe-btn" data-pe="12" aria-pressed="false">12 倍</button>
-    <button type="button" class="filter-btn pe-btn" data-pe="15" aria-pressed="true">15 倍</button>
-    <button type="button" class="filter-btn pe-btn" data-pe="18" aria-pressed="false">18 倍</button>
-  </div>
-  <div class="table-wrap"><table><thead><tr><th>情境</th><th>機率</th><th>2028 v9 顆數</th><th class="num">2028 EPS</th><th class="num">隱含股價</th><th class="num">對 4,160 元</th><th>劇情</th></tr></thead><tbody>
-   <tr data-eps="404"><td>樂觀</td><td>25%</td><td>300 萬顆</td><td class="num">404 元</td><td class="num px"></td><td class="num dx"></td><td>EMIB-T 2027 年中達 50% 以上，CoWoS-L 補約 50 萬顆，1Q28 如期量產（EPS 取美系外資；顆數取大摩）</td></tr>
-   <tr data-eps="280"><td>基本</td><td>50%</td><td>230 萬顆</td><td class="num">280 元</td><td class="num px"></td><td class="num dx"></td><td>良率爬得慢，HumuFish 1Q–2Q28 量產，Google 延長 v8t 補量（EPS 為研究者估計，介於廣發 258 與花旗隱含約 300 元）</td></tr>
-   <tr data-eps="240"><td>悲觀</td><td>25%</td><td>100 萬顆</td><td class="num">240 元</td><td class="num px"></td><td class="num dx"></td><td>2027 年中載板仍低於 50%，HumuFish 部分改走 CoWoS-L、重新設計，量產延到 2H28（研究者估計）</td></tr>
-  </tbody></table></div>
-  <figure class="fig"><div class="fig-title">2028 年 EPS：情境與廣發</div><div class="bars"><div class="bar-row"><div class="bar-label">樂觀（美系外資）</div><div class="bar-track"><div class="bar-fill" style="width:100.0%"></div></div><div class="bar-val">404 元</div></div><div class="bar-row"><div class="bar-label">基本（研究者估計）</div><div class="bar-track"><div class="bar-fill hl" style="width:69.3%"></div></div><div class="bar-val">280 元</div></div><div class="bar-row"><div class="bar-label">廣發 11/3</div><div class="bar-track"><div class="bar-fill" style="width:63.9%"></div></div><div class="bar-val">258 元</div></div><div class="bar-row"><div class="bar-label">悲觀（研究者估計）</div><div class="bar-track"><div class="bar-fill" style="width:59.4%"></div></div><div class="bar-val">240 元</div></div></div></figure>
-  <p>機率與基本、悲觀 EPS 是研究者估計。以 25/50/25 機率、樂觀 15–18 倍、基本 14–16 倍、悲觀 12–14 倍的中點加權，約 4,550 元，不是目標價。<span class="tag infer">推論</span></p>
-  <div class="formula">每 100 萬顆 v9 的 EPS ≈ 4,500–5,000 美元/顆 × 100 萬 × 32.943 × 營業利益率 20–25% × (1 − 15%) ÷ 16.05 億股 ≈ 16–22 元</div>
-  <p>參考 2027 年 350 萬顆 v8t 對應 160 億美元，每顆約 4,600 美元。重點：樂觀和悲觀相差 160 多元 EPS，但只有約 30–40 元來自 v9 顆數，其餘來自第二家客戶、v8t 量、毛利率和採購責任分工。EMIB-T 是 2028 年的重要變數，但不是唯一變數。<span class="tag infer">推論</span></p>
-
+  <p>公司目標：2027 年資料中心 ASIC 約 160 億美元、市占約 20%；第二代 ASIC 1Q28 量產（10/30 法說）。<span class="tag fact">事實</span> 原基本情境 2028 年 EPS 280 元、v9 230 萬顆，以下在前提下重新定錨。</p>
+<div class="formula">2028 EPS ≈ 280 − 每百萬顆 16–22 元 × (230 萬 − v9 顆數) ＋ v8t 延長補回 − 重設計與庫存成本</div>
+<div class="seg no-print" role="group" aria-label="本益比">
+ <button type="button" class="filter-btn pe-btn" data-pe="12" aria-pressed="false">12 倍</button>
+ <button type="button" class="filter-btn pe-btn" data-pe="15" aria-pressed="true">15 倍</button>
+ <button type="button" class="filter-btn pe-btn" data-pe="18" aria-pressed="false">18 倍</button>
+</div>
+<div class="table-wrap"><table><thead><tr><th>情境</th><th>機率</th><th>2028 v9</th><th class="num">2028 EPS</th><th class="num">隱含股價</th><th class="num">對 4,160 元</th><th>劇情</th></tr></thead><tbody>
+ <tr data-eps="275"><td>較佳</td><td>25%</td><td>200 萬顆</td><td class="num">275 元</td><td class="num px"></td><td class="num dx"></td><td>揖斐電良率 60% 以上並挪部分 CPU 產能，CoWoS-L 版 3Q28 接上；v8t 小幅延長</td></tr>
+ <tr data-eps="265"><td>基本</td><td>50%</td><td>150 萬顆</td><td class="num">265 元</td><td class="num px"></td><td class="num dx"></td><td>揖斐電供約 80–130 萬顆，CoWoS-L 4Q28 補約 40–50 萬顆，v8t 多出約 50 萬顆</td></tr>
+ <tr data-eps="250"><td>悲觀</td><td>20%</td><td>110 萬顆</td><td class="num">250 元</td><td class="num px"></td><td class="num dx"></td><td>揖斐電僅約 80 萬顆，CoWoS-L 只補約 30 萬，HumuFish 量產延到 3Q28，庫存與重設計成本較高</td></tr>
+ <tr data-eps="240"><td>嚴重</td><td>5%</td><td>50 萬顆</td><td class="num">240 元</td><td class="num px"></td><td class="num dx"></td><td>揖斐電也延期，v9 主力移到 2029 年，2028 年靠 v8t 撐</td></tr>
+</tbody></table></div>
+<figure class="fig"><div class="fig-title">2028 年 EPS（元）</div><div class="bars"><div class="bar-row"><div class="bar-label">原基本情境</div><div class="bar-track"><div class="bar-fill" style="width:100.0%"></div></div><div class="bar-val">280</div></div><div class="bar-row"><div class="bar-label">較佳</div><div class="bar-track"><div class="bar-fill" style="width:98.2%"></div></div><div class="bar-val">275</div></div><div class="bar-row"><div class="bar-label">基本</div><div class="bar-track"><div class="bar-fill hl" style="width:94.6%"></div></div><div class="bar-val">265</div></div><div class="bar-row"><div class="bar-label">廣發 11/3</div><div class="bar-track"><div class="bar-fill" style="width:92.1%"></div></div><div class="bar-val">258</div></div><div class="bar-row"><div class="bar-label">悲觀</div><div class="bar-track"><div class="bar-fill" style="width:89.3%"></div></div><div class="bar-val">250</div></div><div class="bar-row"><div class="bar-label">嚴重</div><div class="bar-track"><div class="bar-fill" style="width:85.7%"></div></div><div class="bar-val">240</div></div></div></figure>
+<p>機率、EPS 與隱含股價都是研究者估計。以較佳 16 倍、基本 15 倍、悲觀 13 倍、嚴重 12 倍加權，約 3,880 元，比 12/1 收盤 4,160 元低約 7%，不是目標價。<span class="tag infer">推論</span></p>
+<p>敏感度：每 100 萬顆 v9 約 16–22 元，假設每顆 4,500–5,000 美元、營業利益率 20–25%、稅率 15%、匯率 32.943、股數 16.05 億股。若改用 ToAlpha 10/16 的每顆 11,500–15,000 美元、營業利益率 12–15%，敏感度升到每百萬顆約 24–39 元，基本情境 EPS 會再低約 5–15 元。<span class="tag infer">推論</span></p>
+<p>券商現況（尚未反映本前提）：美系外資 2028 EPS 404.32 元（11/2）；廣發 258 元（11/3，理由是 Core A 延誤）；花旗以 2027–28 平均 EPS 29 倍給 6,800 元（11/28）；FactSet 目標價中位數 6,000 元（12/1）。<span class="tag fact">事實</span></p>
 </section>
 
 <section class="chapter" id="ch-5">
   <div class="ch-num">05</div>
   <h2>聯發科股價已經反映多少</h2>
   
-  <figure class="fig"><div class="fig-title">券商目標價與 12/1 收盤（元）</div><div class="bars"><div class="bar-row"><div class="bar-label">瑞銀</div><div class="bar-track"><div class="bar-fill" style="width:100.0%"></div></div><div class="bar-val">7,300</div></div><div class="bar-row"><div class="bar-label">高盛</div><div class="bar-track"><div class="bar-fill" style="width:97.3%"></div></div><div class="bar-val">7,100</div></div><div class="bar-row"><div class="bar-label">花旗</div><div class="bar-track"><div class="bar-fill" style="width:93.2%"></div></div><div class="bar-val">6,800</div></div><div class="bar-row"><div class="bar-label">美系外資</div><div class="bar-track"><div class="bar-fill" style="width:84.9%"></div></div><div class="bar-val">6,200</div></div><div class="bar-row"><div class="bar-label">大摩</div><div class="bar-track"><div class="bar-fill" style="width:84.8%"></div></div><div class="bar-val">6,188</div></div><div class="bar-row"><div class="bar-label">野村</div><div class="bar-track"><div class="bar-fill" style="width:79.5%"></div></div><div class="bar-val">5,800</div></div><div class="bar-row"><div class="bar-label">大和</div><div class="bar-track"><div class="bar-fill" style="width:75.3%"></div></div><div class="bar-val">5,500</div></div><div class="bar-row"><div class="bar-label">廣發</div><div class="bar-track"><div class="bar-fill" style="width:60.0%"></div></div><div class="bar-val">4,380</div></div><div class="bar-row"><div class="bar-label">12/1 收盤</div><div class="bar-track"><div class="bar-fill hl" style="width:57.0%"></div></div><div class="bar-val">4,160</div></div></div><div class="fig-source">ToAlpha 整理、旺得富 11/3、FTNN 12/1。</div></figure><div class="table-wrap"><table><thead><tr><th>時間</th><th class="num">股價</th><th>說明</th></tr></thead><tbody><tr><td>9/22</td><td class="num">5,480 元</td><td>盤中高點</td></tr><tr><td>11/3</td><td class="num">3,860 元</td><td>盤中，廣發降評當天</td></tr><tr><td>11/20</td><td class="num">3,350 元</td><td>盤中低點，MoneyDJ 報導當天</td></tr><tr><td>11/27</td><td class="num">3,680 元</td><td>收盤</td></tr><tr><td>11/30</td><td class="num">3,995 元</td><td>收盤</td></tr><tr><td>12/1</td><td class="num">4,160 元</td><td>收盤，+4.13%</td></tr></tbody></table></div>
-  <ul>
-   <li>最大跌幅：5,480 → 3,350 元，−38.9%；12/1 回到 4,160 元，距高點仍 −24%，距低點 +24%。<span class="tag fact">事實</span></li>
-   <li>市值約 6.68 兆元（約 2,030 億美元，12/1 收盤 × 16.05 億股）。<span class="tag fact">事實</span></li>
-   <li>本益比：近四季 66.9 倍（ToAlpha）；2027 年約 25 倍（EPS 160–169 元）；2028 年 10–16 倍（EPS 258–404 元）。</li>
-   <li>解讀：11/20 低點 3,350 元大致等於悲觀情境（240 元 × 12–14 倍 = 2,880–3,360 元），市場當時在定價 v9 大幅延期。現在 4,160 元約為基本情境 15 倍，已不再反映最壞情況，但也還沒反映樂觀情境。<span class="tag infer">推論</span></li>
-  </ul>
-
+  <div class="table-wrap"><table><thead><tr><th>時間</th><th class="num">股價</th><th>說明</th></tr></thead><tbody><tr><td>9/22</td><td class="num">5,480 元</td><td>盤中高點</td></tr><tr><td>11/3</td><td class="num">3,860 元</td><td>盤中，廣發降評當天</td></tr><tr><td>11/20</td><td class="num">3,350 元</td><td>盤中低點，MoneyDJ 報導當天</td></tr><tr><td>11/27</td><td class="num">3,680 元</td><td>收盤</td></tr><tr><td>11/30</td><td class="num">3,995 元</td><td>收盤</td></tr><tr><td>12/1</td><td class="num">4,160 元</td><td>收盤，+4.13%</td></tr></tbody></table></div><ul><li>高點到低點 −38.9%；12/1 收 4,160 元，市值約 6.68 兆元（工商時報 11/23、FTNN 12/1）。<span class="tag fact">事實</span></li><li>12/1 的漲勢顯示市場沒有在定價本前提。前提下的基本情境（265 元 × 15 倍）約 3,975 元，比現價低約 4%；悲觀情境約 3,250 元，接近 11/20 低點。<span class="tag infer">推論</span></li><li>2027 年本益比約 25 倍（EPS 160–169 元），2027 年營收不受本前提影響，下檔有 2027 年獲利撐著。</li></ul>
 </section>
 
 <section class="chapter" id="ch-6">
   <div class="ch-num">06</div>
-  <h2>Intel：已經跌了多少、為什麼跌</h2>
+  <h2>Intel：影響與下檔</h2>
   
-  <figure class="fig"><div class="fig-title">INTC 股價（美元，收盤）</div><p class="fig-take">大跌發生在 10/30 財測，不是 EMIB-T 新聞。</p><div class="bars"><div class="bar-row"><div class="bar-label">6/30 高點</div><div class="bar-track"><div class="bar-fill" style="width:100.0%"></div></div><div class="bar-val">142.35</div></div><div class="bar-row"><div class="bar-label">9/30</div><div class="bar-track"><div class="bar-fill" style="width:84.5%"></div></div><div class="bar-val">120.23</div></div><div class="bar-row"><div class="bar-label">10/29（財報前）</div><div class="bar-track"><div class="bar-fill" style="width:64.7%"></div></div><div class="bar-val">92.07</div></div><div class="bar-row"><div class="bar-label">11/13</div><div class="bar-track"><div class="bar-fill" style="width:41.9%"></div></div><div class="bar-val">59.66</div></div><div class="bar-row"><div class="bar-label">11/20（MoneyDJ 報導日）</div><div class="bar-track"><div class="bar-fill hl" style="width:36.0%"></div></div><div class="bar-val">51.28</div></div><div class="bar-row"><div class="bar-label">11/30</div><div class="bar-track"><div class="bar-fill" style="width:41.6%"></div></div><div class="bar-val">59.20</div></div></div><div class="fig-source">exa、Yahoo Finance、路透。</div></figure><div class="table-wrap"><table><thead><tr><th>日期</th><th>事件</th><th>股價變動</th><th>跟 EMIB-T 的關係</th></tr></thead><tbody><tr><td>10/30</td><td>第四季財測低於預期 10–20 億美元，PC 需求崩、記憶體短缺</td><td><span class="warn">−28.6%，市值少約 1,400 億美元</span></td><td>無關；10 月全月 −45%，FactSet 紀錄最差月份</td></tr><tr><td>11/2</td><td>延續財報賣壓</td><td><span class="warn">−8%</span></td><td>無關</td></tr><tr><td>11/12</td><td>美銀目標價 100 → 80 美元</td><td>—</td><td>理由之一：外部代工客戶進展不足</td></tr><tr><td>11/18</td><td>首家 18A-P 外部客戶；微軟 Azure 採用 EMIB</td><td>—</td><td>微軟用的是 EMIB，不是 EMIB-T</td></tr><tr><td>11/20</td><td>MoneyDJ：Google 實測 EMIB-T 未達預期、找台積電</td><td><span class="warn">−8.0%，收 51.28</span></td><td>直接相關，但同日美股大跌，無法分離</td></tr><tr><td>11/24–25</td><td>晶片股回檔；18A 良率傳聞；Dell、HP 財報差</td><td><span class="warn">−8.1%、盤中再 −5.8%</span></td><td>無關</td></tr><tr><td>11/27</td><td>Economy Tribune：Google 從 v9 起用 EMIB-T</td><td>+5.4%</td><td>直接相關，但同日晶片股普漲</td></tr></tbody></table></div>
-  <div class="prop-list">
-   <div class="card"><h4>跌幅</h4>距 6/30 高點 142.35 美元 −58.4%；距 9/30 −50.8%；但 2026 年仍上漲約六成（路透 11/15）。52 週低點 34.95 美元。<span class="tag fact">事實</span></div>
-   <div class="card"><h4>估值</h4>市值 3,147 億美元、企業價值 3,105 億美元（11/30）。2027 年共識 EPS 1.79 美元，本益比約 33 倍；以 KeyBanc 2027 年營收預估 836 億美元計，EV/營收約 3.7 倍。</div>
-   <div class="card"><h4>代工現況</h4>Q3 外部代工營收 4.11 億美元，增加部分主要來自一次性客戶專案；代工營業虧損 19 億美元。2026 年資本支出 200 億美元，2027 年「大幅增加」；現金 540 億美元。<span class="tag fact">事實</span></div>
-   <div class="card"><h4>籌碼</h4>放空約占流通股 3.2–3.7%（11/13），回補天數約 1 天，空單不擁擠。多起證券集體訴訟。分析師平均目標價約 90 美元；伯恩斯坦、巴克萊 75，瑞銀、富國、美銀 80。</div>
-  </div>
-
+  <p>敘事：在本前提下，問題出在載板供應商，不是 Intel 的 EMIB-T 設計或製程。揖斐電能做出來，代表技術可行；卡的是第二供應來源和 2028 年產能。這比「EMIB-T 做不出來」好，但 Google 會更想把 v10 押在 CoWoS。<span class="tag infer">推論</span></p><div class="table-wrap"><table><thead><tr><th>項目</th><th>原規劃</th><th>本前提</th><th>說明</th></tr></thead><tbody><tr><td>2028 年 v9 EMIB-T 顆數</td><td>250 萬顆</td><td>80–130 萬顆</td><td>研究者估計</td></tr><tr><td>2028 年 Intel EMIB-T 營收（v9）</td><td>25–37.5 億美元</td><td>8–20 億美元</td><td>每顆 1,000–1,500 美元，由 KeyBanc 120–150 億美元機會額與約 1,000–1,200 萬顆推算（研究者估計）</td></tr><tr><td>Intel 每股押注價值</td><td>3–9 美元（5–16%）</td><td>1.4–6.6 美元（2–11%）</td><td>每年營收 20–35 億美元 × 3.7–10 倍 EV／營收（研究者估計）</td></tr><tr><td>載板良率損失誰付</td><td>—</td><td>可能部分由 Intel 吸收</td><td>欣興說客戶提供獲利保障；付款方未揭露，Jules Insight 推論可能落在 Intel</td></tr></tbody></table></div><div class="table-wrap"><table><thead><tr><th>情境</th><th>研究者估計機率</th><th>可能股價反應</th><th>說明</th></tr></thead><tbody><tr><td>v9 以揖斐電＋CoWoS-L 雙軌，v10 仍用 EMIB-T</td><td>45%</td><td><span class="warn">−2% 至 −5%</span></td><td>押注價值少約每股 1.5–2.5 美元；揖斐電 2029 年擴產讓 v10 有機會</td></tr><tr><td>v9 大部分轉 CoWoS-L，v10 未定</td><td>40%</td><td><span class="warn">−5% 至 −10%</span></td><td>Google 這個最大的 EMIB-T 案例縮水</td></tr><tr><td>v9、v10 都轉 CoWoS</td><td>15%</td><td><span class="warn">−10% 以上</span></td><td>連帶打擊 14A 與其他封裝客戶信心</td></tr></tbody></table></div><div class="prop-list"><div class="card"><h4>已經跌了多少</h4>11/30 收 59.20 美元，距 6/30 高點 142.35 美元 −58.4%、距 9/30 −50.8%；10/30 財測日單日 −28.6%，10 月全月 −45%（CNBC 11/2）。主因是 PC 與記憶體，不是 EMIB-T。</div><div class="card"><h4>EMIB-T 相關的股價反應</h4>11/20 MoneyDJ 報 Google 找台積電當天 −8.0%；11/27 Economy Tribune 報 Google 從 v9 起用 EMIB-T 當天 +5.4%。兩天都和晶片股同方向，無法完全分離。</div><div class="card"><h4>估值與籌碼</h4>市值 3,147 億美元；2027 年共識 EPS 1.79 美元，本益比約 33 倍。Q3 外部代工營收 4.11 億美元、代工虧損 19 億美元。放空約占流通股 3.2–3.7%（11/13）。平均目標價約 90 美元。</div><div class="card"><h4>不受影響的部分</h4>EMIB（非 T）：微軟 Azure 11/18 公開採用；Intel 自家伺服器 CPU 的 EMIB 載板不在本前提內。</div></div>
 </section>
 
 <section class="chapter" id="ch-7">
   <div class="ch-num">07</div>
-  <h2>Intel：消息確認後會不會再跌</h2>
+  <h2>欣興（3037）</h2>
   
-  <div class="compare-2">
-  <div class="card"><h4>再跌的理由</h4><ul>
-   <li>Google 是 EMIB-T 目前唯一公開報導的大量訂單；失去它，「Intel 代工有外部大客戶」的敘事少一根支柱。</li>
-   <li>陳立武 10/29 說未來兩季會宣布幾家客戶；若名單沒有 Google，等於間接確認。</li>
-   <li>載板短缺同時卡住 Intel 自家伺服器 CPU 出貨，EMIB-T 良率差會被連結到自家產品。</li>
-   <li>股價仍在 2027 年 33 倍本益比，估值裡含相當多代工選擇權。</li></ul></div>
-  <div class="card"><h4>跌幅有限的理由</h4><ul>
-   <li>EMIB-T 對 2027 年營收幾乎是零；10 月以來的跌幅主要來自 PC 與財測。</li>
-   <li>11/20 單一來源報導當天已跌 8%，部分利空已反映。</li>
-   <li>EMIB（非 T）業務不受影響：微軟 Azure，以及 KeyBanc 點名的 Trainium 3、Cobalt 400、Qualcomm AI300 等潛在案子。</li>
-   <li>最可能的結果是雙軌，不是全面撤單；放空比率低。</li></ul></div>
- </div><div class="table-wrap"><table><thead><tr><th>情境</th><th>研究者估計機率</th><th>可能股價反應</th><th>說明</th></tr></thead><tbody><tr><td>Google 正式確認 v9 用 EMIB-T</td><td>25%</td><td>+5% 至 +10%</td><td>取回押注價值一部分；11/27 傳聞日 +5.4% 可參考</td></tr><tr><td>雙軌：EMIB-T 為主、CoWoS-L 補量</td><td>45%</td><td>±3%</td><td>大致已反映；看 Intel 法說有沒有良率數字</td></tr><tr><td>HumuFish 大部分轉 CoWoS-L</td><td>25%</td><td><span class="warn">−4% 至 −10%</span></td><td>押注價值每股 3–9 美元扣掉已反映部分</td></tr><tr><td>v9、v10 都不用 EMIB-T</td><td>5%</td><td><span class="warn">−10% 以上</span></td><td>連帶打擊 14A 與其他封裝客戶信心</td></tr></tbody></table></div><p>結論：EMIB-T 壞消息可能讓 Intel 再跌，但量級是個位數到一成，遠小於 10 月 PC 財測造成的 −45%。決定 Intel 下一段方向的仍是 PC 與記憶體、伺服器能否解除載板與晶圓限制，以及 18A-P／14A 外部客戶。<span class="tag infer">推論</span></p>
-
+  <div class="prop-list"><div class="card"><h4>股價</h4>12/1 收 781 元，漲停 +10%；市值約 1.28 兆元；本益比約 40 倍（近四季）。52 週區間約 190–1,420 元，距高點 −45%；11/20 以來波段 +45%（TVBS 12/1），近 20 日 −13.4%。</div><div class="card"><h4>12/1 為什麼漲</h4>揖斐電宣布最多四座新廠、總投資上看 2 兆日圓，且部分產能轉向 Intel EMIB，市場預期輝達會把更多高階載板給台廠（工商時報 12/1）。</div><div class="card"><h4>EMIB-T 在欣興故事裡的分量</h4>公司 7/29 法說：EMIB 相關投資不到總資本支出 537 億元的一成，其中專屬 EMIB 設備只占 15–20%，換算約 8–11 億元（研究者推算）；設備可在 CoWoS、HDI、EMIB 間轉換；良率 50% 以下有客戶獲利保障；2030 年前專注單一大客戶。</div><div class="card"><h4>受影響的是敘事</h4>欣興把 EMIB-T 當成中長期毛利率 50–60% 的技術護城河之一，ToAlpha 也把欣興列為 EMIB-T 載板受益者。本前提下，這段 2027–2028 年的成長故事消失，獲利保障能否延續也有疑問。</div></div>
+<div class="compare-2">
+ <div class="card"><h4>股價壓力</h4><ul><li>「唯一良率為 0」對技術形象打擊大，法人可能下修高階載板的估值倍數。</li><li>前提下 Intel 與 Google 可能縮減欣興的 EMIB-T 份額，獲利保障可能不再適用。</li><li>股價 6 個交易日漲停 4 次（TVBS 12/1），短線漲多，對壞消息較敏感。</li></ul></div>
+ <div class="card"><h4>緩衝</h4><ul><li>EMIB-T 專屬投資小、設備可轉用，財務損失有限。</li><li>高階 ABF 仍供不應求，光復二廠已訂滿，2027 年 ABF 產能 +30–40%（經濟日報 9/16），客戶先付預付款。</li><li>揖斐電產能轉向 Intel，輝達高階 GPU 載板可能轉給欣興、景碩（工商時報 12/1）。</li></ul></div>
+</div><p>研究者估計：若市場接受本前提，欣興一次性回檔約 5–15%，之後走勢回到輝達與 AI ASIC 的 ABF 需求。公司沒有揭露 EMIB-T 的營收或單價，本報告不估 EMIB-T 營收金額。<span class="tag infer">推論</span></p>
 </section>
 
 <section class="chapter" id="ch-8">
   <div class="ch-num">08</div>
-  <h2>市場在 EMIB-T 上押了多少</h2>
+  <h2>揖斐電（4062）</h2>
   
-  <div class="table-wrap"><table><thead><tr><th>標的</th><th>方法</th><th>押注金額</th><th>每股</th><th>占市值</th></tr></thead><tbody><tr><td>Intel</td><td>KeyBanc 估 Google v9＋v10 的 EMIB-T 營收機會 120–150 億美元，攤成每年 40–50 億美元，給 3.7–10 倍 EV/營收或 20–25 倍稅後盈餘</td><td>150–500 億美元</td><td>3–9 美元</td><td>5–16%</td></tr><tr><td>Intel</td><td>事件反應：11/20 −8.0%、11/27 +5.4%</td><td>約 240 億、160 億美元</td><td>約 4.5、3 美元</td><td>8%、5%（上限，含大盤）</td></tr><tr><td>聯發科</td><td>v9 整體價值：230–300 萬顆 × 每百萬顆 EPS 16–22 元 × 15 倍</td><td>—</td><td>550–990 元</td><td>13–24%</td></tr><tr><td>聯發科</td><td>EMIB-T 失敗淨衝擊：基本 → 悲觀，EPS −40 元，本益比 15 → 13 倍</td><td>—</td><td>600–1,080 元</td><td>14–26%</td></tr></tbody></table></div><p>Intel 的算法：每年 40–50 億美元是把 KeyBanc 的多年機會攤成約三年的假設；3.7 倍是 Intel 目前以 KeyBanc 營收估計換算的 EV/營收，10 倍是 KeyBanc 目標價用的倍數。KeyBanc 的機會額假設 HumuFish 500–600 萬顆，遠高於廣發的 190 萬顆，所以上緣偏樂觀。<span class="tag infer">推論</span></p>
-  <p>聯發科的算法：v9 整體價值是「v9 做得出來」值多少，淨衝擊則是「v9 延到 2H28、部分改封裝」少掉多少。聯發科做的是設計與整合，封裝換成 CoWoS-L 仍是它的單，所以 EMIB-T 失敗傷的是時間，不是訂單本身。<span class="tag infer">推論</span></p>
-  <div class="note"><strong>注意：</strong>事件反應法會高估押注，因為 11/20 和 11/27 都和整體晶片股同方向。所有押注數字都是研究者估計，不是任何機構的數字。</div>
-
+  <div class="prop-list"><div class="card"><h4>股價</h4>12/1 收 5,908 日圓，+5.5%；市值約 3.37 兆日圓。2026 年高點 13,740 日圓（7/1），距高點 −57%；年初開盤 3,460 日圓。7 月的大跌來自全球 AI 與半導體股賣壓，不是公司壞消息。</div><div class="card"><h4>本前提下的地位</h4>唯一能出貨的 EMIB-T 載板供應商，Intel 與 Google 沒有第二來源，揖斐電有定價權與優先配貨權。</div><div class="card"><h4>產能限制</h4>Cell 6（蒲廠）一半多給 EMIB-T，正在爬坡；剩下空間追加 1,500 億日圓 EMIB-T 投資，2029 年起分階段投產；岐阜大野町最多四座新廠、總投資上看 2 兆日圓，2030 年後才貢獻營收。2028 年前量加不上去，受惠以價格為主。</div><div class="card"><h4>EMIB-T 營收比重</h4>社長 10/30 表示，FY2030 營收中 EMIB-T 約占一成多。</div><div class="card"><h4>風險</h4>社長自己說良率「相當有挑戰」、拒絕揭露數字；若揖斐電也延期，就是本報告的「嚴重」情境。同一批產能還要供客戶的 CPU。</div></div><p>研究者估計：前提成立時揖斐電可能有 5–10% 的重新評價空間，但 2028 年營收增量受產能上限壓住，上檔不如「唯一供應商」聽起來那麼大。<span class="tag infer">推論</span></p>
 </section>
 
 <section class="chapter" id="ch-9">
   <div class="ch-num">09</div>
-  <h2>接下來的催化劑</h2>
-  <p class="ch-intro">未公告日期為預估。</p>
-  <div class="table-wrap"><table><thead><tr><th>時間</th><th>事件</th><th>看什麼</th></tr></thead><tbody><tr><td>2026-12-09（美國時間）</td><td>博通 FQ4 財報</td><td>對 Google 未來 TPU 份額的說法，v9 WhaleFish 時程</td></tr><tr><td>2026 年底</td><td>EMIB-T 載板良率 50% 目標</td><td>沒達到就是悲觀情境加分</td></tr><tr><td>2027 年 1 月</td><td>HumuFish 首次 tape-out</td><td>再延就壓縮 1Q28 量產</td></tr><tr><td>2027 年 1 月中（預估）</td><td>台積電 Q4 法說</td><td>是否承接 Google 下一代 TPU 先進封裝、CoWoS 擴產</td></tr><tr><td>2027 年 1 月下旬（預估）</td><td>Intel Q4 法說</td><td>EMIB-T 良率、外部封裝客戶名單、2027 年資本支出</td></tr><tr><td>2027 年 2 月初（預估）</td><td>聯發科 Q4 法說</td><td>1Q28 量產是否不變、是否公開雙軌封裝、2028 年展望</td></tr><tr><td>2027 年 2 月</td><td>v9 第二版設計定案</td><td>支援 224G／336G SerDes 版本（美系外資）</td></tr><tr><td>2027 年 4 月前</td><td>Intel「兩季內」宣布客戶</td><td>名單有沒有 Google</td></tr><tr><td>1Q27</td><td>載板良率 60% 目標</td><td>TrendForce 9/23 報的供應鏈目標</td></tr><tr><td>2027 年中</td><td>揖斐電 EMIB-T 量產</td><td>量產時良率是否達 50%</td></tr><tr><td>2027 年下半年</td><td>v10 封裝與設計分工定案</td><td>聯發科能否拿到 Icefish 或 base die</td></tr></tbody></table></div>
+  <h2>市場在 EMIB-T 上押了多少</h2>
+  
+  <div class="table-wrap"><table><thead><tr><th>標的</th><th>方法</th><th>原估計</th><th>本前提</th></tr></thead><tbody><tr><td>Intel</td><td>Google v9＋v10 EMIB-T 年營收 × 3.7–10 倍 EV／營收</td><td>每股 3–9 美元（市值 5–16%）</td><td>每股 1.4–6.6 美元（2–11%）；年營收由 40–50 億降到 20–35 億美元</td></tr><tr><td>聯發科</td><td>v9 顆數 × 每百萬顆 EPS 16–22 元 × 15 倍</td><td>每股 550–990 元（13–24%）</td><td>每股 360–495 元（9–12%），v9 150 萬顆</td></tr><tr><td>聯發科</td><td>前提對 2028 EPS 的淨衝擊</td><td>—</td><td>基本 −15 元（−5%）；股價機率加權約 −7%</td></tr><tr><td>欣興</td><td>EMIB-T 專屬設備</td><td>—</td><td>約 8–11 億元，不到市值 0.1%；估值倍數的衝擊較大</td></tr><tr><td>揖斐電</td><td>FY2030 EMIB-T 約占營收一成多</td><td>—</td><td>受惠以定價為主，2029 年前量受限</td></tr></tbody></table></div><div class="note"><strong>注意：</strong>所有押注數字都是研究者估計，不是任何機構的數字。Intel 每顆 1,000–1,500 美元是用 KeyBanc 的機會額反推，KeyBanc 假設 HumuFish 500–600 萬顆，上緣偏樂觀。</div>
 </section>
 
 <section class="chapter" id="ch-10">
   <div class="ch-num">10</div>
-  <h2>主要來源</h2>
+  <h2>背景：v9 原本的封裝規劃</h2>
   
-  <ul class="sources"><li><a href="https://www.trendforce.com/news/2026/10/22/breaking-google-reportedly-sticks-with-intel-emib-t-despite-35-substrate-yields-as-humufish-schedule-tightens/">Google 仍堅持 EMIB-T，載板良率 35%</a><span class="site">TrendForce · 2026-10-22</span></li><li><a href="https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=04b30cff-be94-4191-a2a1-f28389d7cf68">Intel 甫獲微軟封裝合作，傳 Google 重新回頭找台積</a><span class="site">MoneyDJ · 2026-11-20</span></li><li><a href="https://news.nextapple.com/finance/20261030/FD3652829532E6C9AF6401ECFABDAAC2">聯發科法說：台積電最重要，1Q28 量產不變</a><span class="site">壹蘋新聞網 · 2026-10-30</span></li><li><a href="https://www.ctee.com.tw/news/20260929700642-430201">外資：CoWoS-L 補 50 萬顆，v9 2028 拚 300 萬顆</a><span class="site">工商時報 · 2026-09-29</span></li><li><a href="https://wantrich.chinatimes.com/news/20261103900141-420101">廣發降評聯發科，2028 EPS 375 → 258 元</a><span class="site">旺得富 · 2026-11-03</span></li><li><a href="https://www.ctee.com.tw/news/20261126700917-430201">美系外資：已完成測試晶片，距量產約一年</a><span class="site">工商時報 · 2026-11-26</span></li><li><a href="https://www.trendforce.com/news/2026/11/06/news-mediatek-reportedly-taps-intel-packaging-veteran-after-tsmc-hire-advances-dual-cowos-emib-strategy/">聯發科延攬 Intel 封裝老將，CoWoS 與 EMIB 雙軌</a><span class="site">TrendForce · 2026-11-06</span></li><li><a href="https://www.tikr.com/blog/google-reportedly-picks-intels-emib-t-packaging-for-its-9th-gen-tpu-good-news-for-intels-foundry">Google 傳從 v9 起採用 EMIB-T，Intel 漲 5.4%</a><span class="site">TIKR · 2026-11-30</span></li><li><a href="https://www.semimedia.cc/intel-foundry-reportedly-wins-six-major-customers-keybanc-says/">KeyBanc：EMIB-T Google 機會 120–150 億美元</a><span class="site">SemiMedia · 2026-10-16</span></li><li><a href="https://www.fool.com/earnings/call-transcripts/2026/10/30/intel-intc-q3-2026-earnings-call-transcript/">Intel Q3 2026 法說逐字稿</a><span class="site">fool.com · 2026-10-29</span></li><li><a href="https://www.cnbc.com/2026/11/02/intel-foundry-faces-critical-test-after-stocks-45percent-plunge-in-october.html">Intel 10 月暴跌 45%，代工面臨考驗</a><span class="site">CNBC · 2026-11-02</span></li><li><a href="https://www.cnbc.com/2026/10/30/intel-guidance-analyst-price-targets.html">分析師下修 Intel 目標價</a><span class="site">CNBC · 2026-10-30</span></li><li><a href="https://www.ctee.com.tw/news/20261123700815-430201">聯發科跌近四成後反攻，v8t 350 萬顆</a><span class="site">工商時報 · 2026-11-23</span></li><li><a href="https://www.ftnn.com.tw/news/601395">FactSet：聯發科目標價 6,000 元，12/1 收 4,160 元</a><span class="site">FTNN · 2026-12-01</span></li><li><a href="https://guliu.tw/guliu/notes/2026-10-google-tpu-supply-chain">Google TPU 供應鏈與出貨估計</a><span class="site">股溜 · 2026-10-09</span></li><li><a href="https://money.udn.com/money/story/5612/9555055">台積電 CoWoS 產能預估 18 萬／22 萬片</a><span class="site">經濟日報 · 2026-06-09</span></li><li><a href="https://www.ftnn.com.tw/news/600866">野村：CoWoS 2027–28 產能與 EMIB-T 風險</a><span class="site">FTNN · 2026-11-29</span></li><li><a href="https://abmedia.io/google-tpu-v9-delay-shipment-outlook">TPU v9 延後的出貨影響（財報狗模型）</a><span class="site">鏈新聞 · 2026-11-03</span></li><li><a href="INTC_EMIB-T_Yield_Check_2026.html">前一份報告：EMIB-T 良率「接近 0%」說法查證</a><span class="site">本站 · 2026-12-01</span></li></ul>
-  <div class="note info"><strong>免責聲明。</strong>本報告整理公開資料並做研究判斷，不構成投資建議。情境機率、基本與悲觀 EPS、每百萬顆 EPS 敏感度、Intel 與聯發科的押注金額，都是研究者估計。Intel 股價為 11/30 美股收盤，聯發科為 12/1 台股收盤。Google、Intel、聯發科都沒有公開確認 v9 的封裝分配。</div>
+  <div class="table-wrap"><table><thead><tr><th>事實</th><th>來源</th></tr></thead><tbody><tr><td>HumuFish 由 Google＋聯發科設計，1H28 量產，100% 採 EMIB-T；TriggerFish 也規劃 EMIB-T；WhaleFish（博通）採 CoWoS-L</td><td>TrendForce 10/22</td></tr><tr><td>聯發科第二代 ASIC 採「美國 IDM 的先進封裝」，列最高優先；1Q28 量產不變；台積電是最重要夥伴</td><td>聯發科 10/30 法說</td></tr><tr><td>Google 實測 EMIB-T 良率未達預期，重新找台積電</td><td>MoneyDJ 11/20（單一來源）</td></tr><tr><td>Google 從 v9 起導入 EMIB-T；聯發科是 v10 HBM5 base die 熱門人選</td><td>Economy Tribune 11/27</td></tr><tr><td>聯發科已完成多次測試晶片，距量產約一年；v10 封裝未定案</td><td>美系外資，工商時報 11/26</td></tr><tr><td>聯發科延攬前 Intel 封裝 EVP Navid Shahriari，11/9 到任</td><td>TrendForce 11/6</td></tr><tr><td>三家載板廠首階段良率目標 50%，2027 年量產</td><td>欣興 7/29 法說</td></tr></tbody></table></div>
 </section>
 
+<section class="chapter" id="ch-11">
+  <div class="ch-num">11</div>
+  <h2>觀察清單</h2>
+  <p class="ch-intro">未公告日期為預估。</p>
+  <div class="table-wrap"><table><thead><tr><th>時間</th><th>事件</th><th>看什麼</th></tr></thead><tbody><tr><td>2026-12-09（美國時間）</td><td>博通 FQ4 財報</td><td>對 Google v9、v10 份額的說法</td></tr><tr><td>2026 年底</td><td>載板良率 50% 階段目標</td><td>欣興與揖斐電各自是否有進展</td></tr><tr><td>2027 年 1 月</td><td>HumuFish 首次 tape-out</td><td>有沒有同時準備 CoWoS-L 版本</td></tr><tr><td>2027 年 1 月中（預估）</td><td>台積電 Q4 法說</td><td>是否承接 Google TPU 先進封裝</td></tr><tr><td>2027 年 1 月下旬（預估）</td><td>Intel Q4 法說</td><td>EMIB-T 載板供應商與良率、外部封裝客戶</td></tr><tr><td>2027 年 2 月初（預估）</td><td>聯發科 Q4 法說</td><td>v9 封裝分配與 1Q28 量產時程</td></tr><tr><td>2027 年 2 月（預估）</td><td>揖斐電 Q3 財報</td><td>Cell 6 EMIB-T 爬坡、是否再追加 EMIB-T 產能、價格</td></tr><tr><td>2027 年 2 月（預估）</td><td>欣興 Q4 法說</td><td>EMIB-T 量產時程有沒有改、獲利保障是否延續</td></tr><tr><td>1Q27</td><td>載板良率 60% 目標</td><td>TrendForce 9/23 報的供應鏈目標</td></tr><tr><td>2027 年中</td><td>揖斐電 EMIB-T 量產</td><td>量產時良率是否達 50% 以上</td></tr><tr><td>2027 年下半年</td><td>v10 封裝與設計分工定案</td><td>Google 是否改押 CoWoS；聯發科能否拿到 Icefish</td></tr></tbody></table></div>
+</section>
+
+<section class="chapter" id="ch-12">
+  <div class="ch-num">12</div>
+  <h2>主要來源</h2>
+  
+  <ul class="sources"><li><a href="https://www.semimedia.cc/intel-foundry-reportedly-wins-six-major-customers-keybanc-says/">KeyBanc：揖斐電 50–60%、欣興 20–30%，EMIB-T 機會 120–150 億美元</a><span class="site">SemiMedia · 2026-10-16</span></li><li><a href="https://www.ctee.com.tw/news/20260929700642-430201">外資：EMIB-T 供給 200–250 萬顆，CoWoS-L 補 50 萬</a><span class="site">工商時報 · 2026-09-29</span></li><li><a href="https://www.roic.ai/quote/TSE-4062/transcripts/2027-year/2-quarter">揖斐電 FY26 上半年法說逐字稿（Cell 6、EMIB-T 占比）</a><span class="site">roic.ai · 2026-10-30</span></li><li><a href="https://www.ctee.com.tw/news/20261201701107-430201">揖斐電砸 2 兆日圓擴產，ABF 三雄漲停</a><span class="site">工商時報 · 2026-12-01</span></li><li><a href="https://technews.tw/2026/11/30/ibiden-ai-chip-substrate-capacity">揖斐電 2 兆日圓、四座新廠</a><span class="site">TechNews · 2026-11-30</span></li><li><a href="https://finance.biggo.com.tw/news/TW_3037.TW_2026-07-29">欣興 Q2 法說：EMIB 投資不到資本支出一成、獲利保障</a><span class="site">BigGo · 2026-07-30</span></li><li><a href="https://money.udn.com/money/story/5612/9758935">欣興 2027 年 ABF 產能 +30–40%，EMIB-T 維持 2027 量產</a><span class="site">經濟日報 · 2026-09-16</span></li><li><a href="https://news.tvbs.com.tw/money/4059165">欣興 6 天 4 根漲停</a><span class="site">TVBS · 2026-12-01</span></li><li><a href="https://toalpha.tw/reports/toalpha-ai-asic-unbundling-20261016.pdf">AI ASIC 大拆分（每顆認列、載板每片 4 顆）</a><span class="site">ToAlpha · 2026-10-16</span></li><li><a href="https://www.trendforce.com/news/2026/10/22/breaking-google-reportedly-sticks-with-intel-emib-t-despite-35-substrate-yields-as-humufish-schedule-tightens/">Google 仍堅持 EMIB-T，載板良率 35%</a><span class="site">TrendForce · 2026-10-22</span></li><li><a href="https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=04b30cff-be94-4191-a2a1-f28389d7cf68">傳 Google 重新回頭找台積</a><span class="site">MoneyDJ · 2026-11-20</span></li><li><a href="https://news.nextapple.com/finance/20261030/FD3652829532E6C9AF6401ECFABDAAC2">聯發科法說：台積電最重要，1Q28 量產不變</a><span class="site">壹蘋新聞網 · 2026-10-30</span></li><li><a href="https://wantrich.chinatimes.com/news/20261103900141-420101">廣發降評聯發科，2028 EPS 375 → 258 元</a><span class="site">旺得富 · 2026-11-03</span></li><li><a href="https://www.ctee.com.tw/news/20261126700917-430201">美系外資：已完成測試晶片，距量產約一年</a><span class="site">工商時報 · 2026-11-26</span></li><li><a href="https://julesinsight.com/posts/intel-emib-yield-cost/">EMIB 良率損失可能由 Intel 吸收（推論）</a><span class="site">Jules Insight · 2026</span></li><li><a href="https://www.fool.com/earnings/call-transcripts/2026/10/30/intel-intc-q3-2026-earnings-call-transcript/">Intel Q3 2026 法說逐字稿</a><span class="site">fool.com · 2026-10-29</span></li><li><a href="https://www.cnbc.com/2026/11/02/intel-foundry-faces-critical-test-after-stocks-45percent-plunge-in-october.html">Intel 10 月暴跌 45%</a><span class="site">CNBC · 2026-11-02</span></li><li><a href="https://www.tikr.com/blog/google-reportedly-picks-intels-emib-t-packaging-for-its-9th-gen-tpu-good-news-for-intels-foundry">Google 傳從 v9 起用 EMIB-T，Intel 漲 5.4%</a><span class="site">TIKR · 2026-11-30</span></li><li><a href="https://www.ftnn.com.tw/news/601395">FactSet：聯發科目標價 6,000 元，12/1 收 4,160 元</a><span class="site">FTNN · 2026-12-01</span></li><li><a href="https://money.udn.com/money/story/5612/9555055">台積電 CoWoS 產能預估</a><span class="site">經濟日報 · 2026-06-09</span></li><li><a href="INTC_EMIB-T_Yield_Check_2026.html">前一份報告：EMIB-T 良率「接近 0%」說法查證</a><span class="site">本站 · 2026-12-01</span></li></ul><div class="note info"><strong>免責聲明。</strong>本報告是情境分析：「欣興 EMIB-T 良率為 0、揖斐電為唯一供應商」是分析前提，不是引用來源的說法。揖斐電份額、良率與爬坡係數、CoWoS-L 補量、各情境 EPS 與機率、股價反應與押注金額，都是研究者估計。股價：聯發科、欣興 12/1 台股收盤；揖斐電 12/1 東證收盤；Intel 11/30 美股收盤。不構成投資建議。</div>
+</section>
 </main>
 </div>
 <script>
