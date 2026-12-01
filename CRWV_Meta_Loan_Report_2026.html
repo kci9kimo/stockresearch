@@ -1,0 +1,615 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CoreWeave（CRWV）43 億美元 Meta 擔保貸款與財務體檢</title>
+<meta name="description" content="新貸款本身條件不差（SOFR+3.25%，預期投資等級），但 CoreWeave 母公司層級已是高槓桿、負自由現金流、利息遠超營業利益的狀態，債市正在定價違約風險。資料截至 2026-12-01（台北時間）。">
+<meta property="og:title" content="CoreWeave（CRWV）43 億美元 Meta 擔保貸款與財務體檢">
+<meta property="og:description" content="新貸款本身條件不差（SOFR+3.25%，預期投資等級），但 CoreWeave 母公司層級已是高槓桿、負自由現金流、利息遠超營業利益的狀態，債市正在定價違約風險。資料截至 2026-12-01（台北時間）。">
+<meta name="theme-color" content="#141413">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0f17'/%3E%3Cpath d='M12 44 L24 32 L33 38 L52 18' stroke='%23e9b35a' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='52' cy='18' r='5' fill='%2347d1bd'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800&family=Noto+Serif+TC:wght@600;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --surface: #ffffff;
+    --surface-2: #f6f6f4;
+    --surface-3: #ecebe7;
+    --border: #dcdbd6;
+    --text: #141413;
+    --text-2: #4a4945;
+    --text-3: #77766f;
+    --blue: #2a78d6;
+    --blue-soft: #b7d3f6;
+    --orange: #eb6834;
+    --red: #d03b3a;
+    --red-soft: #f6c9c8;
+    --green: #1f8a4c;
+    --amber-bg: #fff4dc;
+    --amber-border: #e9b949;
+    --danger-bg: #fdecea;
+    --danger-border: #e3a3a1;
+    --focus: #2a78d6;
+    --radius: 10px;
+    --font: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", "Heiti TC", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --serif: "Noto Serif TC", "Songti TC", serif;
+    --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--surface);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 17px;
+    line-height: 1.75;
+    -webkit-text-size-adjust: 100%;
+  }
+  a { color: var(--blue); text-underline-offset: 2px; }
+  a:hover { text-decoration-thickness: 2px; }
+  .layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); max-width: 1180px; margin: 0 auto; }
+  nav.toc {
+    position: sticky; top: 0; align-self: start; height: 100vh; overflow-y: auto;
+    padding: 28px 16px 28px 20px; border-right: 1px solid var(--border); font-size: 14px;
+  }
+  nav.toc .toc-home { display: inline-block; margin-bottom: 18px; color: var(--text-2); text-decoration: none; font-weight: 700; }
+  nav.toc .toc-home:hover { color: var(--text); }
+  nav.toc .toc-title { font-weight: 700; margin-bottom: 10px; color: var(--text-2); }
+  nav.toc ol { list-style: none; margin: 0; padding: 0; counter-reset: ch; }
+  nav.toc li { margin: 2px 0; }
+  nav.toc a { display: block; padding: 5px 8px; border-radius: 6px; color: var(--text-2); text-decoration: none; line-height: 1.45; }
+  nav.toc a:hover, nav.toc a.active { background: var(--surface-2); color: var(--text); }
+  main { padding: 32px 40px 80px; min-width: 0; }
+  .mobile-nav { display: none; }
+  header.hero { border-bottom: 1px solid var(--border); padding-bottom: 24px; margin-bottom: 8px; }
+  .eyebrow { font-size: 13px; color: var(--text-3); letter-spacing: .04em; }
+  h1 { font-family: var(--serif); font-size: 34px; line-height: 1.3; margin: 6px 0 12px; letter-spacing: -.01em; font-weight: 900; }
+  h2 { font-size: 26px; line-height: 1.35; margin: 0 0 6px; }
+  h3 { font-size: 19px; line-height: 1.45; margin: 28px 0 8px; }
+  .lede { font-size: 18px; color: var(--text-2); max-width: 46em; }
+  section.chapter { padding-top: 48px; scroll-margin-top: 16px; }
+  .ch-num { font-size: 13px; color: var(--blue); font-weight: 700; letter-spacing: .06em; font-family: var(--mono); }
+  .ch-intro { color: var(--text-2); max-width: 46em; margin: 4px 0 20px; }
+  p { margin: 0 0 12px; max-width: 46em; }
+  .muted { color: var(--text-3); }
+  .small { font-size: 14px; }
+  .tag { display: inline-block; font-size: 12px; line-height: 1; padding: 4px 7px; border-radius: 999px; vertical-align: 2px; margin-right: 4px; font-weight: 600; white-space: nowrap; }
+  .tag.fact { background: #e3efff; color: #184f95; }
+  .tag.infer { background: #fdebdc; color: #8f3a12; }
+  .tag.forecast { background: #ece8fb; color: #3d2f99; }
+  .legend-tags { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 14px; color: var(--text-2); margin-top: 14px; }
+  .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 20px 0 8px; }
+  .kpi { background: var(--surface-2); border-radius: var(--radius); padding: 16px 18px; }
+  .kpi .q { font-size: 14px; color: var(--text-2); font-weight: 600; }
+  .kpi .n { font-family: var(--mono); font-size: 28px; font-weight: 800; line-height: 1.2; margin: 6px 0 4px; letter-spacing: -.02em; }
+  .kpi .n.warn { color: var(--red); }
+  .kpi .d { font-size: 13.5px; color: var(--text-2); line-height: 1.6; }
+  .table-wrap { overflow-x: auto; margin: 10px 0 16px; -webkit-overflow-scrolling: touch; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; line-height: 1.55; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { background: var(--surface-2); font-weight: 700; font-size: 14px; color: var(--text-2); white-space: nowrap; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; font-family: var(--mono); font-size: 13.5px; }
+  .warn { color: var(--red); font-weight: 700; }
+  .lvl { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 13px; font-weight: 700; white-space: nowrap; }
+  .lvl.xh { background: #8a1f1e; color: #fff; }
+  .lvl.h { background: var(--red-soft); color: #8a1f1e; }
+  .lvl.mh { background: #fde3c9; color: #8f3a12; }
+  .lvl.m { background: #fff4dc; color: #6b4a00; }
+  .lvl.l { background: #e3efff; color: #184f95; }
+  .note { background: var(--amber-bg); border: 1px solid var(--amber-border); border-radius: var(--radius); padding: 12px 16px; font-size: 15px; margin: 14px 0; max-width: 52em; }
+  .note strong { color: #6b4a00; }
+  .note.danger { background: var(--danger-bg); border-color: var(--danger-border); }
+  .note.danger strong { color: #8a1f1e; }
+  .note.info { background: #e3efff; border-color: var(--blue-soft); }
+  .note.info strong { color: #184f95; }
+  .compare-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 14px 0; }
+  .card { border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; background: var(--surface); }
+  .card h4 { margin: 0 0 6px; font-size: 16px; }
+  .card ul { margin: 0; padding-left: 1.2em; font-size: 15px; }
+  .card li { margin: 3px 0; }
+  .formula { font-family: var(--mono); font-size: 14px; background: var(--surface-2); padding: 10px 14px; border-radius: 8px; display: block; margin: 8px 0 14px; max-width: 52em; overflow-x: auto; }
+  blockquote.quote { margin: 18px 0; padding: 12px 18px; border-left: 3px solid var(--orange); color: var(--text-2); max-width: 46em; }
+  blockquote.quote p { margin: 0 0 6px; font-size: 17px; }
+  blockquote.quote cite { font-size: 13px; color: var(--text-3); font-style: normal; }
+  .sources { list-style: none; margin: 0; padding: 0; max-width: 52em; }
+  .sources li { padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 15px; }
+  .sources .site { color: var(--text-3); font-size: 13px; margin-left: 8px; }
+  figure.fig { margin: 22px 0 30px; padding: 20px 22px 16px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+  .fig-title { font-size: 18px; font-weight: 700; margin: 0 0 2px; line-height: 1.45; }
+  .fig-take { font-size: 15.5px; color: var(--text); margin: 4px 0 12px; padding-left: 10px; border-left: 3px solid var(--orange); }
+  .fig-source { font-size: 12.5px; color: var(--text-3); margin-top: 8px; line-height: 1.6; border-top: 1px solid var(--surface-3); padding-top: 8px; }
+  .chart-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13.5px; color: var(--text-2); margin: 0 0 6px; }
+  .chart-legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .chart-legend i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+  @media (max-width: 900px) {
+    .layout { display: block; }
+    nav.toc { display: none; }
+    .mobile-nav { display: block; position: sticky; top: 0; z-index: 20; background: var(--surface); border-bottom: 1px solid var(--border); padding: 8px 16px; }
+    .mobile-nav .row { display: flex; gap: 10px; align-items: center; }
+    .mobile-nav a { white-space: nowrap; font-size: 14px; font-weight: 700; color: var(--text); text-decoration: none; }
+    .mobile-nav select { width: 100%; font: inherit; font-size: 15px; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text); }
+    main { padding: 20px 16px 60px; }
+    h1 { font-size: 27px; }
+    h2 { font-size: 22px; }
+    .kpis { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .compare-2 { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media print {
+    nav.toc, .mobile-nav, .no-print { display: none !important; }
+    .layout { display: block; }
+    main { padding: 0; }
+    body { font-size: 11.5pt; }
+    a { color: inherit; text-decoration: none; }
+  }
+</style>
+</head>
+<body>
+<nav class="mobile-nav no-print" aria-label="手機目錄">
+  <div class="row">
+    <a href="index.html">← 投資研究室</a>
+    <select id="mobile-jump" aria-label="跳到章節"></select>
+  </div>
+</nav>
+<div class="layout">
+<nav class="toc" aria-label="章節導覽">
+  <a class="toc-home" href="index.html">← 投資研究室</a>
+  <div class="toc-title">目錄</div>
+  <ol id="toc-list"></ol>
+</nav>
+<main>
+<header class="hero">
+  <div class="eyebrow">研究基準日：2026-12-01（台北時間）・繁體中文研究報告</div>
+  <h1>CoreWeave（CRWV）43 億美元 Meta 擔保貸款與財務體檢</h1>
+  <p class="lede">新貸款本身條件不差（SOFR+3.25%，預期投資等級），但 CoreWeave 母公司層級已是高槓桿、負自由現金流、利息遠超營業利益的狀態，債市正在定價違約風險。資料截至 2026-12-01（台北時間）。</p>
+  <div class="legend-tags" aria-label="內容標示說明">
+    <span><span class="tag fact">事實</span>已公布的財報、官方統計或市場報價</span>
+    <span><span class="tag infer">推論</span>研究者根據證據的分析與計算</span>
+    <span><span class="tag forecast">預測</span>機構或研究者對未來的估計</span>
+  </div>
+</header>
+
+<section class="chapter" id="ch-1">
+  <div class="ch-num">01</div>
+  <h2>結論與最大警訊</h2>
+  <div class="note danger">
+    <strong>最大警訊。</strong>
+    2026 Q3 營業利益 2.07 億美元，只夠付 Q3 淨利息費用 8.46 億美元的 24%；Q3 自由現金流為 −74.7 億美元；2027 年到期本金 109.7 億美元。債市已把 CRWV 五年期 CDS 推到 1,314bp 的歷史高點（S&amp;P Global 推算五年違約機率約 68%）。
+  </div>
+  <div class="kpis">
+    <div class="kpi"><div class="q">總債務本金</div><div class="n">$47.5B</div><div class="d">截至 2026-09-30</div></div>
+    <div class="kpi"><div class="q">EBIT / 利息</div><div class="n warn">0.24x</div><div class="d">Q3，計算值</div></div>
+    <div class="kpi"><div class="q">Q3 自由現金流</div><div class="n warn">−$7.5B</div><div class="d">營運現金流 − 資本支出</div></div>
+    <div class="kpi"><div class="q">新貸款票面利率</div><div class="n">7.23%</div><div class="d">SOFR 3.98% + 3.25%，估算</div></div>
+  </div>
+  <p>新貸款屬專案型（SPV）融資，靠 Meta 的 take-or-pay 合約現金流還款，所以利率比母公司無擔保債（票面 9%–9.75%，市場殖利率約 17%–18%）低很多。它降低了這批 GPU 的融資成本，但沒有改善母公司燒錢與再融資的根本問題。</p>
+</section>
+
+<section class="chapter" id="ch-2">
+  <div class="ch-num">02</div>
+  <h2>這筆 43 億美元貸款</h2>
+  <div class="table-wrap">
+    <table>
+      <tbody>
+        <tr><th>消息日期</th><td>2026-11-30 Bloomberg 首報，Reuters、Yahoo Finance 跟進；PitchBook 2026-12-01 披露細節</td></tr>
+        <tr><th>類型</th><td>6 年期 Term Loan B（PitchBook 稱 TLB 4.5），結構為攤還至到期全額清償</td></tr>
+        <tr><th>借款人</th><td>CoreWeave Financing DDTL IV-V, LLC（專案子公司）</td></tr>
+        <tr><th>主辦銀行</th><td>Morgan Stanley（行政代理、lead left）與 MUFG</td></tr>
+        <tr><th>價格指引</th><td>SOFR + 325bp，0% floor，OID 98.5–99；PitchBook 換算到期殖利率 7.91%–8.03%</td></tr>
+        <tr><th>提前還款保護</th><td>前 2 年不可贖回，第 3 年 103，之後 101</td></tr>
+        <tr><th>撥款方式</th><td>交割時全額撥入 escrow，2027-09-30 前可提領；每次提領需符合 90% loan-to-cost，最後一次需 DSCR 1.20x</td></tr>
+        <tr><th>契約條款</th><td>最低 DSCR 1.15x、最低流動性要求、3 個月償債與營運費用準備金</td></tr>
+        <tr><th>擔保品</th><td>GPU、Meta 運算合約、資料中心託管合約、專案合約、帳戶，以及借款人與子公司 100% 股權（第一順位）</td></tr>
+        <tr><th>用途</th><td>部分支應 Meta take-or-pay 合約所需 GPU 與配套設施</td></tr>
+        <tr><th>評等預期</th><td>投資人被引導預期投資等級（母公司為垃圾級：Fitch、Moody’s、S&amp;P）</td></tr>
+        <tr><th>認購截止</th><td>2026-12-03 下午 5 點（美東）</td></tr>
+        <tr><th>對應合約</th><td>Meta 於 2026-03-31 簽新訂單，初始承諾約 210 億美元，至 2032-12-20</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Bloomberg 報導此結構讓 CoreWeave 能「把債務留在資產負債表外」。這與 10-Q 中 DDTL 4.0 等 SPV 債務仍合併入帳的做法不同，實際會計處理要等下一份財報才能確認。</p>
+</section>
+
+<section class="chapter" id="ch-3">
+  <div class="ch-num">03</div>
+  <h2>為什麼 Meta 願意合作</h2>
+  <div class="note">
+    <strong>重點（分析）。</strong>
+    對 Meta 來說，這是低成本、高彈性的買算力方式：它更快拿到最新 Nvidia 晶片與電力，不必自己認列 GPU 資產與折舊，也沒有報導顯示它為這筆貸款提供保證。銀行願意給投資等級，是因為還款靠 Meta 的付款義務，等於 CoreWeave 借用 Meta 的信用。Meta 出的是承諾，CoreWeave 扛的是債務、建置與技術汰換風險。
+  </div>
+  <p>以下「事實」欄皆附來源；「分析」欄是根據這些事實的推論，不是公司說法。</p>
+
+  <h3>Meta 與 CoreWeave 的合約</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>日期</th><th>合約</th><th>金額與期間</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>2023-12-10</td><td>主服務協議（MSA）</td><td>框架合約，雙方僅能「有因」終止（for cause）</td></tr>
+        <tr><td>2025-09-25</td><td>第一份大型訂單（GB300 系統）</td><td>最高約 142 億美元，至 2031-12-14，可選擇擴大至 2032</td></tr>
+        <tr><td>2026-03-31</td><td>新訂單（含 Vera Rubin 首批部署，多地點）</td><td>初始承諾約 210 億美元（含行使既有選擇權），至 2032-12-20</td></tr>
+        <tr><td>合計（計算）</td><td>14.2 + 21.0</td><td>約 352 億美元，佔 CoreWeave 營收積壓 1,325 億的 26.6%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>付款以 CoreWeave 達成交付與可用性要求為前提（CoreWeave 8-K，2025-09-30、2026-04-09）。</p>
+
+  <h3>Meta 的六個動機</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>動機</th><th>已證實事實</th><th>分析（推論）</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1. 算力不夠，要搶時間</td>
+          <td>Meta 2026 年資本支出指引 1,350–1,450 億美元（Q3 財報，2026-10）；祖克柏表示 Muse 運算量大，尚未全球推出，算力是未來一年的限制因素之一</td>
+          <td>自建資料中心要好幾年；向 CoreWeave 租用，能以既有的電力與機房更快上線</td>
+        </tr>
+        <tr>
+          <td>2. 不讓債務與資產上自己的資產負債表</td>
+          <td>Meta 用 Hyperion 合資（Blue Owl 持股 80%、Meta 20%）以 273 億美元債券融資且不合併入帳；Meta 不可取消承諾達 4,545.2 億美元，主要是第三方雲端容量、伺服器與能源（10-Q，2026-09-30）</td>
+          <td>租用算力列為承諾與費用，GPU 和負債留在 CoreWeave 的 SPV；這筆 43 億美元貸款與 Hyperion 結構一致，都是由 Meta 的長期付款義務支撐專案債</td>
+        </tr>
+        <tr>
+          <td>3. 把 GPU 汰換與折舊風險轉出去</td>
+          <td>CoreWeave Q3 折舊攤銷 18.89 億美元；Nvidia 從 GB300 到 Vera Rubin 約一年一代</td>
+          <td>Meta 買的是幾年期的容量，合約到期後 GPU 的殘值風險在 CoreWeave 與債權人身上</td>
+        </tr>
+        <tr>
+          <td>4. 搶到最新 Nvidia 晶片</td>
+          <td>2025 年訂單提供 GB300；2026 年訂單包含 Vera Rubin 首批部署；Nvidia 2026-01 以 20 億美元入股 CoreWeave，也以 20 億美元入股 Nebius</td>
+          <td>Nvidia 投資的 neocloud 常優先拿到新晶片，Meta 透過它們多一條取得配額的管道</td>
+        </tr>
+        <tr>
+          <td>5. 供應商多元化與議價</td>
+          <td>Google Cloud 6 年逾 100 億（2025-08）；Oracle 約 200 億（報導，2025-10 確認）；Nebius 最高 270 億（2026-03）；Meta 稱這是「組合式基礎設施策略」</td>
+          <td>不依賴單一雲端或 Microsoft；多家 neocloud 競爭，Meta 能壓低價格、分散交付風險</td>
+        </tr>
+        <tr>
+          <td>6. 電力與機房</td>
+          <td>CoreWeave 已簽約電力逾 4.6 GW、運作中逾 1.7 GW（Q3 財報新聞稿）</td>
+          <td>電力是 AI 擴張最大瓶頸，CoreWeave 已鎖定的電力與場址本身就是 Meta 要買的東西</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Meta 付出什麼、握有什麼籌碼</h3>
+  <ul>
+    <li><span class="tag fact">事實</span>Meta 不需出保證（依目前報導）：PitchBook 列出的擔保品是 GPU、Meta 合約與專案股權，沒有提到 Meta 的保證。</li>
+    <li><span class="tag infer">推論</span>但貸款信用其實來自 Meta：預期投資等級、利差只有 SOFR+325bp，遠低於 CoreWeave 自家無擔保債的市場殖利率，差距來自 Meta 的付款義務。S&amp;P 把 Hyperion 合資評為 A+，只比 Meta 低一級（FT）。</li>
+    <li><span class="tag fact">事實</span>終止權：MSA 只能有因終止；付款以交付與可用性為前提。CoreWeave 交付延遲或服務不達標，Meta 就有空間減付或終止。</li>
+    <li><span class="tag fact">事實</span>Meta 慣用把風險推給供應商的條款：Nebius 的 150 億美元只有在 Nebius 賣不給別人時才由 Meta 買；Meta 10-Q 也揭露最高 147.2 億美元的「或有」雲端容量義務。</li>
+    <li><span class="tag infer">推論</span>籌碼不對稱：Meta 約佔 CoreWeave 積壓的四分之一，SPV 還款完全仰賴 Meta；Meta 在續約、定價與交付條件上占上風。</li>
+  </ul>
+
+  <h3>另一面：Meta 與 CoreWeave 各自的風險</h3>
+  <div class="compare-2">
+    <div class="card">
+      <h4>Meta 承擔的風險</h4>
+      <ul>
+        <li>交易對手風險：CoreWeave CDS 1,314bp，若財務出事，算力交付可能中斷（分析）</li>
+        <li>固定承諾累積：不可取消承諾從 2026-03 的 2,376.7 億增至 2026-09 的 4,545.2 億（Meta 10-Q）</li>
+        <li>Meta 已為部分多年期基礎設施採購存入 108 億美元託管資金（10-Q；交易對手未具名）</li>
+        <li>表外結構被市場視為隱性債務，未來評等可能把它算進槓桿（分析）</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>對 CoreWeave 的含意</h4>
+      <ul>
+        <li>客戶集中加深：Meta 合約約佔積壓 26.6%（計算）</li>
+        <li>專案貸款綁定單一客戶，DSCR 下限 1.15x，Meta 若減量會直接觸發契約壓力（分析）</li>
+        <li>Meta 同時自建（Hyperion、德州 100 億資料中心），長期可能降低對外租用（分析）</li>
+        <li>Meta 議價力強，CoreWeave 的定價與利潤空間受壓（分析）</li>
+      </ul>
+    </div>
+  </div>
+  <blockquote class="quote">
+    <p>They’re going to continue to do it themselves, but they’re also going to continue to do it with us. There’s just too much risk not to.</p>
+    <cite>CoreWeave 執行長 Mike Intrator，CNBC，2026-04-09</cite>
+  </blockquote>
+</section>
+
+<section class="chapter" id="ch-4">
+  <div class="ch-num">04</div>
+  <h2>最近四季財務趨勢</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>百萬美元</th><th class="num">2025 Q4</th><th class="num">2026 Q1</th><th class="num">2026 Q2</th><th class="num">2026 Q3</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>營收</td><td class="num">1,572</td><td class="num">2,078</td><td class="num">2,575</td><td class="num">3,661</td></tr>
+        <tr><td>營業利益（虧損）</td><td class="num warn">(89)</td><td class="num warn">(144)</td><td class="num warn">(49)</td><td class="num">207</td></tr>
+        <tr><td>利息費用淨額</td><td class="num">388</td><td class="num">536</td><td class="num">640</td><td class="num">846</td></tr>
+        <tr><td>淨損</td><td class="num warn">(452)</td><td class="num warn">(740)</td><td class="num warn">(626)</td><td class="num warn">(709)</td></tr>
+        <tr><td>Adjusted EBITDA</td><td class="num">898</td><td class="num">1,157</td><td class="num">1,510</td><td class="num">2,256</td></tr>
+        <tr><td>營運現金流</td><td class="num">1,559</td><td class="num">2,984</td><td class="num">679</td><td class="num">1,975</td></tr>
+        <tr><td>資本支出（現金）</td><td class="num">4,060</td><td class="num">7,695</td><td class="num">6,422</td><td class="num">9,441</td></tr>
+        <tr><td>自由現金流（計算）</td><td class="num warn">(2,501)</td><td class="num warn">(4,711)</td><td class="num warn">(5,743)</td><td class="num warn">(7,466)</td></tr>
+        <tr><td>現金及約當現金</td><td class="num">3,127</td><td class="num">2,244</td><td class="num">5,524</td><td class="num">4,122</td></tr>
+        <tr><td>帳面總債務</td><td class="num">21,373</td><td class="num">24,859</td><td class="num">35,068</td><td class="num">46,873</td></tr>
+        <tr><td>營收積壓（Backlog，十億）</td><td class="num">66.8</td><td class="num">99.4</td><td class="num">104</td><td class="num">132.5</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small muted">2026 Q2 營運現金流為計算值：前九個月 5,638 − Q1 2,984 − Q3 1,975。自由現金流 = 營運現金流 − 購置不動產與設備。帳面總債務為流動與非流動債務合計（扣除未攤銷折價），Q3 本金為 47,505。</p>
+
+  <figure class="fig">
+    <div class="fig-title">營收、利息與資本支出（百萬美元）</div>
+    <p class="fig-take">營收一年成長 168%，但資本支出每季都是營收的 2.5–3.7 倍，利息費用成長速度跟營收差不多（Q3 年增 173%）。</p>
+    <div class="chart-legend">
+      <span><i style="background:#2a78d6"></i>營收</span>
+      <span><i style="background:#eb6834"></i>利息費用淨額</span>
+      <span><i style="background:#d03b3a"></i>資本支出</span>
+    </div>
+    <svg viewBox="0 0 640 280" width="100%" height="auto" role="img" aria-label="四季營收、利息與資本支出長條圖">
+      <g fill="#77766f" font-family="JetBrains Mono,monospace" font-size="11">
+        <text x="70" y="24">0</text>
+        <text x="56" y="84">2,500</text>
+        <text x="56" y="144">5,000</text>
+        <text x="56" y="204">7,500</text>
+        <text x="48" y="256">10,000</text>
+      </g>
+      <g stroke="#ecebe7" stroke-width="1">
+        <path d="M80 20 H620 M80 80 H620 M80 140 H620 M80 200 H620 M80 260 H620"/>
+      </g>
+      <!-- scale: 10000 = 240px, y=260-v*0.024; groups at x=120,250,380,510 -->
+      <!-- Q4: 1572,388,4060 -->
+      <g>
+        <rect x="110" y="222.3" width="28" height="37.7" fill="#2a78d6"/>
+        <rect x="142" y="250.7" width="28" height="9.3" fill="#eb6834"/>
+        <rect x="174" y="162.6" width="28" height="97.4" fill="#d03b3a"/>
+        <text x="156" y="276" text-anchor="middle" font-size="12" fill="#4a4945" font-family="Noto Sans TC,sans-serif">2025 Q4</text>
+      </g>
+      <g>
+        <rect x="240" y="210.1" width="28" height="49.9" fill="#2a78d6"/>
+        <rect x="272" y="247.1" width="28" height="12.9" fill="#eb6834"/>
+        <rect x="304" y="75.3" width="28" height="184.7" fill="#d03b3a"/>
+        <text x="286" y="276" text-anchor="middle" font-size="12" fill="#4a4945" font-family="Noto Sans TC,sans-serif">2026 Q1</text>
+      </g>
+      <g>
+        <rect x="370" y="198.2" width="28" height="61.8" fill="#2a78d6"/>
+        <rect x="402" y="244.6" width="28" height="15.4" fill="#eb6834"/>
+        <rect x="434" y="105.9" width="28" height="154.1" fill="#d03b3a"/>
+        <text x="416" y="276" text-anchor="middle" font-size="12" fill="#4a4945" font-family="Noto Sans TC,sans-serif">2026 Q2</text>
+      </g>
+      <g>
+        <rect x="500" y="172.1" width="28" height="87.9" fill="#2a78d6"/>
+        <rect x="532" y="239.7" width="28" height="20.3" fill="#eb6834"/>
+        <rect x="564" y="33.4" width="28" height="226.6" fill="#d03b3a"/>
+        <text x="546" y="276" text-anchor="middle" font-size="12" fill="#4a4945" font-family="Noto Sans TC,sans-serif">2026 Q3</text>
+      </g>
+    </svg>
+    <div class="fig-source">資料來源：CoreWeave 財報新聞稿與 10-Q；自由現金流與部分項目為計算值。長條高度依百萬美元線性比例。</div>
+  </figure>
+</section>
+
+<section class="chapter" id="ch-5">
+  <div class="ch-num">05</div>
+  <h2>現金與流動性</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>項目</th><th class="num">百萬美元</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>現金及約當現金</td><td class="num">4,122</td></tr>
+        <tr><td>受限現金（流動 1,405 + 非流動 877）</td><td class="num">2,282</td></tr>
+        <tr><td>有價證券</td><td class="num">62</td></tr>
+        <tr><td>既有額度未動用（循環額度、DDTL 4.0、DDTL 5.5）</td><td class="num">5,653</td></tr>
+        <tr><td>公司定義總流動性</td><td class="num">9,837</td></tr>
+        <tr><td>一年內到期債務（帳面，追索 9,183 + 無追索 1,389）</td><td class="num warn">10,572</td></tr>
+        <tr><td>2026 年剩餘 + 2027 年到期本金</td><td class="num warn">13,407</td></tr>
+        <tr><td>Q4 隱含資本支出（全年指引 370–390 億 − 前九月 235.58 億）</td><td class="num warn">13,442–15,442</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>公司在 10-Q 表示現金加既有額度足以支應未來 12 個月的義務，並遵守所有貸款契約（截至 2026-09-30），沒有持續經營疑慮的字眼。CEO 另提到未來三個月預計收到約 90 億美元客戶預付款與押金。但若沒有新融資，總流動性 98.4 億美元不足以同時涵蓋 134 億美元到期本金與 Q4 的大額資本支出，公司高度依賴持續借新還舊。</p>
+  <p>前九個月實付現金利息 13.39 億美元（已扣資本化利息），合約利息 18.41 億美元。</p>
+</section>
+
+<section class="chapter" id="ch-6">
+  <div class="ch-num">06</div>
+  <h2>借貸結構（2026-09-30）</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>債務</th><th class="num">本金（百萬）</th><th class="num">有效利率</th><th>到期</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>DDTL 1.0</td><td class="num">1,139</td><td class="num warn">15%</td><td>2028-03</td></tr>
+        <tr><td>DDTL 2.0</td><td class="num">2,796</td><td class="num">11%</td><td>2030-08</td></tr>
+        <tr><td>DDTL 2.1</td><td class="num">2,494</td><td class="num">9%</td><td>2031-03</td></tr>
+        <tr><td>DDTL 3.0</td><td class="num">2,323</td><td class="num">9%</td><td>2030-08</td></tr>
+        <tr><td>DDTL 4.0（無追索）</td><td class="num">4,583</td><td class="num">7%</td><td>2032-03</td></tr>
+        <tr><td>DDTL 5.0（SOFR+4.50%）</td><td class="num">2,749</td><td class="num">9%</td><td>2031-11</td></tr>
+        <tr><td>DDTL 5.5（SOFR+5.50%）</td><td class="num">1,555</td><td class="num">11%</td><td>2031-09</td></tr>
+        <tr><td>2030 優先票據</td><td class="num">2,000</td><td class="num">10%</td><td>2030-06</td></tr>
+        <tr><td>2031 9.00% 優先票據</td><td class="num">1,750</td><td class="num">10%</td><td>2031-02</td></tr>
+        <tr><td>2031 9.75% 優先票據</td><td class="num">2,750</td><td class="num">10%</td><td>2031-10</td></tr>
+        <tr><td>2032 9.625% 優先票據</td><td class="num">1,250</td><td class="num">10%</td><td>2032-07</td></tr>
+        <tr><td>2032 歐元 8.50% 優先票據</td><td class="num">2,272</td><td class="num">9%</td><td>2032-07</td></tr>
+        <tr><td>2031 可轉債</td><td class="num">2,588</td><td class="num">2%</td><td>2031-12</td></tr>
+        <tr><td>2032 1.75% 可轉債</td><td class="num">4,000</td><td class="num">2%</td><td>2032-10</td></tr>
+        <tr><td>2033 2.875% 可轉債</td><td class="num">4,200</td><td class="num">3%</td><td>2033-04</td></tr>
+        <tr><td>循環信用額度</td><td class="num">1,200</td><td class="num">7%</td><td>2029-11</td></tr>
+        <tr><td>OEM／軟體授權融資（追索）</td><td class="num">6,891</td><td class="num">10%</td><td>2026-12 至 2030-07</td></tr>
+        <tr><td>OEM 融資（無追索）</td><td class="num">770</td><td class="num">9%</td><td>2026-10 至 2028-08</td></tr>
+        <tr><td>Magnetar 貸款</td><td class="num">195</td><td class="num warn">12%</td><td>2029-01</td></tr>
+        <tr><td><strong>合計</strong></td><td class="num"><strong>47,505</strong></td><td class="num">7.90%（加權，計算）</td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>有效利率為 10-Q 揭露的四捨五入整數，含折價與發行成本攤銷。本金到期：2026 年剩餘 2,433、2027 年 10,974、2028 年 5,479、2029 年 4,727、2030 年 4,247、之後 19,645（百萬美元）。另有營業租賃負債 18,697 與融資租賃負債 649 未計入上表。</p>
+</section>
+
+<section class="chapter" id="ch-7">
+  <div class="ch-num">07</div>
+  <h2>利率試算：新增貸款前後</h2>
+  <p>現行 SOFR：3.98%（2026-11-27，紐約聯準銀行；30 日平均 3.93%）。</p>
+  <span class="formula">新貸款票面利率 = SOFR 3.98% + 3.25% = 7.23%</span>
+  <span class="formula">首年現金利息 = $4,300M × 7.23% = $311M</span>
+  <span class="formula">既有加權利率 = Σ（各債務本金 × 有效利率）÷ 總本金 $47,505M = 7.90%</span>
+  <span class="formula">新增後加權利率 = ($3,754M + $311M) ÷ ($47,505M + $4,300M) = 7.85%</span>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>指標（皆為估算）</th><th class="num">數值</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>新貸款票面（SOFR+3.25%）</td><td class="num">7.23%</td></tr>
+        <tr><td>新貸款含 OID 到期殖利率（PitchBook）</td><td class="num">7.91%–8.03%</td></tr>
+        <tr><td>新貸款首年利息（票面／殖利率基礎）</td><td class="num">$311M／$340–345M</td></tr>
+        <tr><td>SOFR ±50bp 敏感度（3.48%／4.48%）</td><td class="num">$289M／$332M</td></tr>
+        <tr><td>實拿現金（OID 98.5–99）</td><td class="num">$4,236–4,257M</td></tr>
+        <tr><td>既有債務加權有效利率</td><td class="num">7.90%</td></tr>
+        <tr><td>既有債務排除可轉債後加權利率</td><td class="num">9.52%</td></tr>
+        <tr><td>Q3 合約利息年化 ÷ 平均帳面債務</td><td class="num">7.48%</td></tr>
+        <tr><td>Q3 利息費用淨額年化 ÷ 平均帳面債務</td><td class="num">8.26%</td></tr>
+        <tr><td>新增後全體加權利率（票面／殖利率基礎）</td><td class="num">7.85%／7.90–7.91%</td></tr>
+        <tr><td>新增後年化利息（以加權利率計）</td><td class="num">$4,065–4,100M</td></tr>
+        <tr><td>Q4 指引利息 10.5–11.5 億 年化 + 新貸款</td><td class="num">$4,511–4,945M</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>新貸款利率低於 CoreWeave 非可轉債的平均 9.52%，也比 DDTL 5.0（SOFR+4.50%）、DDTL 5.5（SOFR+5.50%）便宜，所以會小幅拉低整體加權利率。但整體利率被大量低票息可轉債（1.75%–2.875%，共 108 億美元）壓低，這部分的代價是股權稀釋。新貸款為攤還型，首年利息是上限；過去 DDTL 都要求至少 95% 浮動部位做利率交換，實際鎖定利率尚未揭露。</p>
+</section>
+
+<section class="chapter" id="ch-8">
+  <div class="ch-num">08</div>
+  <h2>償債能力指標</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>指標（計算值）</th><th>公式與輸入</th><th class="num">數值</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>EBIT 利息保障</td><td>Q3 營業利益 207 ÷ 利息淨額 846</td><td class="num warn">0.24x</td></tr>
+        <tr><td>調整後營業利益保障</td><td>Q3 379 ÷ 846</td><td class="num warn">0.45x</td></tr>
+        <tr><td>Adj. EBITDA 利息保障（Q3）</td><td>2,256 ÷ 846</td><td class="num">2.67x</td></tr>
+        <tr><td>Adj. EBITDA 利息保障（近四季）</td><td>5,821 ÷ 2,410</td><td class="num">2.42x</td></tr>
+        <tr><td>債務 ÷ 近四季 Adj. EBITDA</td><td>47,505 ÷ 5,821</td><td class="num warn">8.2x</td></tr>
+        <tr><td>同上，新增 43 億後</td><td>51,805 ÷ 5,821</td><td class="num warn">8.9x</td></tr>
+        <tr><td>債務 ÷ Q3 年化 Adj. EBITDA</td><td>47,505 ÷ 9,024</td><td class="num">5.3x</td></tr>
+        <tr><td>同上，新增 43 億後</td><td>51,805 ÷ 9,024</td><td class="num">5.7x</td></tr>
+        <tr><td>淨債務（扣現金與有價證券）</td><td>47,505 − 4,122 − 62</td><td class="num">$43,321M</td></tr>
+        <tr><td>含租賃負債的調整後債務</td><td>47,505 + 18,697 + 649</td><td class="num">$66,851M</td></tr>
+        <tr><td>總負債 ÷ 股東權益</td><td>87,456 ÷ 4,025</td><td class="num warn">21.7x</td></tr>
+        <tr><td>利息 ÷ 營收（Q3）</td><td>846 ÷ 3,661</td><td class="num warn">23.1%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>近四季 = 2025 Q4 + 2026 前三季。Adjusted EBITDA 是公司自訂的非 GAAP 指標，排除了每季近 19 億美元的折舊；GPU 折舊快，EBITDA 會高估實際償債能力。</p>
+</section>
+
+<section class="chapter" id="ch-9">
+  <div class="ch-num">09</div>
+  <h2>財務警訊（依嚴重度）</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>嚴重度</th><th>警訊</th><th>依據</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="lvl xh">極高</span></td><td>自由現金流持續大幅為負</td><td>Q3 −74.7 億；前九月 −179.2 億；Q4 隱含資本支出 134–154 億</td></tr>
+        <tr><td><span class="lvl xh">極高</span></td><td>利息遠超營業利益</td><td>Q3 EBIT 僅能支付 24% 利息；連續四季淨損，累計虧損 47.2 億</td></tr>
+        <tr><td><span class="lvl h">高</span></td><td>2027 再融資高牆</td><td>2027 到期 109.7 億；一年內到期債務 105.7 億 vs 現金 41.2 億</td></tr>
+        <tr><td><span class="lvl h">高</span></td><td>債市在定價違約</td><td>五年 CDS 1,314bp（ICE 一度 1,534bp）；2032 9.625% 債跌至 74.9、2031 債殖利率約 17%–18%；三大評等皆垃圾級</td></tr>
+        <tr><td><span class="lvl h">高</span></td><td>槓桿極高</td><td>債務／近四季 Adj. EBITDA 8.2x，新增後 8.9x；負債／權益 21.7x；含租賃債務 668.5 億</td></tr>
+        <tr><td><span class="lvl mh">中高</span></td><td>客戶與合約集中</td><td>Q3 前兩大客戶佔營收 54%（30% + 24%）；新貸款還款完全仰賴 Meta 合約，契約內含客戶合約事件強制提前還款</td></tr>
+        <tr><td><span class="lvl m">中</span></td><td>部分合約變得可取消</td><td>Q3 有 19 億美元遞延收入因合約變為可取消，被重分類為客戶負債</td></tr>
+        <tr><td><span class="lvl m">中</span></td><td>股權稀釋</td><td>2032、2033 可轉債約 7,630 萬股，加 ATM 3,500 萬股，約為流通股 5.54 億的 20%；2026 年已私募 29.8 億</td></tr>
+        <tr><td><span class="lvl m">中</span></td><td>資產層層抵押、表外債務</td><td>SPV 已質押 222 億非流動資產與 37 億流動資產；Bloomberg 稱新貸款可留在表外，無擔保債權人順位後移</td></tr>
+        <tr><td><span class="lvl m">中</span></td><td>Nvidia 依賴</td><td>Nvidia 同時是 GPU 供應商、股東（2026-01 以 $87.20 認購 20 億）與合作夥伴</td></tr>
+        <tr><td><span class="lvl m">中</span></td><td>內控重大缺失未完全改善</td><td>10-Q 仍列出先前發現的 IT 一般控制與職能分工重大缺失</td></tr>
+        <tr><td><span class="lvl l">低–中</span></td><td>利率與契約風險</td><td>多筆 DDTL 為 SOFR 浮動；新貸款 DSCR 下限 1.15x；截至 9/30 契約皆遵守</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="chapter" id="ch-10">
+  <div class="ch-num">10</div>
+  <h2>資料來源與免責聲明</h2>
+  <ul class="sources">
+    <li><a href="https://pitchbook.com/news/articles/coreweave-launches-4-3b-leveraged-loan-to-finance-gpus">CoreWeave launches $4.3B leveraged loan to finance GPUs</a><span class="site">PitchBook · 2026-12-01</span></li>
+    <li><a href="https://www.bloomberg.com/news/articles/2026-11-30/coreweave-kicks-off-sale-of-4-3-billion-chip-loan-tied-to-meta">CoreWeave Launches $4.3 Billion AI Chip Loan Backed by Meta Contract</a><span class="site">Bloomberg · 2026-11-30</span></li>
+    <li><a href="https://www.investing.com/news/stock-market-news/coreweave-seeks-43-billion-loan-to-finance-gpu-infrastructure-for-meta-contract-5055625">CoreWeave seeks $4.3 billion loan to finance GPU infrastructure for Meta contract</a><span class="site">Investing.com / Reuters · 2026-11-30</span></li>
+    <li><a href="https://finance.yahoo.com/markets/article/coreweave-seeks-43-billion-loan-tied-to-meta-contract-133814476.html">CoreWeave seeks $4.3 billion loan tied to Meta contract</a><span class="site">Yahoo Finance · 2026-11-30</span></li>
+    <li><a href="https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm">CoreWeave 10-Q（2026 Q3）</a><span class="site">SEC EDGAR · 2026-11-12</span></li>
+    <li><a href="https://www.sec.gov/Archives/edgar/data/1769628/000176962826000461/coreweave3q26earningspress.htm">CoreWeave Q3 2026 財報新聞稿</a><span class="site">SEC EDGAR · 2026-11-10</span></li>
+    <li><a href="https://www.sec.gov/Archives/edgar/data/1769628/000176962826000362/coreweave2q26earningspress.htm">CoreWeave Q2 2026 財報新聞稿</a><span class="site">SEC EDGAR · 2026-08-11</span></li>
+    <li><a href="https://www.sec.gov/Archives/edgar/data/1769628/000176962826000220/coreweave1q26earningspress.htm">CoreWeave Q1 2026 財報新聞稿</a><span class="site">SEC EDGAR · 2026-05-07</span></li>
+    <li><a href="https://www.sec.gov/Archives/edgar/data/1769628/000176962826000094/coreweave4q25earningspress.htm">CoreWeave Q4 2025 財報新聞稿</a><span class="site">SEC EDGAR · 2026-02-26</span></li>
+    <li><a href="https://www.sec.gov/Archives/edgar/data/1769628/000176962826000154/crwv-20260331.htm">8-K：Meta 約 210 億美元新訂單</a><span class="site">SEC EDGAR · 2026-04-09</span></li>
+    <li><a href="https://markets.newyorkfed.org/api/rates/all/latest.csv">SOFR 最新資料</a><span class="site">紐約聯準銀行 · 2026-11-27</span></li>
+    <li><a href="https://www.benzinga.com/markets/tech/26/11/63657437/cds-dont-lie-chamath-warns-as-credit-markets-sound-the-alarm">CDS Don’t Lie: credit markets sound alarm on AI spending</a><span class="site">Benzinga / Reuters · 2026-11-25</span></li>
+    <li><a href="https://www.bloomberg.com/news/articles/2026-11-25/coreweave-nvidia-credit-risk-hit-fresh-highs-as-ai-fears-mount">CoreWeave, Nvidia Credit Risk Hits Record</a><span class="site">Bloomberg · 2026-11-25</span></li>
+    <li><a href="https://www.investing.com/news/stock-market-news/coreweave-bonds-hit-record-lows-as-ai-trade-concerns-return-5048907">CoreWeave bonds hit record lows as AI trade concerns return</a><span class="site">Investing.com · 2026-11-24</span></li>
+    <li><a href="https://www.sec.gov/Archives/edgar/data/1769628/000176962825000050/crwv-20250925.htm">8-K：Meta 約 142 億美元訂單與 MSA</a><span class="site">SEC EDGAR · 2025-09-30</span></li>
+    <li><a href="https://www.cnbc.com/2026/04/09/meta-commits-to-spending-additional-21-billion-with-coreweave-.html">Meta commits to spending additional $21 billion with CoreWeave</a><span class="site">CNBC · 2026-04-09</span></li>
+    <li><a href="https://www.coreweave.com/news/coreweave-and-meta-announce-21-billion-expanded-ai-infrastructure-agreement">CoreWeave and Meta announce $21 billion expanded agreement</a><span class="site">CoreWeave · 2026-04-09</span></li>
+    <li><a href="https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Reports-Third-Quarter-2026-Results/default.aspx">Meta Reports Third Quarter 2026 Results</a><span class="site">Meta IR · 2026-10</span></li>
+    <li><a href="https://stockanalysis.com/stocks/meta/transcripts/718643-q3-2026/">Meta Q3 2026 earnings call transcript</a><span class="site">StockAnalysis · 2026-10</span></li>
+    <li><a href="https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/meta-20260930.htm">Meta 10-Q（2026 Q3）承諾與或有事項</a><span class="site">SEC EDGAR · 2026-10-22</span></li>
+    <li><a href="https://www.sec.gov/Archives/edgar/data/1326801/000162828026028526/meta-20260331.htm">Meta 10-Q（2026 Q1）承諾與或有事項</a><span class="site">SEC EDGAR · 2026-03-31 季度</span></li>
+    <li><a href="https://investor.atmeta.com/investor-news/press-release-details/2025/Meta-Announces-Joint-Venture-with-Funds-Managed-by-Blue-Owl-Capital-to-Develop-Hyperion-Data-Center/">Meta announces JV with Blue Owl for Hyperion</a><span class="site">Meta IR · 2025-10-21</span></li>
+    <li><a href="https://www.ft.com/content/d0344253-b0a2-4c6d-8b97-520243678afd">A closer look at the record-smashing Hyperion bond sale</a><span class="site">Financial Times · 2025-10</span></li>
+    <li><a href="https://nebius.com/newsroom/nebius-signs-new-ai-infrastructure-agreement-with-meta">Nebius signs new AI infrastructure agreement with Meta</a><span class="site">Nebius · 2026-03-16</span></li>
+    <li><a href="https://www.reuters.com/business/meta-signs-over-10-billion-cloud-deal-with-google-source-says-2025-08-21/">Meta signs over $10 billion cloud deal with Google</a><span class="site">Reuters · 2025-08-21</span></li>
+    <li><a href="https://www.cnbc.com/2025/10/16/oracle-confirms-meta-cloud-deal-.html">Oracle stock rises as company confirms Meta cloud deal</a><span class="site">CNBC · 2025-10-16</span></li>
+  </ul>
+  <div class="note info">
+    <strong>免責聲明。</strong>
+    本報告僅整理公開資料並做試算，不構成投資建議。標示為計算或估算的數字由引用來源推得；新貸款最終定價、利率交換鎖定水準與會計處理尚未公布，可能與試算不同。
+  </div>
+</section>
+</main>
+</div>
+<script>
+(function () {
+  var toc = document.getElementById("toc-list");
+  var jump = document.getElementById("mobile-jump");
+  var chapters = document.querySelectorAll("section.chapter");
+  chapters.forEach(function (ch, i) {
+    var title = ch.querySelector("h2");
+    if (!title) return;
+    var li = document.createElement("li");
+    var a = document.createElement("a");
+    a.href = "#" + ch.id;
+    a.textContent = title.textContent;
+    li.appendChild(a);
+    toc.appendChild(li);
+    var opt = document.createElement("option");
+    opt.value = ch.id;
+    opt.textContent = (i + 1) + ". " + title.textContent;
+    jump.appendChild(opt);
+  });
+  jump.addEventListener("change", function () {
+    var el = document.getElementById(jump.value);
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  if ("IntersectionObserver" in window) {
+    var links = toc.querySelectorAll("a");
+    var map = {};
+    links.forEach(function (a) { map[a.getAttribute("href").slice(1)] = a; });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          links.forEach(function (a) { a.classList.remove("active"); });
+          var hit = map[en.target.id];
+          if (hit) hit.classList.add("active");
+        }
+      });
+    }, { rootMargin: "0px 0px -70% 0px", threshold: 0.1 });
+    chapters.forEach(function (ch) { io.observe(ch); });
+  }
+})();
+</script>
+</body>
+</html>

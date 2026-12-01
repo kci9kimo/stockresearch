@@ -1,0 +1,23 @@
+<svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+          <defs>
+            <radialGradient id="sg1" cx="85%" cy="15%" r="80%"><stop offset="0" stop-color="#2c2158"/><stop offset="1" stop-color="#0b0f17"/></radialGradient>
+            <linearGradient id="sg2" x1="0" x2="1"><stop offset="0" stop-color="#7aa2ff"/><stop offset="1" stop-color="#a98bff"/></linearGradient>
+            <linearGradient id="sg3" x1="0" x2="1"><stop offset="0" stop-color="#e9b35a"/><stop offset="1" stop-color="#f0716a"/></linearGradient>
+          </defs>
+          <rect width="600" height="400" fill="url(#sg1)"/>
+          <g stroke="rgba(255,255,255,.06)"><path d="M0 100H600M0 200H600M0 300H600M150 0V400M300 0V400M450 0V400"/></g>
+          <text x="40" y="44" fill="rgba(255,255,255,.6)" font-family="JetBrains Mono,monospace" font-size="12" letter-spacing="2">2027 AI PROGRESS · ×2024</text>
+          <!-- scale: 1x = 64px, origin x=150 -->
+          <g font-family="Noto Sans TC,sans-serif" font-size="13" fill="rgba(255,255,255,.75)">
+            <g stroke="rgba(255,255,255,.12)" stroke-dasharray="2 4"><path d="M150 60V352M214 60V352M278 60V352M342 60V352M406 60V352M470 60V352M534 60V352"/></g>
+            <text x="40" y="86">市場定價</text><rect x="150" y="72" width="38" height="20" rx="3" fill="rgba(255,255,255,.35)"/><rect x="169" y="72" width="19" height="20" rx="3" fill="rgba(255,255,255,.55)"/><text x="196" y="87" font-family="JetBrains Mono,monospace" fill="#fff">0.3–0.6x</text>
+            <text x="40" y="132">2024 常態</text><rect x="150" y="118" width="64" height="20" rx="3" fill="rgba(122,162,255,.55)"/><text x="222" y="133" font-family="JetBrains Mono,monospace" fill="#fff">1.0x</text>
+            <text x="40" y="178">保守 P20</text><rect x="150" y="164" width="115" height="20" rx="3" fill="url(#sg2)" opacity=".7"/><text x="273" y="179" font-family="JetBrains Mono,monospace" fill="#fff">1.8x</text>
+            <text x="40" y="224">監管減速</text><rect x="150" y="210" width="128" height="20" rx="3" fill="url(#sg2)" opacity=".8"/><text x="286" y="225" font-family="JetBrains Mono,monospace" fill="#fff">~2.0x</text>
+            <text x="40" y="270" fill="#e9b35a" font-weight="700">SALP 中位數</text><rect x="150" y="256" width="192" height="20" rx="3" fill="url(#sg3)"/><text x="350" y="271" font-family="JetBrains Mono,monospace" fill="#e9b35a" font-weight="600">3.0x</text>
+            <text x="40" y="316">樂觀 P80</text><rect x="150" y="302" width="397" height="20" rx="3" fill="url(#sg3)" opacity=".55"/><text x="488" y="317" font-family="JetBrains Mono,monospace" fill="#fff">6.2x</text>
+          </g>
+          <!-- gap marker -->
+          <g stroke="#f0716a" stroke-width="1.6" fill="none"><path d="M188 360 V372 H342 V360"/></g>
+          <text x="265" y="390" text-anchor="middle" fill="#f0716a" font-family="Noto Sans TC,sans-serif" font-size="12.5" font-weight="700">市場與 SALP 差距 5–10 倍</text>
+        </svg>

@@ -1,0 +1,26 @@
+<svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <radialGradient id="fg1" cx="30%" cy="40%" r="70%"><stop offset="0" stop-color="#1d3b5c"/><stop offset="1" stop-color="#0b0f17"/></radialGradient>
+              <linearGradient id="fg2" x1="0" x2="1"><stop offset="0" stop-color="#47d1bd"/><stop offset="1" stop-color="#7aa2ff"/></linearGradient>
+            </defs>
+            <rect width="600" height="400" fill="url(#fg1)"/>
+            <g stroke="rgba(255,255,255,.06)">
+              <path d="M0 100H600M0 200H600M0 300H600M150 0V400M300 0V400M450 0V400"/>
+            </g>
+            <!-- 27 / 73 split ring -->
+            <g transform="translate(220 200)">
+              <circle r="128" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="34"/>
+              <circle r="128" fill="none" stroke="#e9b35a" stroke-width="34" stroke-dasharray="587 804" transform="rotate(-90)" opacity=".92"/>
+              <circle r="128" fill="none" stroke="url(#fg2)" stroke-width="34" stroke-dasharray="217 804" stroke-dashoffset="-587" transform="rotate(-90)"/>
+              <circle r="88" fill="none" stroke="rgba(255,255,255,.08)" stroke-dasharray="2 6"/>
+              <text y="-8" text-anchor="middle" fill="#fff" font-family="JetBrains Mono,monospace" font-size="46" font-weight="600">27%</text>
+              <text y="24" text-anchor="middle" fill="rgba(255,255,255,.6)" font-family="Noto Sans TC,sans-serif" font-size="14">付費使用者推論</text>
+              <text y="46" text-anchor="middle" fill="rgba(233,179,90,.9)" font-family="Noto Sans TC,sans-serif" font-size="13">73% 訓練與免費補貼</text>
+            </g>
+            <!-- side bars: three viewpoints -->
+            <g transform="translate(420 110)" font-family="JetBrains Mono,monospace" font-size="12" fill="rgba(255,255,255,.65)">
+              <text>VIEW 1</text><rect y="10" width="150" height="8" rx="4" fill="rgba(255,255,255,.08)"/><rect y="10" width="112" height="8" rx="4" fill="#47d1bd"/>
+              <text y="62">VIEW 2</text><rect y="72" width="150" height="8" rx="4" fill="rgba(255,255,255,.08)"/><rect y="72" width="75" height="8" rx="4" fill="#7aa2ff"/><rect x="75" y="72" width="75" height="8" rx="4" fill="#e9b35a" opacity=".55"/>
+              <text y="124">VIEW 3</text><rect y="134" width="150" height="8" rx="4" fill="rgba(255,255,255,.08)"/><rect y="134" width="128" height="8" rx="4" fill="#f0716a"/>
+            </g>
+          </svg>
