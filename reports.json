@@ -6,18 +6,11 @@
       "slug": "INTC_EMIB-T_Yield_Check_2026",
       "path": "INTC_EMIB-T_Yield_Check_2026.html",
       "date": "2026-12-01",
+      "ticker": "INTC",
       "summary": "查證 X 帳號一再宣稱的「EMIB-T 零良率」。結論：載板良率確實很差、還不能量產，但公開證據都落在 20–60%，沒有任何可查來源支持「接近 0%」。資料截至 2026-12-01（台北時間）。",
-      "tags": ["半導體", "查證"],
-      "featured": true,
-      "cta": "閱讀查證報告",
-      "art": {
-        "file": "card-art/INTC_EMIB-T_Yield_Check_2026.svg",
-        "background": "#0a1418"
-      },
-      "stats": [
-        { "value": "不成立", "label": "「接近 0%」幾乎可以確定不成立", "tone": "teal", "mono": false },
-        { "value": "35–45%", "label": "業界載板良率，3Q26 至 9 月", "tone": "gold" },
-        { "value": "2028", "label": "聯發科風險在 v9，非 2027 年營收", "tone": "red" }
+      "tags": [
+        "半導體",
+        "查證"
       ]
     },
     {
@@ -25,18 +18,11 @@
       "slug": "CRWV_Meta_Loan_Report_2026",
       "path": "CRWV_Meta_Loan_Report_2026.html",
       "date": "2026-12-01",
+      "ticker": "CRWV",
       "summary": "新貸款本身條件不差（SOFR+3.25%，預期投資等級），但 CoreWeave 母公司層級已是高槓桿、負自由現金流、利息遠超營業利益的狀態，債市正在定價違約風險。資料截至 2026-12-01（台北時間）。",
-      "tags": ["公司財務", "信用風險"],
-      "featured": false,
-      "cta": "閱讀財務體檢",
-      "art": {
-        "file": "card-art/CRWV_Meta_Loan_Report_2026.svg",
-        "background": "#120a0c"
-      },
-      "stats": [
-        { "value": "$47.5B", "label": "總債務本金，截至 2026-09-30", "tone": "gold" },
-        { "value": "0.24x", "label": "Q3 營業利益只夠付利息的 24%", "tone": "red" },
-        { "value": "-$7.5B", "label": "Q3 自由現金流（營運現金流 − 資本支出）", "tone": "red" }
+      "tags": [
+        "公司財務",
+        "信用風險"
       ]
     },
     {
@@ -45,17 +31,9 @@
       "path": "situational_awareness_2026_2030_ai.html",
       "date": "2026-11-29",
       "summary": "Aschenbrenner 的 167 頁投資信押注 2027 年 AI 會自我加速，一年抵三年。報告把這條技術時間軸放到會計與資本市場上檢驗：關鍵不在模型能不能變強，而在外部付費需求能不能在算力承諾到期前接上。",
-      "tags": ["AI 推演", "壓力測試"],
-      "featured": false,
-      "cta": "閱讀推演與壓力測試",
-      "art": {
-        "file": "card-art/situational_awareness_2026_2030_ai.svg",
-        "background": "#0d0b1a"
-      },
-      "stats": [
-        { "value": "3.0x", "label": "SALP 預測 2027 年 AI 進展倍數，市場只定價 0.3–0.6x", "tone": "gold" },
-        { "value": "$1T+", "label": "2027 年底領先實驗室年化營收預測", "tone": "teal" },
-        { "value": "$117B", "label": "Anthropic 每年算力承諾，高於營收 44%", "tone": "red" }
+      "tags": [
+        "AI 推演",
+        "壓力測試"
       ]
     },
     {
@@ -64,17 +42,9 @@
       "path": "code_artifact.html",
       "date": "2026-11-26",
       "summary": "把廠商訓練模型的資本支出，和使用者真正付費的推論需求分開來看。報告用多方、空方、單位經濟稽核和仲裁者四個角色交叉檢驗，替三個常見觀點判定成立的程度。",
-      "tags": ["AI 算力", "對抗式研究"],
-      "featured": false,
-      "cta": "閱讀完整裁決",
-      "art": {
-        "file": "card-art/code_artifact.svg",
-        "background": "#0e1420"
-      },
-      "stats": [
-        { "value": "75%", "label": "需求不減，但消費端沒有鎖定", "tone": "teal" },
-        { "value": "雙軌", "label": "用戶數持平，token 用量仍在陡升", "tone": "blue", "mono": false },
-        { "value": "85%", "label": "新卡缺貨，雲商整併洗牌", "tone": "red" }
+      "tags": [
+        "AI 算力",
+        "對抗式研究"
       ]
     },
     {
@@ -83,17 +53,9 @@
       "path": "AI_Infrastructure_Risk_Report_2026.html",
       "date": "2026-10-29",
       "summary": "四大雲端業者今年設備投資約 7,400 億美元，是 2023 年的 4.8 倍，五家裡有四家的營運現金已經不夠付。報告拿這次和 2000 年網路泡沫、2008 年金融海嘯對照，也評估風險會怎麼傳到台灣。",
-      "tags": ["總經", "金融風險"],
-      "featured": false,
-      "cta": "閱讀風險報告",
-      "art": {
-        "file": "card-art/AI_Infrastructure_Risk_Report_2026.svg",
-        "background": "#140d12"
-      },
-      "stats": [
-        { "value": "0.16–0.61", "label": "每 1 美元設備投資換回的年增營收", "tone": "gold" },
-        { "value": "~50%", "label": "2027 年不出大事的機率", "tone": "teal" },
-        { "value": "+60.9%", "label": "台灣 9 月出口年增，成長放緩就有砍單風險", "tone": "red" }
+      "tags": [
+        "總經",
+        "金融風險"
       ]
     }
   ]
