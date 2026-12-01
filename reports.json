@@ -2,6 +2,18 @@
   "lastUpdated": "2026-12-01",
   "reports": [
     {
+      "title": "EMIB-T 對聯發科（2454）與 Intel（INTC）的意義",
+      "slug": "INTC_MTK_EMIB-T_Impact_2026",
+      "path": "INTC_MTK_EMIB-T_Impact_2026.html",
+      "date": "2026-12-01",
+      "ticker": "2454 / INTC",
+      "summary": "聯發科「原本要用 EMIB-T、後來不能用」目前不成立：v9 仍以 EMIB-T 為主，只是良率落後、正準備台積電 CoWoS-L 備援。估算 Google TPU 產量、聯發科 2028 年 EPS、Intel 股價各受多大影響，以及市場在 EMIB-T 上押了多少。資料截至 2026-12-01（台北時間）。",
+      "tags": [
+        "半導體",
+        "情境分析"
+      ]
+    },
+    {
       "title": "Intel EMIB-T 良率「接近 0%」說法查證",
       "slug": "INTC_EMIB-T_Yield_Check_2026",
       "path": "INTC_EMIB-T_Yield_Check_2026.html",

@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EMIB-T 對聯發科（2454）與 Intel（INTC）的意義</title>
+<meta name="description" content="聯發科「原本要用 EMIB-T、後來不能用」目前不成立：v9 仍以 EMIB-T 為主，只是良率落後、正準備台積電 CoWoS-L 備援。估算 Google TPU 產量、聯發科 2028 年 EPS、Intel 股價各受多大影響，以及市場在 EMIB-T 上押了多少。資料截至 2026-12-01（台北時間）。">
+<meta property="og:title" content="EMIB-T 對聯發科（2454）與 Intel（INTC）的意義">
+<meta property="og:description" content="聯發科「原本要用 EMIB-T、後來不能用」目前不成立：v9 仍以 EMIB-T 為主，只是良率落後、正準備台積電 CoWoS-L 備援。估算 Google TPU 產量、聯發科 2028 年 EPS、Intel 股價各受多大影響，以及市場在 EMIB-T 上押了多少。資料截至 2026-12-01（台北時間）。">
+<meta name="theme-color" content="#141413">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0f17'/%3E%3Cpath d='M12 44 L24 32 L33 38 L52 18' stroke='%23e9b35a' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='52' cy='18' r='5' fill='%2347d1bd'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800&family=Noto+Serif+TC:wght@600;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --surface: #ffffff;
+    --surface-2: #f6f6f4;
+    --surface-3: #ecebe7;
+    --border: #dcdbd6;
+    --text: #141413;
+    --text-2: #4a4945;
+    --text-3: #77766f;
+    --blue: #2a78d6;
+    --blue-soft: #b7d3f6;
+    --orange: #eb6834;
+    --red: #d03b3a;
+    --red-soft: #f6c9c8;
+    --green: #1f8a4c;
+    --amber-bg: #fff4dc;
+    --amber-border: #e9b949;
+    --danger-bg: #fdecea;
+    --danger-border: #e3a3a1;
+    --focus: #2a78d6;
+    --radius: 10px;
+    --font: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", "Heiti TC", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --serif: "Noto Serif TC", "Songti TC", serif;
+    --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--surface);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 17px;
+    line-height: 1.75;
+    -webkit-text-size-adjust: 100%;
+  }
+  a { color: var(--blue); text-underline-offset: 2px; }
+  a:hover { text-decoration-thickness: 2px; }
+  .layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); max-width: 1180px; margin: 0 auto; }
+  nav.toc {
+    position: sticky; top: 0; align-self: start; height: 100vh; overflow-y: auto;
+    padding: 28px 16px 28px 20px; border-right: 1px solid var(--border); font-size: 14px;
+  }
+  nav.toc .toc-home { display: inline-block; margin-bottom: 18px; color: var(--text-2); text-decoration: none; font-weight: 700; }
+  nav.toc .toc-home:hover { color: var(--text); }
+  nav.toc .toc-title { font-weight: 700; margin-bottom: 10px; color: var(--text-2); }
+  nav.toc ol { list-style: none; margin: 0; padding: 0; counter-reset: ch; }
+  nav.toc li { margin: 2px 0; }
+  nav.toc a { display: block; padding: 5px 8px; border-radius: 6px; color: var(--text-2); text-decoration: none; line-height: 1.45; }
+  nav.toc a:hover, nav.toc a.active { background: var(--surface-2); color: var(--text); }
+  main { padding: 32px 40px 80px; min-width: 0; }
+  .mobile-nav { display: none; }
+  header.hero { border-bottom: 1px solid var(--border); padding-bottom: 24px; margin-bottom: 8px; }
+  .eyebrow { font-size: 13px; color: var(--text-3); letter-spacing: .04em; }
+  h1 { font-family: var(--serif); font-size: 34px; line-height: 1.3; margin: 6px 0 12px; letter-spacing: -.01em; font-weight: 900; }
+  h2 { font-size: 26px; line-height: 1.35; margin: 0 0 6px; }
+  h3 { font-size: 19px; line-height: 1.45; margin: 28px 0 8px; }
+  .lede { font-size: 18px; color: var(--text-2); max-width: 46em; }
+  section.chapter { padding-top: 48px; scroll-margin-top: 16px; }
+  .ch-num { font-size: 13px; color: var(--blue); font-weight: 700; letter-spacing: .06em; font-family: var(--mono); }
+  .ch-intro { color: var(--text-2); max-width: 46em; margin: 4px 0 20px; }
+  p { margin: 0 0 12px; max-width: 46em; }
+  .muted { color: var(--text-3); }
+  .small { font-size: 14px; }
+  .tag { display: inline-block; font-size: 12px; line-height: 1; padding: 4px 7px; border-radius: 999px; vertical-align: 2px; margin-right: 4px; font-weight: 600; white-space: nowrap; }
+  .tag.fact { background: #e3efff; color: #184f95; }
+  .tag.infer { background: #fdebdc; color: #8f3a12; }
+  .tag.forecast { background: #ece8fb; color: #3d2f99; }
+  .legend-tags { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 14px; color: var(--text-2); margin-top: 14px; }
+  .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 20px 0 8px; }
+  .kpi { background: var(--surface-2); border-radius: var(--radius); padding: 16px 18px; }
+  .kpi .q { font-size: 14px; color: var(--text-2); font-weight: 600; }
+  .kpi .n { font-family: var(--mono); font-size: 28px; font-weight: 800; line-height: 1.2; margin: 6px 0 4px; letter-spacing: -.02em; }
+  .kpi .n.warn { color: var(--red); }
+  .kpi .n.ok { color: var(--green); }
+  .kpi .d { font-size: 13.5px; color: var(--text-2); line-height: 1.6; }
+  .table-wrap { overflow-x: auto; margin: 10px 0 16px; -webkit-overflow-scrolling: touch; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; line-height: 1.55; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { background: var(--surface-2); font-weight: 700; font-size: 14px; color: var(--text-2); white-space: nowrap; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; font-family: var(--mono); font-size: 13.5px; }
+  .warn { color: var(--red); font-weight: 700; }
+  .lvl { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 13px; font-weight: 700; white-space: nowrap; }
+  .lvl.xh { background: #8a1f1e; color: #fff; }
+  .lvl.h { background: var(--red-soft); color: #8a1f1e; }
+  .lvl.mh { background: #fde3c9; color: #8f3a12; }
+  .lvl.m { background: #fff4dc; color: #6b4a00; }
+  .lvl.l { background: #e3efff; color: #184f95; }
+  .lvl.ok { background: #dceee3; color: #146c3a; }
+  .note { background: var(--amber-bg); border: 1px solid var(--amber-border); border-radius: var(--radius); padding: 12px 16px; font-size: 15px; margin: 14px 0; max-width: 52em; }
+  .note strong { color: #6b4a00; }
+  .note.danger { background: var(--danger-bg); border-color: var(--danger-border); }
+  .note.danger strong { color: #8a1f1e; }
+  .note.info { background: #e3efff; border-color: var(--blue-soft); }
+  .note.info strong { color: #184f95; }
+  .compare-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 14px 0; }
+  .card { border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; background: var(--surface); }
+  .card h4 { margin: 0 0 6px; font-size: 16px; }
+  .card ul { margin: 0; padding-left: 1.2em; font-size: 15px; }
+  .card li { margin: 3px 0; }
+  .formula { font-family: var(--mono); font-size: 14px; background: var(--surface-2); padding: 10px 14px; border-radius: 8px; display: block; margin: 8px 0 14px; max-width: 52em; overflow-x: auto; }
+  blockquote.quote { margin: 18px 0; padding: 12px 18px; border-left: 3px solid var(--orange); color: var(--text-2); max-width: 46em; }
+  blockquote.quote p { margin: 0 0 6px; font-size: 17px; }
+  blockquote.quote cite { font-size: 13px; color: var(--text-3); font-style: normal; }
+  .sources { list-style: none; margin: 0; padding: 0; max-width: 52em; }
+  .sources li { padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 15px; }
+  .sources .site { color: var(--text-3); font-size: 13px; margin-left: 8px; }
+  figure.fig { margin: 22px 0 30px; padding: 20px 22px 16px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+  .fig-title { font-size: 18px; font-weight: 700; margin: 0 0 2px; line-height: 1.45; }
+  .fig-take { font-size: 15.5px; color: var(--text); margin: 4px 0 12px; padding-left: 10px; border-left: 3px solid var(--orange); }
+  .fig-source { font-size: 12.5px; color: var(--text-3); margin-top: 8px; line-height: 1.6; border-top: 1px solid var(--surface-3); padding-top: 8px; }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 10px; }
+  .filter-btn {
+    font: inherit; font-size: 14px; font-weight: 600;
+    padding: 6px 12px; border-radius: 999px;
+    border: 1px solid var(--border); background: var(--surface);
+    color: var(--text-2); cursor: pointer;
+  }
+  .filter-btn:hover { background: var(--surface-2); color: var(--text); }
+  .filter-btn[aria-pressed="true"] {
+    background: var(--text); color: var(--surface); border-color: var(--text);
+  }
+  .filter-meta { font-size: 14px; color: var(--text-3); margin: 0 0 8px; }
+  .bars { display: grid; gap: 12px; margin: 8px 0 4px; }
+  .bar-row { display: grid; grid-template-columns: minmax(140px, 230px) minmax(0, 1fr) 96px; gap: 10px; align-items: center; font-size: 14px; }
+  .bar-label { color: var(--text-2); line-height: 1.35; }
+  .bar-track { height: 14px; background: var(--surface-3); border-radius: 999px; overflow: hidden; }
+  .bar-fill { height: 100%; background: var(--blue); border-radius: 999px; }
+  .bar-val { font-family: var(--mono); font-size: 13px; font-weight: 600; white-space: nowrap; }
+  .prop-list { display: grid; gap: 12px; margin: 14px 0; max-width: 52em; }
+  @media (max-width: 900px) {
+    .layout { display: block; }
+    nav.toc { display: none; }
+    .mobile-nav { display: block; position: sticky; top: 0; z-index: 20; background: var(--surface); border-bottom: 1px solid var(--border); padding: 8px 16px; }
+    .mobile-nav .row { display: flex; gap: 10px; align-items: center; }
+    .mobile-nav a { white-space: nowrap; font-size: 14px; font-weight: 700; color: var(--text); text-decoration: none; }
+    .mobile-nav select { width: 100%; font: inherit; font-size: 15px; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text); }
+    main { padding: 20px 16px 60px; }
+    h1 { font-size: 27px; }
+    h2 { font-size: 22px; }
+    .kpis { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .compare-2 { grid-template-columns: minmax(0, 1fr); }
+    .bar-row { grid-template-columns: minmax(0, 1fr) auto; }
+    .bar-label { grid-column: 1 / -1; }
+  }
+  @media print {
+    nav.toc, .mobile-nav, .no-print { display: none !important; }
+    .layout { display: block; }
+    main { padding: 0; }
+    body { font-size: 11.5pt; }
+    a { color: inherit; text-decoration: none; }
+  }
+  .bar-fill.hl { background: var(--orange); }
+  .seg { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 10px; }
+</style>
+</head>
+<body>
+<nav class="mobile-nav no-print" aria-label="手機目錄">
+  <div class="row">
+    <a href="index.html">← 投資研究室</a>
+    <select id="mobile-jump" aria-label="跳到章節"></select>
+  </div>
+</nav>
+<div class="layout">
+<nav class="toc" aria-label="章節導覽">
+  <a class="toc-home" href="index.html">← 投資研究室</a>
+  <div class="toc-title">目錄</div>
+  <ol id="toc-list"></ol>
+</nav>
+<main>
+<header class="hero">
+  <div class="eyebrow">研究基準日：2026-12-01（台北時間）・繁體中文研究報告</div>
+  <h1>EMIB-T 對聯發科（2454）與 Intel（INTC）的意義</h1>
+  <p class="lede">聯發科「原本要用 EMIB-T、後來不能用」目前不成立：v9 仍以 EMIB-T 為主，只是良率落後、正準備台積電 CoWoS-L 備援。估算 Google TPU 產量、聯發科 2028 年 EPS、Intel 股價各受多大影響，以及市場在 EMIB-T 上押了多少。資料截至 2026-12-01（台北時間）。</p>
+  <div class="legend-tags" aria-label="內容標示說明">
+    <span><span class="tag fact">事實</span>已公布的法說、報導或可查來源</span>
+    <span><span class="tag infer">推論</span>研究者根據證據的分析與判斷</span>
+    <span><span class="tag forecast">預測</span>機構或研究者對未來的估計</span>
+  </div>
+</header>
+
+<section class="chapter" id="ch-1">
+  <div class="ch-num">01</div>
+  <h2>結論</h2>
+  
+  
+  <div class="note"><strong>判斷：EMIB-T 出問題是真的，但它傷的是 2028 年，而且兩家公司受傷的程度都比股價曾經反映的小。</strong>
+  前提「聯發科原本用 EMIB-T、後來不能用」目前沒有被證實。比較準確的說法是：TPU v9 HumuFish 仍以 Intel EMIB-T 為主，載板良率落後（3Q26 約 35%），Google 已回頭找台積電評估 CoWoS-L 備援，可能部分轉單。2027 年聯發科的主力 TPU v8t 用台積電 CoWoS，不受影響。</div>
+  <div class="kpis">
+    <div class="kpi"><div class="q">聯發科 2028 EPS 悲觀衝擊</div><div class="n warn">−14%</div><div class="d">基本 280 元 → 悲觀 240 元 <span class="tag infer">推論</span></div></div>
+    <div class="kpi"><div class="q">聯發科 12/1 收盤</div><div class="n">4,160 元</div><div class="d">約為基本情境 15 倍本益比；11/20 低點 3,350 元接近悲觀情境</div></div>
+    <div class="kpi"><div class="q">Intel 距 6/30 高點</div><div class="n warn">−58%</div><div class="d">$142.35 → $59.20（11/30 美股收盤）；主因是 PC 與財測</div></div>
+    <div class="kpi"><div class="q">Intel 每股押在 Google EMIB-T</div><div class="n">$3–9</div><div class="d">約市值 5–16% <span class="tag infer">推論</span></div></div>
+  </div>
+  <ul>
+    <li>TPU 產量：2027 年幾乎不受影響；2028 年 v9 若延期，Google 會延長 v8t 出貨補算力，總顆數受傷有限，但世代升級延後。<span class="tag infer">推論</span></li>
+    <li>台積電產能不是瓶頸：100 萬顆 v9 改用 CoWoS-L 約需 2 萬片晶圓，約占 2028 年 CoWoS 名目產能 1%（依大摩比例推算）；真正的成本是重新設計與驗證時間。<span class="tag infer">推論</span></li>
+    <li>聯發科：v9 每 100 萬顆約值 2028 年 EPS 16–22 元。EMIB-T 失敗的淨衝擊估 EPS −14%，股價含本益比壓縮約 −14% 至 −26%。<span class="tag infer">推論</span></li>
+    <li>Intel：10 月以來的下跌主要來自 PC 需求與第四季財測。若 Google 確定不用 EMIB-T，估計再跌 4–10%；若正式宣布採用，可能有類似幅度反彈。<span class="tag infer">推論</span></li>
+  </ul>
+
+</section>
+
+<section class="chapter" id="ch-2">
+  <div class="ch-num">02</div>
+  <h2>前提查證：聯發科是不是「不能用 EMIB-T 了」</h2>
+  
+  <div class="table-wrap"><table><thead><tr><th>說法</th><th>狀態</th><th>證據</th></tr></thead><tbody><tr><td>聯發科第二代 ASIC（TPU v9 HumuFish）原本規劃用 Intel EMIB-T</td><td><span class="lvl ok">已確認（公司間接承認）</span></td><td>蔡力行 10/30 法說稱第二代 ASIC 採「美國 IDM 的先進封裝」並列最高優先；SemiAnalysis 7 月首報；TrendForce 10/22：HumuFish 100% EMIB-T</td></tr><tr><td>EMIB-T 良率未達預期</td><td><span class="lvl ok">已確認</span></td><td>載板 3Q26 約 35%，低於年底 50% 目標（TrendForce 10/22）；揖斐電社長說「相當有挑戰」（10/30）</td></tr><tr><td>Google 實測良率未達預期，回頭找台積電</td><td><span class="lvl m">單一來源報導</span></td><td>MoneyDJ 11/20 引供應鏈；ChosunBiz 11/25 轉述；Google、Intel、聯發科都未證實</td></tr><tr><td>已經改用台積電，不用 EMIB-T 了</td><td><span class="lvl h">未證實，反證較多</span></td><td>Economy Tribune 11/27：Google 從 v9 起導入 EMIB-T；美系外資 11/26：聯發科已完成多次測試晶片、距量產約一年；蔡力行：1Q28 量產不變</td></tr><tr><td>改成 EMIB-T 加 CoWoS-L 雙軌</td><td><span class="lvl m">可能性最高</span></td><td>大摩 9/29：v9 2028 年 300 萬顆，EMIB-T 250 萬、CoWoS-L 50 萬；TrendForce 11/6 稱聯發科走 CoWoS 與 EMIB 雙軌</td></tr><tr><td>聯發科挖角 Intel 封裝主管，代表 EMIB-T 失敗</td><td><span class="lvl m">過度解讀</span></td><td>Navid Shahriari 11/9 到任資深副總，管良率與封裝，任務之一是深化與台積電合作；更像同時押兩邊</td></tr><tr><td>台積電 10/15 暗示接手</td><td><span class="lvl ok">已確認（原話）</span></td><td>魏哲家：首要是確保客戶產品上市，「我想這個暗示已經很足夠了」</td></tr></tbody></table></div>
+  <p>判斷：前提要改寫成「EMIB-T 良率落後，Google 和聯發科正準備台積電備援，部分 v9 可能轉 CoWoS-L」。完全放棄 EMIB-T 目前沒有任何可查證的來源。v10 封裝也還沒定案（美系外資 11/26）。<span class="tag infer">推論</span></p>
+  <p>另一個常被混在一起的延期原因，是 Google 自己設計的 Core A。廣發 11/3 降評時明說，即使 EMIB 載板良率符合預期，Core A 設計問題也會讓 v9 出貨延到 1Q28。所以 v9 延期不全是 EMIB-T 的錯。<span class="tag fact">事實</span></p>
+
+</section>
+
+<section class="chapter" id="ch-3">
+  <div class="ch-num">03</div>
+  <h2>Google TPU 產量會受什麼影響</h2>
+  
+  <div class="table-wrap"><table><thead><tr><th>世代</th><th>設計</th><th>封裝</th><th>量產時程</th><th>受 EMIB-T 影響</th></tr></thead><tbody><tr><td>v8i Sunfish</td><td>博通</td><td>CoWoS-L</td><td>4Q26</td><td><span class="lvl ok">無</span></td></tr><tr><td>v8t Zebrafish</td><td>Google＋聯發科</td><td>CoWoS-S</td><td>4Q26 起，2027 年約 350 萬顆</td><td><span class="lvl ok">無；v9 延期時延長出貨</span></td></tr><tr><td>v9 WhaleFish</td><td>博通</td><td>CoWoS-L</td><td>2H27</td><td><span class="lvl ok">無；可能小幅受惠</span></td></tr><tr><td>v9 HumuFish</td><td>Google＋聯發科</td><td>EMIB-T</td><td>1Q–1H28；KeyBanc 估 2Q28</td><td><span class="lvl h">直接受影響</span></td></tr><tr><td>v9 TriggerFish</td><td>聯發科</td><td>EMIB-T</td><td>2H28 以後</td><td><span class="lvl h">直接受影響</span></td></tr><tr><td>v10 Icefish／Quillfish</td><td>未定</td><td>EMIB-T 或 CoWoS，未定案</td><td>4Q28–2029</td><td><span class="lvl m">封裝與份額都未定</span></td></tr></tbody></table></div><p class="muted small">來源：TrendForce 10/22、股溜 10/9、工商時報 11/23、Economy Tribune 11/27。WhaleFish 的封裝與時程各家說法不一，股溜寫 1Q28、CoWoS-S／SoIC。</p>
+  <figure class="fig"><div class="fig-title">TPU 出貨估計（萬顆）</div><p class="fig-take">2027 年總量與 2028 年 v9 單一世代是不同口徑，只看量級。</p><div class="bars"><div class="bar-row"><div class="bar-label">2027 總量（大摩）</div><div class="bar-track"><div class="bar-fill" style="width:82.4%"></div></div><div class="bar-val">735–750 萬</div></div><div class="bar-row"><div class="bar-label">2027 總量（廣發）</div><div class="bar-track"><div class="bar-fill" style="width:98.2%"></div></div><div class="bar-val">884 萬</div></div><div class="bar-row"><div class="bar-label">2027 總量（瑞銀）</div><div class="bar-track"><div class="bar-fill" style="width:100.0%"></div></div><div class="bar-val">900 萬</div></div><div class="bar-row"><div class="bar-label">2028 v9 需求（大摩）</div><div class="bar-track"><div class="bar-fill" style="width:33.3%"></div></div><div class="bar-val">300 萬</div></div><div class="bar-row"><div class="bar-label">2028 v9（廣發）</div><div class="bar-track"><div class="bar-fill hl" style="width:25.6%"></div></div><div class="bar-val">230 萬</div></div></div><div class="fig-source">股溜 10/9 整理、工商時報 9/29（大摩）、旺得富 11/3（廣發）。</div></figure>
+  <div class="prop-list">
+   <div class="card"><h4>2027 年</h4>TPU 主力是 v8（CoWoS），跟 EMIB-T 無關。郭明錤稱 v8i 2027 年可能少約 100 萬顆，v8t 可望增加；法人仍維持 v8t 350 萬顆、聯發科 160 億美元（工商時報 11/23）。</div>
+   <div class="card"><h4>2028 年 v9</h4>大摩估需求 300 萬顆，EMIB-T 載板只夠約 200–250 萬顆，缺口靠 CoWoS-L 補約 50 萬顆。廣發和財報狗已下修到 HumuFish 190 萬、TriggerFish 40 萬，並上調 v8t。</div>
+   <div class="card"><h4>台積電產能夠不夠</h4>CoWoS 月產能 2027 年底約 18 萬片、2028 年底約 22 萬片（經濟日報 6/9）；野村估 2028 年名目 260 萬片、實際約 234 萬片。依大摩「200 萬顆約 4–4.5 萬片」的比例，100 萬顆 v9 約 2 萬片，約 1% 產能（研究者推算）。</div>
+   <div class="card"><h4>改封裝要付的代價</h4>CoWoS-L 版本要多 3 層光罩、重新 tape-out，成本較高，但 Google 願意為雙供應來源付費（大摩 9/29）。研究者估計整顆改走 CoWoS-L 會讓該批出貨延 2–3 季。</div>
+   <div class="card"><h4>博通 vs 聯發科</h4>v9 延期時 Google 多靠 v8t（聯發科）和 WhaleFish（博通）補算力，短期兩邊都不太傷。真正的份額之爭在 v10：財報狗模型把 Merope 給博通、Icefish 給聯發科；Economy Tribune 稱聯發科是 v10 HBM5 base die 與 SerDes 的熱門人選。</div>
+  </div>
+
+</section>
+
+<section class="chapter" id="ch-4">
+  <div class="ch-num">04</div>
+  <h2>聯發科：營收與 EPS 情境</h2>
+  
+  <p>公司目標：2026 年資料中心 ASIC 約 25 億美元（4Q26 單季），2027 年約 160 億美元、市占約 20%；第二代 ASIC 1Q28 量產；2028 年不給數字，只說會延續 2027 年的強勁成長（10/30 法說）。<span class="tag fact">事實</span></p><div class="table-wrap"><table><thead><tr><th>券商</th><th>日期</th><th>評等</th><th class="num">目標價</th><th class="num">2027 EPS</th><th class="num">2028 EPS</th><th>EMIB-T 看法</th></tr></thead><tbody><tr><td>瑞銀</td><td>11/16</td><td>買進</td><td class="num">7,300</td><td class="num">—</td><td class="num">—</td><td>歐系外資估 2028–29 年 TPU 相關營收 440 億、530 億美元，目標價同為 7,300 元，應為瑞銀</td></tr><tr><td>高盛</td><td>11/16</td><td>買進</td><td class="num">7,100</td><td class="num">—</td><td class="num">—</td><td>上調 2026–2028 預估</td></tr><tr><td>花旗</td><td>11/28</td><td>買進</td><td class="num">6,800</td><td class="num">—</td><td class="num">—</td><td>以 2027–28 平均 EPS 29 倍估值，隱含平均約 234 元</td></tr><tr><td>美系外資</td><td>11/2</td><td>買進</td><td class="num">6,200</td><td class="num">168.93</td><td class="num">404.32</td><td>2028 年資料中心營收 530 億美元</td></tr><tr><td>大摩</td><td>11/28</td><td>優於大盤</td><td class="num">6,188</td><td class="num">—</td><td class="num">—</td><td>對良率與產出有信心；v9 300 萬顆、CoWoS-L 補 50 萬</td></tr><tr><td>野村</td><td>11/16、11/30</td><td>買進</td><td class="num">5,800</td><td class="num">—</td><td class="num">—</td><td>對 EMIB-T 執行審慎，仍是首選；EMIB-T 列 2028 年風險</td></tr><tr><td>廣發</td><td>11/3</td><td><span class="warn">持有（降評）</span></td><td class="num">4,380</td><td class="num">上調</td><td class="num"><span class="warn">258（原 375）</span></td><td>Core A 設計延誤才是主因；HumuFish 190 萬、TriggerFish 40 萬</td></tr></tbody></table></div><p class="muted small">「—」代表公開報導沒有寫出該數字。FactSet 12/1：27 位分析師 2026 年 EPS 中位數 73.43 元，目標價中位數 6,000 元。</p>
+  <h3>2028 年情境（可切換本益比）</h3>
+  <div class="seg no-print" role="group" aria-label="本益比">
+    <button type="button" class="filter-btn pe-btn" data-pe="12" aria-pressed="false">12 倍</button>
+    <button type="button" class="filter-btn pe-btn" data-pe="15" aria-pressed="true">15 倍</button>
+    <button type="button" class="filter-btn pe-btn" data-pe="18" aria-pressed="false">18 倍</button>
+  </div>
+  <div class="table-wrap"><table><thead><tr><th>情境</th><th>機率</th><th>2028 v9 顆數</th><th class="num">2028 EPS</th><th class="num">隱含股價</th><th class="num">對 4,160 元</th><th>劇情</th></tr></thead><tbody>
+   <tr data-eps="404"><td>樂觀</td><td>25%</td><td>300 萬顆</td><td class="num">404 元</td><td class="num px"></td><td class="num dx"></td><td>EMIB-T 2027 年中達 50% 以上，CoWoS-L 補約 50 萬顆，1Q28 如期量產（EPS 取美系外資；顆數取大摩）</td></tr>
+   <tr data-eps="280"><td>基本</td><td>50%</td><td>230 萬顆</td><td class="num">280 元</td><td class="num px"></td><td class="num dx"></td><td>良率爬得慢，HumuFish 1Q–2Q28 量產，Google 延長 v8t 補量（EPS 為研究者估計，介於廣發 258 與花旗隱含約 300 元）</td></tr>
+   <tr data-eps="240"><td>悲觀</td><td>25%</td><td>100 萬顆</td><td class="num">240 元</td><td class="num px"></td><td class="num dx"></td><td>2027 年中載板仍低於 50%，HumuFish 部分改走 CoWoS-L、重新設計，量產延到 2H28（研究者估計）</td></tr>
+  </tbody></table></div>
+  <figure class="fig"><div class="fig-title">2028 年 EPS：情境與廣發</div><div class="bars"><div class="bar-row"><div class="bar-label">樂觀（美系外資）</div><div class="bar-track"><div class="bar-fill" style="width:100.0%"></div></div><div class="bar-val">404 元</div></div><div class="bar-row"><div class="bar-label">基本（研究者估計）</div><div class="bar-track"><div class="bar-fill hl" style="width:69.3%"></div></div><div class="bar-val">280 元</div></div><div class="bar-row"><div class="bar-label">廣發 11/3</div><div class="bar-track"><div class="bar-fill" style="width:63.9%"></div></div><div class="bar-val">258 元</div></div><div class="bar-row"><div class="bar-label">悲觀（研究者估計）</div><div class="bar-track"><div class="bar-fill" style="width:59.4%"></div></div><div class="bar-val">240 元</div></div></div></figure>
+  <p>機率與基本、悲觀 EPS 是研究者估計。以 25/50/25 機率、樂觀 15–18 倍、基本 14–16 倍、悲觀 12–14 倍的中點加權，約 4,550 元，不是目標價。<span class="tag infer">推論</span></p>
+  <div class="formula">每 100 萬顆 v9 的 EPS ≈ 4,500–5,000 美元/顆 × 100 萬 × 32.943 × 營業利益率 20–25% × (1 − 15%) ÷ 16.05 億股 ≈ 16–22 元</div>
+  <p>參考 2027 年 350 萬顆 v8t 對應 160 億美元，每顆約 4,600 美元。重點：樂觀和悲觀相差 160 多元 EPS，但只有約 30–40 元來自 v9 顆數，其餘來自第二家客戶、v8t 量、毛利率和採購責任分工。EMIB-T 是 2028 年的重要變數，但不是唯一變數。<span class="tag infer">推論</span></p>
+
+</section>
+
+<section class="chapter" id="ch-5">
+  <div class="ch-num">05</div>
+  <h2>聯發科股價已經反映多少</h2>
+  
+  <figure class="fig"><div class="fig-title">券商目標價與 12/1 收盤（元）</div><div class="bars"><div class="bar-row"><div class="bar-label">瑞銀</div><div class="bar-track"><div class="bar-fill" style="width:100.0%"></div></div><div class="bar-val">7,300</div></div><div class="bar-row"><div class="bar-label">高盛</div><div class="bar-track"><div class="bar-fill" style="width:97.3%"></div></div><div class="bar-val">7,100</div></div><div class="bar-row"><div class="bar-label">花旗</div><div class="bar-track"><div class="bar-fill" style="width:93.2%"></div></div><div class="bar-val">6,800</div></div><div class="bar-row"><div class="bar-label">美系外資</div><div class="bar-track"><div class="bar-fill" style="width:84.9%"></div></div><div class="bar-val">6,200</div></div><div class="bar-row"><div class="bar-label">大摩</div><div class="bar-track"><div class="bar-fill" style="width:84.8%"></div></div><div class="bar-val">6,188</div></div><div class="bar-row"><div class="bar-label">野村</div><div class="bar-track"><div class="bar-fill" style="width:79.5%"></div></div><div class="bar-val">5,800</div></div><div class="bar-row"><div class="bar-label">大和</div><div class="bar-track"><div class="bar-fill" style="width:75.3%"></div></div><div class="bar-val">5,500</div></div><div class="bar-row"><div class="bar-label">廣發</div><div class="bar-track"><div class="bar-fill" style="width:60.0%"></div></div><div class="bar-val">4,380</div></div><div class="bar-row"><div class="bar-label">12/1 收盤</div><div class="bar-track"><div class="bar-fill hl" style="width:57.0%"></div></div><div class="bar-val">4,160</div></div></div><div class="fig-source">ToAlpha 整理、旺得富 11/3、FTNN 12/1。</div></figure><div class="table-wrap"><table><thead><tr><th>時間</th><th class="num">股價</th><th>說明</th></tr></thead><tbody><tr><td>9/22</td><td class="num">5,480 元</td><td>盤中高點</td></tr><tr><td>11/3</td><td class="num">3,860 元</td><td>盤中，廣發降評當天</td></tr><tr><td>11/20</td><td class="num">3,350 元</td><td>盤中低點，MoneyDJ 報導當天</td></tr><tr><td>11/27</td><td class="num">3,680 元</td><td>收盤</td></tr><tr><td>11/30</td><td class="num">3,995 元</td><td>收盤</td></tr><tr><td>12/1</td><td class="num">4,160 元</td><td>收盤，+4.13%</td></tr></tbody></table></div>
+  <ul>
+   <li>最大跌幅：5,480 → 3,350 元，−38.9%；12/1 回到 4,160 元，距高點仍 −24%，距低點 +24%。<span class="tag fact">事實</span></li>
+   <li>市值約 6.68 兆元（約 2,030 億美元，12/1 收盤 × 16.05 億股）。<span class="tag fact">事實</span></li>
+   <li>本益比：近四季 66.9 倍（ToAlpha）；2027 年約 25 倍（EPS 160–169 元）；2028 年 10–16 倍（EPS 258–404 元）。</li>
+   <li>解讀：11/20 低點 3,350 元大致等於悲觀情境（240 元 × 12–14 倍 = 2,880–3,360 元），市場當時在定價 v9 大幅延期。現在 4,160 元約為基本情境 15 倍，已不再反映最壞情況，但也還沒反映樂觀情境。<span class="tag infer">推論</span></li>
+  </ul>
+
+</section>
+
+<section class="chapter" id="ch-6">
+  <div class="ch-num">06</div>
+  <h2>Intel：已經跌了多少、為什麼跌</h2>
+  
+  <figure class="fig"><div class="fig-title">INTC 股價（美元，收盤）</div><p class="fig-take">大跌發生在 10/30 財測，不是 EMIB-T 新聞。</p><div class="bars"><div class="bar-row"><div class="bar-label">6/30 高點</div><div class="bar-track"><div class="bar-fill" style="width:100.0%"></div></div><div class="bar-val">142.35</div></div><div class="bar-row"><div class="bar-label">9/30</div><div class="bar-track"><div class="bar-fill" style="width:84.5%"></div></div><div class="bar-val">120.23</div></div><div class="bar-row"><div class="bar-label">10/29（財報前）</div><div class="bar-track"><div class="bar-fill" style="width:64.7%"></div></div><div class="bar-val">92.07</div></div><div class="bar-row"><div class="bar-label">11/13</div><div class="bar-track"><div class="bar-fill" style="width:41.9%"></div></div><div class="bar-val">59.66</div></div><div class="bar-row"><div class="bar-label">11/20（MoneyDJ 報導日）</div><div class="bar-track"><div class="bar-fill hl" style="width:36.0%"></div></div><div class="bar-val">51.28</div></div><div class="bar-row"><div class="bar-label">11/30</div><div class="bar-track"><div class="bar-fill" style="width:41.6%"></div></div><div class="bar-val">59.20</div></div></div><div class="fig-source">exa、Yahoo Finance、路透。</div></figure><div class="table-wrap"><table><thead><tr><th>日期</th><th>事件</th><th>股價變動</th><th>跟 EMIB-T 的關係</th></tr></thead><tbody><tr><td>10/30</td><td>第四季財測低於預期 10–20 億美元，PC 需求崩、記憶體短缺</td><td><span class="warn">−28.6%，市值少約 1,400 億美元</span></td><td>無關；10 月全月 −45%，FactSet 紀錄最差月份</td></tr><tr><td>11/2</td><td>延續財報賣壓</td><td><span class="warn">−8%</span></td><td>無關</td></tr><tr><td>11/12</td><td>美銀目標價 100 → 80 美元</td><td>—</td><td>理由之一：外部代工客戶進展不足</td></tr><tr><td>11/18</td><td>首家 18A-P 外部客戶；微軟 Azure 採用 EMIB</td><td>—</td><td>微軟用的是 EMIB，不是 EMIB-T</td></tr><tr><td>11/20</td><td>MoneyDJ：Google 實測 EMIB-T 未達預期、找台積電</td><td><span class="warn">−8.0%，收 51.28</span></td><td>直接相關，但同日美股大跌，無法分離</td></tr><tr><td>11/24–25</td><td>晶片股回檔；18A 良率傳聞；Dell、HP 財報差</td><td><span class="warn">−8.1%、盤中再 −5.8%</span></td><td>無關</td></tr><tr><td>11/27</td><td>Economy Tribune：Google 從 v9 起用 EMIB-T</td><td>+5.4%</td><td>直接相關，但同日晶片股普漲</td></tr></tbody></table></div>
+  <div class="prop-list">
+   <div class="card"><h4>跌幅</h4>距 6/30 高點 142.35 美元 −58.4%；距 9/30 −50.8%；但 2026 年仍上漲約六成（路透 11/15）。52 週低點 34.95 美元。<span class="tag fact">事實</span></div>
+   <div class="card"><h4>估值</h4>市值 3,147 億美元、企業價值 3,105 億美元（11/30）。2027 年共識 EPS 1.79 美元，本益比約 33 倍；以 KeyBanc 2027 年營收預估 836 億美元計，EV/營收約 3.7 倍。</div>
+   <div class="card"><h4>代工現況</h4>Q3 外部代工營收 4.11 億美元，增加部分主要來自一次性客戶專案；代工營業虧損 19 億美元。2026 年資本支出 200 億美元，2027 年「大幅增加」；現金 540 億美元。<span class="tag fact">事實</span></div>
+   <div class="card"><h4>籌碼</h4>放空約占流通股 3.2–3.7%（11/13），回補天數約 1 天，空單不擁擠。多起證券集體訴訟。分析師平均目標價約 90 美元；伯恩斯坦、巴克萊 75，瑞銀、富國、美銀 80。</div>
+  </div>
+
+</section>
+
+<section class="chapter" id="ch-7">
+  <div class="ch-num">07</div>
+  <h2>Intel：消息確認後會不會再跌</h2>
+  
+  <div class="compare-2">
+  <div class="card"><h4>再跌的理由</h4><ul>
+   <li>Google 是 EMIB-T 目前唯一公開報導的大量訂單；失去它，「Intel 代工有外部大客戶」的敘事少一根支柱。</li>
+   <li>陳立武 10/29 說未來兩季會宣布幾家客戶；若名單沒有 Google，等於間接確認。</li>
+   <li>載板短缺同時卡住 Intel 自家伺服器 CPU 出貨，EMIB-T 良率差會被連結到自家產品。</li>
+   <li>股價仍在 2027 年 33 倍本益比，估值裡含相當多代工選擇權。</li></ul></div>
+  <div class="card"><h4>跌幅有限的理由</h4><ul>
+   <li>EMIB-T 對 2027 年營收幾乎是零；10 月以來的跌幅主要來自 PC 與財測。</li>
+   <li>11/20 單一來源報導當天已跌 8%，部分利空已反映。</li>
+   <li>EMIB（非 T）業務不受影響：微軟 Azure，以及 KeyBanc 點名的 Trainium 3、Cobalt 400、Qualcomm AI300 等潛在案子。</li>
+   <li>最可能的結果是雙軌，不是全面撤單；放空比率低。</li></ul></div>
+ </div><div class="table-wrap"><table><thead><tr><th>情境</th><th>研究者估計機率</th><th>可能股價反應</th><th>說明</th></tr></thead><tbody><tr><td>Google 正式確認 v9 用 EMIB-T</td><td>25%</td><td>+5% 至 +10%</td><td>取回押注價值一部分；11/27 傳聞日 +5.4% 可參考</td></tr><tr><td>雙軌：EMIB-T 為主、CoWoS-L 補量</td><td>45%</td><td>±3%</td><td>大致已反映；看 Intel 法說有沒有良率數字</td></tr><tr><td>HumuFish 大部分轉 CoWoS-L</td><td>25%</td><td><span class="warn">−4% 至 −10%</span></td><td>押注價值每股 3–9 美元扣掉已反映部分</td></tr><tr><td>v9、v10 都不用 EMIB-T</td><td>5%</td><td><span class="warn">−10% 以上</span></td><td>連帶打擊 14A 與其他封裝客戶信心</td></tr></tbody></table></div><p>結論：EMIB-T 壞消息可能讓 Intel 再跌，但量級是個位數到一成，遠小於 10 月 PC 財測造成的 −45%。決定 Intel 下一段方向的仍是 PC 與記憶體、伺服器能否解除載板與晶圓限制，以及 18A-P／14A 外部客戶。<span class="tag infer">推論</span></p>
+
+</section>
+
+<section class="chapter" id="ch-8">
+  <div class="ch-num">08</div>
+  <h2>市場在 EMIB-T 上押了多少</h2>
+  
+  <div class="table-wrap"><table><thead><tr><th>標的</th><th>方法</th><th>押注金額</th><th>每股</th><th>占市值</th></tr></thead><tbody><tr><td>Intel</td><td>KeyBanc 估 Google v9＋v10 的 EMIB-T 營收機會 120–150 億美元，攤成每年 40–50 億美元，給 3.7–10 倍 EV/營收或 20–25 倍稅後盈餘</td><td>150–500 億美元</td><td>3–9 美元</td><td>5–16%</td></tr><tr><td>Intel</td><td>事件反應：11/20 −8.0%、11/27 +5.4%</td><td>約 240 億、160 億美元</td><td>約 4.5、3 美元</td><td>8%、5%（上限，含大盤）</td></tr><tr><td>聯發科</td><td>v9 整體價值：230–300 萬顆 × 每百萬顆 EPS 16–22 元 × 15 倍</td><td>—</td><td>550–990 元</td><td>13–24%</td></tr><tr><td>聯發科</td><td>EMIB-T 失敗淨衝擊：基本 → 悲觀，EPS −40 元，本益比 15 → 13 倍</td><td>—</td><td>600–1,080 元</td><td>14–26%</td></tr></tbody></table></div><p>Intel 的算法：每年 40–50 億美元是把 KeyBanc 的多年機會攤成約三年的假設；3.7 倍是 Intel 目前以 KeyBanc 營收估計換算的 EV/營收，10 倍是 KeyBanc 目標價用的倍數。KeyBanc 的機會額假設 HumuFish 500–600 萬顆，遠高於廣發的 190 萬顆，所以上緣偏樂觀。<span class="tag infer">推論</span></p>
+  <p>聯發科的算法：v9 整體價值是「v9 做得出來」值多少，淨衝擊則是「v9 延到 2H28、部分改封裝」少掉多少。聯發科做的是設計與整合，封裝換成 CoWoS-L 仍是它的單，所以 EMIB-T 失敗傷的是時間，不是訂單本身。<span class="tag infer">推論</span></p>
+  <div class="note"><strong>注意：</strong>事件反應法會高估押注，因為 11/20 和 11/27 都和整體晶片股同方向。所有押注數字都是研究者估計，不是任何機構的數字。</div>
+
+</section>
+
+<section class="chapter" id="ch-9">
+  <div class="ch-num">09</div>
+  <h2>接下來的催化劑</h2>
+  <p class="ch-intro">未公告日期為預估。</p>
+  <div class="table-wrap"><table><thead><tr><th>時間</th><th>事件</th><th>看什麼</th></tr></thead><tbody><tr><td>2026-12-09（美國時間）</td><td>博通 FQ4 財報</td><td>對 Google 未來 TPU 份額的說法，v9 WhaleFish 時程</td></tr><tr><td>2026 年底</td><td>EMIB-T 載板良率 50% 目標</td><td>沒達到就是悲觀情境加分</td></tr><tr><td>2027 年 1 月</td><td>HumuFish 首次 tape-out</td><td>再延就壓縮 1Q28 量產</td></tr><tr><td>2027 年 1 月中（預估）</td><td>台積電 Q4 法說</td><td>是否承接 Google 下一代 TPU 先進封裝、CoWoS 擴產</td></tr><tr><td>2027 年 1 月下旬（預估）</td><td>Intel Q4 法說</td><td>EMIB-T 良率、外部封裝客戶名單、2027 年資本支出</td></tr><tr><td>2027 年 2 月初（預估）</td><td>聯發科 Q4 法說</td><td>1Q28 量產是否不變、是否公開雙軌封裝、2028 年展望</td></tr><tr><td>2027 年 2 月</td><td>v9 第二版設計定案</td><td>支援 224G／336G SerDes 版本（美系外資）</td></tr><tr><td>2027 年 4 月前</td><td>Intel「兩季內」宣布客戶</td><td>名單有沒有 Google</td></tr><tr><td>1Q27</td><td>載板良率 60% 目標</td><td>TrendForce 9/23 報的供應鏈目標</td></tr><tr><td>2027 年中</td><td>揖斐電 EMIB-T 量產</td><td>量產時良率是否達 50%</td></tr><tr><td>2027 年下半年</td><td>v10 封裝與設計分工定案</td><td>聯發科能否拿到 Icefish 或 base die</td></tr></tbody></table></div>
+</section>
+
+<section class="chapter" id="ch-10">
+  <div class="ch-num">10</div>
+  <h2>主要來源</h2>
+  
+  <ul class="sources"><li><a href="https://www.trendforce.com/news/2026/10/22/breaking-google-reportedly-sticks-with-intel-emib-t-despite-35-substrate-yields-as-humufish-schedule-tightens/">Google 仍堅持 EMIB-T，載板良率 35%</a><span class="site">TrendForce · 2026-10-22</span></li><li><a href="https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=04b30cff-be94-4191-a2a1-f28389d7cf68">Intel 甫獲微軟封裝合作，傳 Google 重新回頭找台積</a><span class="site">MoneyDJ · 2026-11-20</span></li><li><a href="https://news.nextapple.com/finance/20261030/FD3652829532E6C9AF6401ECFABDAAC2">聯發科法說：台積電最重要，1Q28 量產不變</a><span class="site">壹蘋新聞網 · 2026-10-30</span></li><li><a href="https://www.ctee.com.tw/news/20260929700642-430201">外資：CoWoS-L 補 50 萬顆，v9 2028 拚 300 萬顆</a><span class="site">工商時報 · 2026-09-29</span></li><li><a href="https://wantrich.chinatimes.com/news/20261103900141-420101">廣發降評聯發科，2028 EPS 375 → 258 元</a><span class="site">旺得富 · 2026-11-03</span></li><li><a href="https://www.ctee.com.tw/news/20261126700917-430201">美系外資：已完成測試晶片，距量產約一年</a><span class="site">工商時報 · 2026-11-26</span></li><li><a href="https://www.trendforce.com/news/2026/11/06/news-mediatek-reportedly-taps-intel-packaging-veteran-after-tsmc-hire-advances-dual-cowos-emib-strategy/">聯發科延攬 Intel 封裝老將，CoWoS 與 EMIB 雙軌</a><span class="site">TrendForce · 2026-11-06</span></li><li><a href="https://www.tikr.com/blog/google-reportedly-picks-intels-emib-t-packaging-for-its-9th-gen-tpu-good-news-for-intels-foundry">Google 傳從 v9 起採用 EMIB-T，Intel 漲 5.4%</a><span class="site">TIKR · 2026-11-30</span></li><li><a href="https://www.semimedia.cc/intel-foundry-reportedly-wins-six-major-customers-keybanc-says/">KeyBanc：EMIB-T Google 機會 120–150 億美元</a><span class="site">SemiMedia · 2026-10-16</span></li><li><a href="https://www.fool.com/earnings/call-transcripts/2026/10/30/intel-intc-q3-2026-earnings-call-transcript/">Intel Q3 2026 法說逐字稿</a><span class="site">fool.com · 2026-10-29</span></li><li><a href="https://www.cnbc.com/2026/11/02/intel-foundry-faces-critical-test-after-stocks-45percent-plunge-in-october.html">Intel 10 月暴跌 45%，代工面臨考驗</a><span class="site">CNBC · 2026-11-02</span></li><li><a href="https://www.cnbc.com/2026/10/30/intel-guidance-analyst-price-targets.html">分析師下修 Intel 目標價</a><span class="site">CNBC · 2026-10-30</span></li><li><a href="https://www.ctee.com.tw/news/20261123700815-430201">聯發科跌近四成後反攻，v8t 350 萬顆</a><span class="site">工商時報 · 2026-11-23</span></li><li><a href="https://www.ftnn.com.tw/news/601395">FactSet：聯發科目標價 6,000 元，12/1 收 4,160 元</a><span class="site">FTNN · 2026-12-01</span></li><li><a href="https://guliu.tw/guliu/notes/2026-10-google-tpu-supply-chain">Google TPU 供應鏈與出貨估計</a><span class="site">股溜 · 2026-10-09</span></li><li><a href="https://money.udn.com/money/story/5612/9555055">台積電 CoWoS 產能預估 18 萬／22 萬片</a><span class="site">經濟日報 · 2026-06-09</span></li><li><a href="https://www.ftnn.com.tw/news/600866">野村：CoWoS 2027–28 產能與 EMIB-T 風險</a><span class="site">FTNN · 2026-11-29</span></li><li><a href="https://abmedia.io/google-tpu-v9-delay-shipment-outlook">TPU v9 延後的出貨影響（財報狗模型）</a><span class="site">鏈新聞 · 2026-11-03</span></li><li><a href="INTC_EMIB-T_Yield_Check_2026.html">前一份報告：EMIB-T 良率「接近 0%」說法查證</a><span class="site">本站 · 2026-12-01</span></li></ul>
+  <div class="note info"><strong>免責聲明。</strong>本報告整理公開資料並做研究判斷，不構成投資建議。情境機率、基本與悲觀 EPS、每百萬顆 EPS 敏感度、Intel 與聯發科的押注金額，都是研究者估計。Intel 股價為 11/30 美股收盤，聯發科為 12/1 台股收盤。Google、Intel、聯發科都沒有公開確認 v9 的封裝分配。</div>
+</section>
+
+</main>
+</div>
+<script>
+(function () {
+  var toc = document.getElementById("toc-list");
+  var jump = document.getElementById("mobile-jump");
+  var chapters = document.querySelectorAll("section.chapter");
+  chapters.forEach(function (ch, i) {
+    var title = ch.querySelector("h2");
+    if (!title) return;
+    var li = document.createElement("li");
+    var a = document.createElement("a");
+    a.href = "#" + ch.id;
+    a.textContent = title.textContent;
+    li.appendChild(a);
+    toc.appendChild(li);
+    var opt = document.createElement("option");
+    opt.value = ch.id;
+    opt.textContent = (i + 1) + ". " + title.textContent;
+    jump.appendChild(opt);
+  });
+  jump.addEventListener("change", function () {
+    var el = document.getElementById(jump.value);
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  if ("IntersectionObserver" in window) {
+    var links = toc.querySelectorAll("a");
+    var map = {};
+    links.forEach(function (a) { map[a.getAttribute("href").slice(1)] = a; });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          links.forEach(function (a) { a.classList.remove("active"); });
+          var hit = map[en.target.id];
+          if (hit) hit.classList.add("active");
+        }
+      });
+    }, { rootMargin: "0px 0px -70% 0px", threshold: 0.1 });
+    chapters.forEach(function (ch) { io.observe(ch); });
+  }
+
+  var peBtns = document.querySelectorAll(".pe-btn");
+  var srows = document.querySelectorAll("tr[data-eps]");
+  function applyPe(pe) {
+    srows.forEach(function (r) {
+      var p = Number(r.getAttribute("data-eps")) * pe;
+      var d = Math.round((p / 4160 - 1) * 100);
+      r.querySelector(".px").textContent = p.toLocaleString("en-US") + " 元";
+      var dx = r.querySelector(".dx");
+      dx.textContent = (d > 0 ? "+" : "") + d + "%";
+      dx.style.color = d >= 0 ? "var(--green)" : "var(--red)";
+    });
+    peBtns.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-pe") == pe ? "true" : "false"); });
+  }
+  peBtns.forEach(function (b) { b.addEventListener("click", function () { applyPe(Number(b.getAttribute("data-pe"))); }); });
+  applyPe(15);
+})();
+</script>
+</body>
+</html>
