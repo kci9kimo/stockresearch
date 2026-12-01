@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>技術奇點遇上資本考驗：Situational Awareness 2026–2030 AI 推演與資深分析師壓力測試</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/*
+ * Utilitarian / Deep Research · Answer-first compact hero with inline emphasis metrics ·
+ * Section order: Hero -> Timeline & Progress Gap SVG -> Tech-to-Economy & Table 1 ->
+ * Economy-Sustaining-Tech & Revenue/CapEx SVG -> 4-Scenario Matrix Table 2 ->
+ * Senior Analyst 6 Blind Spots (Full-Bleed Band) -> 2027 Leading Indicators Table 3 ->
+ * Pull Quote -> Sources ·
+ * Fonts: Noto Sans TC + IBM Plex Sans (display & body), Noto Serif TC (quote), IBM Plex Mono (data/ticks) ·
+ * Palette: Crisp Gallery White (#FFFFFF), Ink (#111827), Cobalt (#1D4ED8 / #1E3A8A), Amber (#B45309 / #92400E) ·
+ * Image radius: 0 (SVG-only data visuals) · Emphasis moment: 4-metric hero hairline strip ·
+ * Signature element: Full-bleed dark-slate blind-spots band · Chart types: Horizontal range/bar & Gap comparison SVG
+ */
+
+:root {
+  --paper: #FFFFFF;
+  --ink: #111827;
+  --ink2: #1F2937;
+  --mute: #4B5563;
+  --hair: #D1D5DB;
+  --accent: #1D4ED8;
+  --accent-text: #1E3A8A;
+  --accent-2: #B45309;
+  --accent-2-text: #92400E;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'IBM Plex Sans', 'Noto Sans TC', sans-serif;
+  line-height: 1.72;
+  padding: 64px clamp(24px, 9vw, 112px) 92px;
+}
+
+a {
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+
+a:hover {
+  color: var(--ink);
+}
+
+.wrap {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 24px;
+}
+
+.span-12 { grid-column: 1 / -1; }
+.span-10 { grid-column: 1 / span 10; }
+.span-8  { grid-column: 1 / span 8; }
+.span-4  { grid-column: span 4; }
+.col-1-4 { grid-column: 1 / span 4; }
+.col-5-12 { grid-column: 5 / span 8; }
+
+.measure {
+  max-width: 68ch;
+}
+
+/* Hero */
+.hero {
+  padding-bottom: 44px;
+  border-bottom: 2px solid var(--ink);
+}
+
+h1 {
+  font-family: 'IBM Plex Sans', 'Noto Sans TC', sans-serif;
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  text-wrap: balance;
+  max-width: 24ch;
+  margin-bottom: 20px;
+}
+
+.deck {
+  font-size: 18px;
+  line-height: 1.65;
+  color: var(--ink2);
+  max-width: 68ch;
+  margin-bottom: 36px;
+}
+
+.metrics-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--hair);
+}
+
+.metric-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.metric-val {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: clamp(28px, 3vw, 40px);
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--accent-text);
+  white-space: nowrap;
+}
+
+.metric-val.warn {
+  color: var(--accent-2-text);
+}
+
+.metric-desc {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--mute);
+}
+
+/* Sections */
+.sec {
+  margin-top: 68px;
+}
+
+.sec-rule {
+  padding-top: 32px;
+  border-top: 1px solid var(--hair);
+}
+
+h2 {
+  font-family: 'IBM Plex Sans', 'Noto Sans TC', sans-serif;
+  font-size: clamp(24px, 2.4vw, 30px);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  text-wrap: balance;
+  margin-bottom: 20px;
+}
+
+h3 {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+
+p {
+  font-size: 16px;
+  color: var(--ink2);
+  margin-bottom: 16px;
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+/* Timeline open multi-column strip */
+.timeline-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 24px;
+  margin-bottom: 36px;
+}
+
+.t-col {
+  border-top: 2px solid var(--ink);
+  padding-top: 14px;
+}
+
+.t-col.accent {
+  border-top-color: var(--accent);
+}
+
+.t-col.warn {
+  border-top-color: var(--accent-2);
+}
+
+.t-time {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--accent-text);
+  margin-bottom: 6px;
+}
+
+.t-col.warn .t-time {
+  color: var(--accent-2-text);
+}
+
+.t-col p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink2);
+}
+
+/* Figures & SVGs */
+figure {
+  margin: 32px 0;
+  width: 100%;
+}
+
+.fig-title {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.38;
+  color: var(--ink);
+  margin-bottom: 14px;
+}
+
+figcaption {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--mute);
+  margin-top: 10px;
+}
+
+svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Open Tables (max 3) */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin-top: 20px;
+  margin-bottom: 12px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 14px;
+}
+
+thead th {
+  font-family: 'IBM Plex Sans', 'Noto Sans TC', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+  padding: 12px 14px 12px 0;
+  border-top: 2px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  vertical-align: bottom;
+}
+
+tbody td {
+  padding: 13px 14px 13px 0;
+  border-bottom: 1px solid var(--hair);
+  color: var(--ink2);
+  vertical-align: top;
+  line-height: 1.55;
+}
+
+tbody td:first-child {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.num {
+  font-family: 'IBM Plex Mono', monospace;
+  white-space: nowrap;
+  font-size: 13px;
+}
+
+/* Audit two-column prose + numbered points */
+.audit-list {
+  list-style: none;
+  margin-top: 16px;
+}
+
+.audit-list li {
+  position: relative;
+  padding-left: 34px;
+  padding-bottom: 18px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--hair);
+  font-size: 15px;
+  color: var(--ink2);
+}
+
+.audit-list li:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.audit-list li::before {
+  content: attr(data-n);
+  position: absolute;
+  left: 0;
+  top: 2px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--accent-2-text);
+}
+
+.audit-list strong {
+  color: var(--ink);
+}
+
+/* Full-Bleed Band (Max 1): Senior Analyst Blind Spots */
+.band {
+  margin-top: 72px;
+  margin-left: calc(-1 * clamp(24px, 9vw, 112px));
+  margin-right: calc(-1 * clamp(24px, 9vw, 112px));
+  padding: 64px clamp(24px, 9vw, 112px);
+  background: #0F172A;
+  color: #F8FAFC;
+}
+
+.band h2 {
+  color: #FFFFFF;
+}
+
+.band .band-intro {
+  color: #E2E8F0;
+  max-width: 68ch;
+  margin-bottom: 36px;
+  font-size: 16px;
+}
+
+.band a {
+  color: #93C5FD;
+}
+
+.band a:hover {
+  color: #FFFFFF;
+}
+
+.blind-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 48px;
+  row-gap: 36px;
+}
+
+.blind-item {
+  border-top: 1px solid #334155;
+  padding-top: 18px;
+}
+
+.blind-item h3 {
+  color: #FFFFFF;
+  font-size: 17px;
+  margin-bottom: 10px;
+}
+
+.blind-item p {
+  color: #E2E8F0;
+  font-size: 15px;
+  line-height: 1.68;
+}
+
+/* Pull Quote */
+.quote-sec {
+  margin-top: 68px;
+  padding: 36px 0;
+  border-top: 2px solid var(--ink);
+  border-bottom: 1px solid var(--hair);
+}
+
+blockquote {
+  font-family: 'Noto Serif TC', serif;
+  font-size: clamp(22px, 2.5vw, 30px);
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--ink);
+  max-width: 38ch;
+  margin-bottom: 14px;
+}
+
+.quote-attr {
+  font-size: 14px;
+  color: var(--mute);
+}
+
+/* Sources */
+.sources-list {
+  list-style: none;
+  counter-reset: src;
+  margin-top: 12px;
+}
+
+.sources-list li {
+  counter-increment: src;
+  position: relative;
+  padding-left: 28px;
+  margin-bottom: 10px;
+  font-size: 14px;
+  color: var(--ink2);
+}
+
+.sources-list li::before {
+  content: counter(src) ".";
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13px;
+  color: var(--mute);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .metrics-strip,
+  .timeline-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .col-1-4,
+  .col-5-12,
+  .span-10,
+  .span-8 {
+    grid-column: 1 / -1;
+  }
+  .col-5-12 {
+    margin-top: 16px;
+  }
+  .blind-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .metrics-strip,
+  .timeline-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+<body>
+
+<main class="wrap">
+  <!-- HERO -->
+  <header class="hero span-12">
+    <h1>技術奇點遇上資本考驗：Situational Awareness 2026–2030 AI 推演與資深分析師壓力測試</h1>
+    <p class="deck">
+      Leopold Aschenbrenner 在 2026 年 11 月 24 日發布的 167 頁 Q3 投資信中，押注 2027 年將因遞歸自我改進（RSI）實現「一年抵三年」的技術躍遷與破兆美元營收；然而，當我們將其技術斜率置於宏觀會計與資本市場的顯微鏡下，真正的勝負點不在於模型能否變強，而在於外部現金付費需求能否在算力承諾與資產重估引爆前順利接棒。
+    </p>
+    <div class="metrics-strip">
+      <div class="metric-item">
+        <span class="metric-val">3.0x</span>
+        <span class="metric-desc">SALP 預測 2027 年中位數 AI 進展倍數（以 2024 年為 1x 基準）</span>
+      </div>
+      <div class="metric-item">
+        <span class="metric-val">$1T+</span>
+        <span class="metric-desc">SALP 預測 2027 年底領先實驗室合計年化營收運行率</span>
+      </div>
+      <div class="metric-item">
+        <span class="metric-val warn">$117B/yr</span>
+        <span class="metric-desc">Anthropic 2027–2030 年均算力承諾（高出現有年化營收 44%）</span>
+      </div>
+      <div class="metric-item">
+        <span class="metric-val warn">~$500T</span>
+        <span class="metric-desc">SALP 預估超智慧（ASI）將摧毀的全球既有企業與資產財富</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- SECTION 1: TIMELINE & PROGRESS GAP -->
+  <section class="sec span-12">
+    <h2>時間軸推演：從「虛擬實習生」到超智慧的三階段斷裂點</h2>
+    <p class="measure">
+      Situational Awareness LP（SALP）的核心論點建立在過去五年有效算力每年成長約 10 倍（硬體 3x × 演算法 3x）的對數直線正在向上彎折（<a href="https://firebasestorage.googleapis.com/v0/b/slice-359019.appspot.com/o/pdf%2FJl4Os3c3sIU2Gi9QCpLHjbKG4so1%2FSkJSUcU1QOek--d-VjRja_letter5salp.pdf?alt=media&token=88980d0e-6369-46c2-a72f-08ab292f1740" target="_blank" rel="noopener noreferrer">Letter 5 原文 p. 10</a>）。由於前沿模型開始在實驗室內部主導除錯、實驗設計與程式碼產出，SALP 認為 AI 進展已加速至歷史基準的 1.5–2 倍，並據此勾勒出未來三到四年的非線性時間軸。
+    </p>
+
+    <div class="timeline-grid">
+      <div class="t-col">
+        <div class="t-time">2026 Q4（現在）</div>
+        <h3>RSI 山腳與內部爆發</h3>
+        <p>實驗室進入「Claude 主導（AL4）」階段；Anthropic 內部平均每 1 小時人類研究對應 19 小時 Agent 工時，年化營收運行率於 10 月底達約 810 億美元（<a href="https://kingy.ai/blog/situational-awareness-q3-2026-letter/" target="_blank" rel="noopener noreferrer">Kingy AI</a>）。</p>
+      </div>
+      <div class="t-col accent">
+        <div class="t-time">2027（關鍵轉折年）</div>
+        <h3>虛擬部門與研發自動化</h3>
+        <p>SALP 推估 6 月自動化半數 AI 研發、11 月達 95%；產品由單一編碼代理升級為數百個代理協作數週的「虛擬部門（HPMA）」，實驗室年化營收挑戰 1 兆美元，年底出現機器人 ChatGPT 時刻。</p>
+      </div>
+      <div class="t-col warn">
+        <div class="t-time">2028（奇點門檻）</div>
+        <h3>實體 RSI 與廣泛超智慧</h3>
+        <p>若無重大監管禁令，AI 進入晶片設計自動化與機器人製造擴張（實體 RSI），在多數智力與實體工作超越人類；現貨算力租金朝每小時數百美元躍升。</p>
+      </div>
+      <div class="t-col warn">
+        <div class="t-time">2029+（資產重估）</div>
+        <h3>護城河全面過時與重洗</h3>
+        <p>企業壽命由數十年壓縮至數年，超過 400 家 S&amp;P 500 企業因人才、IP 與管理優勢過時而失去大部分價值，財富向稀缺實體資源、前沿實驗室與不可複製資產集中。</p>
+      </div>
+    </div>
+
+    <figure>
+      <div class="fig-title">SALP 預測 2027 年 AI 進展將達市場隱含定價的 5 至 10 倍</div>
+      <svg viewBox="0 0 700 390" width="100%" role="img" aria-label="2027 年 AI 進展速度預期對比圖">
+        <!-- Gridlines -->
+        <line x1="210" y1="36" x2="210" y2="330" stroke="#D1D5DB" stroke-width="1"/>
+        <line x1="275" y1="36" x2="275" y2="330" stroke="#E5E7EB" stroke-width="1"/>
+        <line x1="340" y1="36" x2="340" y2="330" stroke="#E5E7EB" stroke-width="1"/>
+        <line x1="405" y1="36" x2="405" y2="330" stroke="#E5E7EB" stroke-width="1"/>
+        <line x1="470" y1="36" x2="470" y2="330" stroke="#E5E7EB" stroke-width="1"/>
+        <line x1="535" y1="36" x2="535" y2="330" stroke="#E5E7EB" stroke-width="1"/>
+        <line x1="600" y1="36" x2="600" y2="330" stroke="#E5E7EB" stroke-width="1"/>
+
+        <!-- X-axis ticks (scale: 0x at 210, 1x = 65px, 6x at 600) -->
+        <text x="210" y="352" font-family="IBM Plex Mono, monospace" font-size="13" fill="#4B5563" text-anchor="middle">0x</text>
+        <text x="275" y="352" font-family="IBM Plex Mono, monospace" font-size="13" fill="#4B5563" text-anchor="middle">1x</text>
+        <text x="340" y="352" font-family="IBM Plex Mono, monospace" font-size="13" fill="#4B5563" text-anchor="middle">2x</text>
+        <text x="405" y="352" font-family="IBM Plex Mono, monospace" font-size="13" fill="#4B5563" text-anchor="middle">3x</text>
+        <text x="470" y="352" font-family="IBM Plex Mono, monospace" font-size="13" fill="#4B5563" text-anchor="middle">4x</text>
+        <text x="535" y="352" font-family="IBM Plex Mono, monospace" font-size="13" fill="#4B5563" text-anchor="middle">5x</text>
+        <text x="600" y="352" font-family="IBM Plex Mono, monospace" font-size="13" fill="#4B5563" text-anchor="middle">6x</text>
+        <text x="405" y="378" font-family="IBM Plex Sans, Noto Sans TC, sans-serif" font-size="13" fill="#4B5563" text-anchor="middle">2027 年等效 AI 進展倍數（以 2024 年正常年份為 1.0x 基準）</text>
+
+        <!-- Row 1: Market implied 0.3x - 0.6x -->
+        <text x="196" y="72" font-family="IBM Plex Sans, Noto Sans TC, sans-serif" font-size="14" fill="#1F2937" text-anchor="end">市場隱含定價 (SALP 推算)</text>
+        <rect x="229.5" y="54" width="19.5" height="24" fill="#B45309"/>
+        <text x="260" y="71" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="500" fill="#92400E">0.3x–0.6x</text>
+
+        <!-- Row 2: Historical baseline 1.0x -->
+        <text x="196" y="124" font-family="IBM Plex Sans, Noto Sans TC, sans-serif" font-size="14" fill="#1F2937" text-anchor="end">歷史常態基準 (2024 年)</text>
+        <rect x="210" y="106" width="65" height="24" fill="#6B7280"/>
+        <text x="285" y="123" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="500" fill="#374151">1.0x</text>
+
+        <!-- Row 3: SALP P20 downside 1.8x -->
+        <text x="196" y="176" font-family="IBM Plex Sans, Noto Sans TC, sans-serif" font-size="14" fill="#1F2937" text-anchor="end">SALP 模型保守情境 (P20)</text>
+        <rect x="210" y="158" width="117" height="24" fill="#93C5FD"/>
+        <text x="337" y="175" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="500" fill="#1E3A8A">1.8x</text>
+
+        <!-- Row 4: Regulatory pacing 2.0x -->
+        <text x="196" y="228" font-family="IBM Plex Sans, Noto Sans TC, sans-serif" font-size="14" fill="#1F2937" text-anchor="end">監管減速基準 (Pacing)</text>
+        <rect x="210" y="210" width="130" height="24" fill="#60A5FA"/>
+        <text x="350" y="227" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="500" fill="#1E3A8A">~2.0x</text>
+
+        <!-- Row 5: SALP Median 3.0x -->
+        <text x="196" y="280" font-family="IBM Plex Sans, Noto Sans TC, sans-serif" font-size="14" font-weight="700" fill="#111827" text-anchor="end">SALP 中位數核心預測</text>
+        <rect x="210" y="262" width="195" height="24" fill="#1D4ED8"/>
+        <text x="415" y="279" font-family="IBM Plex Mono, monospace" font-size="15" font-weight="700" fill="#1E3A8A">3.0x</text>
+
+        <!-- Row 6: SALP P80 upside 6.2x -->
+        <text x="196" y="324" font-family="IBM Plex Sans, Noto Sans TC, sans-serif" font-size="14" fill="#1F2937" text-anchor="end">SALP 模型樂觀情境 (P80)</text>
+        <rect x="210" y="306" width="403" height="24" fill="#1E3A8A"/>
+        <text x="623" y="323" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="500" fill="#1E3A8A">6.2x</text>
+      </svg>
+      <figcaption>單位：2024 年等效 AI 進展倍數。資料來源：Situational Awareness LP Letter 5（pp. 11, 29, 62–63）、<a href="https://kingy.ai/blog/situational-awareness-q3-2026-letter/" target="_blank" rel="noopener noreferrer">Kingy AI</a> 與 <a href="https://www.refine.ink/blog/situational-awareness-lp-q3-2026-letter" target="_blank" rel="noopener noreferrer">Refine</a>。註：Refine 指出「0.3x–0.6x」係 SALP 將買方營收共識代入其無滯後模型反推所得，並非華爾街直接調查數據。</figcaption>
+    </figure>
+  </section>
+
+  <!-- SECTION 2: TECH TO ECONOMY IMPACT -->
+  <section class="sec sec-rule span-12">
+    <div class="wrap">
+      <div class="col-1-4">
+        <h2>技術對經濟的傳導：生產力爆發與 500 兆美元的資產重估</h2>
+      </div>
+      <div class="col-5-12">
+        <p>
+          在 SALP 的推演中，這波 AI 技術浪潮對經濟的影響不再是溫和的效率提升，而是沿著「算力稀缺定價」與「企業護城河歸零」兩條路徑同時劇烈重塑全球資產負債表。
+        </p>
+        <p>
+          短期（2026–2028）由<strong>瓶頸定價權</strong>主導：強化學習（RL）與多代理系統使推理過程高度受限於記憶體頻寬（HBM/DRAM）與上下文儲存（NAND），並推升短期現貨算力的邊際產值。SALP 主張單顆 H100 租金已從過去每小時 1–2 美元升至「虛擬實習生」時期的 5–10 美元，隨著超智慧逼近可能飆升至數百美元以上（<a href="https://firebasestorage.googleapis.com/v0/b/slice-359019.appspot.com/o/pdf%2FJl4Os3c3sIU2Gi9QCpLHjbKG4so1%2FSkJSUcU1QOek--d-VjRja_letter5salp.pdf?alt=media&token=88980d0e-6369-46c2-a72f-08ab292f1740" target="_blank" rel="noopener noreferrer">Letter 5 p. 6</a>）。<strong>但截至 2026 年 11 月底，真實市場數據對此提出劇烈反證：</strong>機構現貨指數 <a href="https://www.silicondata.com/products/silicon-index/h100" target="_blank" rel="noopener noreferrer">Silicon Data</a>（$3.07/hr）與 <a href="https://data.ornn.com/markets/h100-sxm" target="_blank" rel="noopener noreferrer">Ornn Data</a>（$3.19/hr）僅貼近硬體折舊與資本成本底線（$1.77–$3.21/hr），而 <a href="https://pro.edgex.exchange/zh-TW/news/article/nvidia-stock-polymarket-gpu-rental-price-drop" target="_blank" rel="noopener noreferrer">Polymarket 算力遠期市場</a>更預測 H100 至 2028 年底將跌向 $2.10–$2.16/hr（與 SALP 喊出的 $100+/hr 相差 46 倍）。
+        </p>
+        <p>
+          中長期（2028 後）則進入<strong>超智慧過時潮（ASI Obsolescence）</strong>：當 AI 能自主設計更優晶片、編寫替代軟體並透過機器人建廠，絕大多數企業賴以維生的「熟練員工、智慧財產權與管理能力」將迅速貶值。SALP 甚至點名 Nvidia、Apple、Microsoft、ASML、Eli Lilly 與 Tesla 等當今贏家都可能喪失長期護城河，估計超過 400 家 S&amp;P 500 企業將失去大部分價值，全球將同時發生超過 500 兆美元的新財富創造與約 500 兆美元的舊財富毀滅（<a href="https://fourweekmba.com/ai-aschenbrenners-q3-letter-every-major-claim-checked/" target="_blank" rel="noopener noreferrer">FourWeekMBA</a>、<a href="https://www.refine.ink/blog/situational-awareness-lp-q3-2026-letter" target="_blank" rel="noopener noreferrer">Refine</a>）。
+        </p>
+      </div>
+    </div>
+
+    <figure>
+      <div class="fig-title">2026 年 11 月底 H100 現貨指數僅約 $3.07–$3.19/hr，遠低於 SALP 宣稱與遠期飆漲假設</div>
+      <svg viewBox="0 0 700 390" width="100%" role="img" aria-label="2026 年 11 月底 H100 實際租賃價格與 SALP 宣稱對照圖">
+        <!-- Gridlines (scale: $0 at 230, $12 at 638 => 34px per $1) -->
+        <line x1="230" y1="28" x2="230" y2="324" stroke="#D1D5DB" stroke-width="1"/>
+        <line x1="298" y1="28" x2="298" y2="324" stroke="#E5E7EB" stroke-width="1"/>
+        <line x1="366" y1="28" x2="366" y2="324" stroke="#E5E7EB" stroke-width="1"/>
+        <line x1="434" y1="28" x2="434" y2="324" stroke="#E5E7EB" stroke-width="1"/>
+        <line x1="502" y1="28" x2="502" y2="324" stroke="#E5E7EB" stroke-width="1"/>
+        <line x1="570" y1="28" x2="570" y2="324" stroke="#E5E7EB" stroke-width="1"/>
+        <line x1="638" y1="28" x2="638" y2="324" stroke="#E5E7EB" stroke-width="1"/>
+
+        <!-- X-axis ticks -->
+        <text x="230" y="348" font-family="IBM Plex Mono, monospace" font-size="13" fill="#4B5563" text-anchor="middle">$0</text>
+        <text x="298" y="348" font-family="IBM Plex Mono, monospace" font-size="13" fill="#4B5563" text-anchor="middle">$2</text>
+        <text x="366" y="348" font-family="IBM Plex Mono, monospace" font-size="13" fill="#4B5563" text-anchor="middle">$4</text>
+        <text x="434" y="348" font-family="IBM Plex Mono, monospace" font-size="13" fill="#4B5563" text-anchor="middle">$6</text>
+        <text x="502" y="348" font-family="IBM Plex Mono, monospace" font-size="13" fill="#4B5563" text-anchor="middle">$8</text>
+        <text x="570" y="348" font-family="IBM Plex Mono, monospace" font-size="13" fill="#4B5563" text-anchor="middle">$10</text>
+        <text x="638" y="348" font-family="IBM Plex Mono, monospace" font-size="13" fill="#4B5563" text-anchor="middle">$12</text>
+        <text x="434" y="376" font-family="IBM Plex Sans, Noto Sans TC, sans-serif" font-size="13" fill="#4B5563" text-anchor="middle">每顆 H100 每小時租賃價格（USD / GPU-hour；SALP 預測 $100+/hr 超出圖表右界）</text>
+
+        <!-- Row 1: Polymarket 2028 forward ($2.10-$2.16) -->
+        <text x="216" y="64" font-family="IBM Plex Sans, Noto Sans TC, sans-serif" font-size="14" font-weight="700" fill="#111827" text-anchor="end">Polymarket 2028 遠期定價</text>
+        <rect x="230" y="46" width="73.4" height="24" fill="#B45309"/>
+        <text x="313" y="63" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="700" fill="#92400E">$2.10–$2.16</text>
+
+        <!-- Row 2: RunPod Community PCIe ($1.99-$2.69) -->
+        <text x="216" y="114" font-family="IBM Plex Sans, Noto Sans TC, sans-serif" font-size="14" fill="#1F2937" text-anchor="end">RunPod 散戶市集現貨</text>
+        <rect x="230" y="96" width="91.5" height="24" fill="#9CA3AF"/>
+        <text x="331" y="113" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="500" fill="#374151">$1.99–$2.69</text>
+
+        <!-- Row 3: Silicon Data SDH100RT ($3.07) -->
+        <text x="216" y="164" font-family="IBM Plex Sans, Noto Sans TC, sans-serif" font-size="14" font-weight="700" fill="#111827" text-anchor="end">Silicon Data 指數 (11/28)</text>
+        <rect x="230" y="146" width="104.4" height="24" fill="#1D4ED8"/>
+        <text x="344" y="163" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="700" fill="#1E3A8A">$3.07</text>
+
+        <!-- Row 4: Ornn Data OCPI-H100 ($3.19) -->
+        <text x="216" y="214" font-family="IBM Plex Sans, Noto Sans TC, sans-serif" font-size="14" font-weight="700" fill="#111827" text-anchor="end">Ornn Data 指數 (11/26)</text>
+        <rect x="230" y="196" width="108.5" height="24" fill="#1D4ED8"/>
+        <text x="348" y="213" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="700" fill="#1E3A8A">$3.19</text>
+
+        <!-- Row 5: Neocloud on-demand list ($4.50-$6.16) -->
+        <text x="216" y="264" font-family="IBM Plex Sans, Noto Sans TC, sans-serif" font-size="14" fill="#1F2937" text-anchor="end">專業雲隨選牌價 (Nebius–CW)</text>
+        <rect x="230" y="246" width="209.4" height="24" fill="#6B7280"/>
+        <text x="449" y="263" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="500" fill="#374151">$4.50–$6.16</text>
+
+        <!-- Row 6: SALP claimed current range ($5-$10) -->
+        <text x="216" y="314" font-family="IBM Plex Sans, Noto Sans TC, sans-serif" font-size="14" fill="#1F2937" text-anchor="end">SALP 宣稱現況區間</text>
+        <rect x="400" y="296" width="170" height="24" fill="#D97706"/>
+        <text x="580" y="313" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="700" fill="#92400E">$5–$10</text>
+      </svg>
+      <figcaption>單位：USD / GPU-hour（2026 年 11 月下旬數據）。資料來源：<a href="https://www.silicondata.com/products/silicon-index/h100" target="_blank" rel="noopener noreferrer">Silicon Data</a>、<a href="https://data.ornn.com/markets/h100-sxm" target="_blank" rel="noopener noreferrer">Ornn Data</a>、<a href="https://aibusinessweekly.net/p/h100-price" target="_blank" rel="noopener noreferrer">AI Business Weekly</a>、<a href="https://pro.edgex.exchange/zh-TW/news/article/nvidia-stock-polymarket-gpu-rental-price-drop" target="_blank" rel="noopener noreferrer">Polymarket / edgeX</a> 與 <a href="https://firebasestorage.googleapis.com/v0/b/slice-359019.appspot.com/o/pdf%2FJl4Os3c3sIU2Gi9QCpLHjbKG4so1%2FSkJSUcU1QOek--d-VjRja_letter5salp.pdf?alt=media&token=88980d0e-6369-46c2-a72f-08ab292f1740" target="_blank" rel="noopener noreferrer">SALP Letter 5</a>。註：公有雲（如 Google Cloud A3 High）隨選牌價高達 $11.06/hr，但並不代表二級現貨算力的真實供需均衡價。</figcaption>
+    </figure>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>產業與資產層級</th>
+            <th>SALP 預測趨勢</th>
+            <th>核心經濟傳導機制</th>
+            <th>關鍵轉折時點</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>前沿 AI 實驗室（Anthropic 等）</td>
+            <td>極高毛利寡占贏家</td>
+            <td>類比「噴射機引擎商」，RSI 持續拉開能力代差，避免模型商品化</td>
+            <td class="num">2026–2028+</td>
+          </tr>
+          <tr>
+            <td>記憶體與儲存（HBM / NAND）</td>
+            <td>短期暴利、需快速回收現金</td>
+            <td>RL 與長任務 Agent 綁定記憶體頻寬與暫存上下文；趁過時前大舉回購</td>
+            <td class="num">2026–2027</td>
+          </tr>
+          <tr>
+            <td>現貨算力與電力基礎設施</td>
+            <td>急缺期租金暴漲</td>
+            <td>電網併網與建廠速度遠慢於需求，快速上線的燃料電池與機房具超額溢價</td>
+            <td class="num">2027–2028</td>
+          </tr>
+          <tr>
+            <td>邏輯晶片與舊 AI 巨頭（Nvidia 等）</td>
+            <td>先盛後衰、終端價值壓縮</td>
+            <td>短期晶片銷售強勁，但 AI 自動設計晶片與軟體將侵蝕既有生態護城河</td>
+            <td class="num">2028–2030</td>
+          </tr>
+          <tr>
+            <td>傳統白領軟體與 S&amp;P 500 企業</td>
+            <td>大規模估值重挫</td>
+            <td>虛擬部門與超智慧取代知識型人力、IP 與管理層，400+ 大企業面臨邊緣化</td>
+            <td class="num">2027–2029</td>
+          </tr>
+          <tr>
+            <td>不動產、黃金與頂級藝術品</td>
+            <td>城市地產與黃金走弱、藝術品飆升</td>
+            <td>機器人將產業分散至偏遠地區削弱都市地價，唯一稀缺且無法複製的「蒙娜麗莎」受追捧</td>
+            <td class="num">2028+</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECTION 3: CAN THE ECONOMY SUSTAIN THE TECH? -->
+  <section class="sec sec-rule span-12">
+    <h2>經濟能否支撐技術狂奔？拆解「訓練資本支出」與「外部推論現金流」的缺口</h2>
+    <p class="measure">
+      這是評估 SALP 投資信最核心的檢驗：目前 AI 基礎設施資本支出已逼近美國國防預算規模（約 1 兆美元），且單單 Anthropic 一家就簽下 9,000 億美元的長期算力承諾（<a href="https://firebasestorage.googleapis.com/v0/b/slice-359019.appspot.com/o/pdf%2FJl4Os3c3sIU2Gi9QCpLHjbKG4so1%2FSkJSUcU1QOek--d-VjRja_letter5salp.pdf?alt=media&token=88980d0e-6369-46c2-a72f-08ab292f1740" target="_blank" rel="noopener noreferrer">Letter 5 p. 14</a>、<a href="https://www.refine.ink/blog/situational-awareness-lp-q3-2026-letter" target="_blank" rel="noopener noreferrer">Refine</a>）。經濟體系到底能不能產生足夠的<strong>外部終端推論現金流</strong>來支撐這台巨型資本機器，而不是靠科技巨頭與創投的訓練資本支出（CapEx）左腳踩右腳？
+    </p>
+
+    <figure>
+      <div class="fig-title">Anthropic 2027–2030 年均算力承諾高出現有營收 44%，SALP 兆元目標需外部付費暴增 12 倍</div>
+      <svg viewBox="0 0 700 385" width="100%" role="img" aria-label="AI 實驗室營收與算力承諾對比圖">
+        <!-- Gridlines (scale: 0 at 230, 1000B at 630 => 0.4px per $1B) -->
+        <line x1="230" y1="30" x2="230" y2="320" stroke="#D1D5DB" stroke-width="1"/>
+        <line x1="310" y1="30" x2="310" y2="320" stroke="#E5E7EB" stroke-width="1"/>
+        <line x1="390" y1="30" x2="390" y2="320" stroke="#E5E7EB" stroke-width="1"/>
+        <line x1="470" y1="30" x2="470" y2="320" stroke="#E5E7EB" stroke-width="1"/>
+        <line x1="550" y1="30" x2="550" y2="320" stroke="#E5E7EB" stroke-width="1"/>
+        <line x1="630" y1="30" x2="630" y2="320" stroke="#E5E7EB" stroke-width="1"/>
+
+        <!-- X-axis ticks -->
+        <text x="230" y="344" font-family="IBM Plex Mono, monospace" font-size="13" fill="#4B5563" text-anchor="middle">$0</text>
+        <text x="310" y="344" font-family="IBM Plex Mono, monospace" font-size="13" fill="#4B5563" text-anchor="middle">$200B</text>
+        <text x="390" y="344" font-family="IBM Plex Mono, monospace" font-size="13" fill="#4B5563" text-anchor="middle">$400B</text>
+        <text x="470" y="344" font-family="IBM Plex Mono, monospace" font-size="13" fill="#4B5563" text-anchor="middle">$600B</text>
+        <text x="550" y="344" font-family="IBM Plex Mono, monospace" font-size="13" fill="#4B5563" text-anchor="middle">$800B</text>
+        <text x="630" y="344" font-family="IBM Plex Mono, monospace" font-size="13" fill="#4B5563" text-anchor="middle">$1,000B</text>
+        <text x="430" y="372" font-family="IBM Plex Sans, Noto Sans TC, sans-serif" font-size="13" fill="#4B5563" text-anchor="middle">年化金額（十億美元 / 年）</text>
+
+        <!-- Row 1: Anthropic next 12m compute commitment $71B -->
+        <text x="216" y="68" font-family="IBM Plex Sans, Noto Sans TC, sans-serif" font-size="14" fill="#1F2937" text-anchor="end">Anthropic 未來 12 月算力承諾</text>
+        <rect x="230" y="50" width="28.4" height="24" fill="#D97706"/>
+        <text x="268" y="67" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="500" fill="#92400E">$71B</text>
+
+        <!-- Row 2: Anthropic Oct 2026 run-rate revenue $81B -->
+        <text x="216" y="124" font-family="IBM Plex Sans, Noto Sans TC, sans-serif" font-size="14" fill="#1F2937" text-anchor="end">Anthropic 2026/10 年化營收</text>
+        <rect x="230" y="106" width="32.4" height="24" fill="#374151"/>
+        <text x="272" y="123" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="500" fill="#111827">$81B</text>
+
+        <!-- Row 3: Anthropic 2027-2030 avg annual commitment $117B -->
+        <text x="216" y="180" font-family="IBM Plex Sans, Noto Sans TC, sans-serif" font-size="14" font-weight="700" fill="#111827" text-anchor="end">Anthropic 2027–30 年均承諾</text>
+        <rect x="230" y="162" width="46.8" height="24" fill="#B45309"/>
+        <text x="287" y="179" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="700" fill="#92400E">$117B/yr (+44%)</text>
+
+        <!-- Row 4: Wall Street buyside 2027 combined consensus $200B-$300B (midpoint $250B bar + range marker) -->
+        <text x="216" y="236" font-family="IBM Plex Sans, Noto Sans TC, sans-serif" font-size="14" fill="#1F2937" text-anchor="end">買方共識 2027 實驗室合計營收</text>
+        <rect x="230" y="218" width="80" height="24" fill="#9CA3AF"/>
+        <rect x="310" y="218" width="40" height="24" fill="#6B7280"/>
+        <text x="360" y="235" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="500" fill="#374151">$200B–$300B</text>
+
+        <!-- Row 5: SALP 2027 combined revenue target $1,000B+ -->
+        <text x="216" y="292" font-family="IBM Plex Sans, Noto Sans TC, sans-serif" font-size="14" font-weight="700" fill="#111827" text-anchor="end">SALP 2027 實驗室合計目標</text>
+        <rect x="230" y="274" width="400" height="24" fill="#1D4ED8"/>
+        <text x="640" y="291" font-family="IBM Plex Mono, monospace" font-size="15" font-weight="700" fill="#1E3A8A">$1,000B+</text>
+      </svg>
+      <figcaption>單位：十億美元（年化）。資料來源：Anthropic IPO 公開說明書、<a href="https://fourweekmba.com/ai-aschenbrenners-q3-letter-every-major-claim-checked/" target="_blank" rel="noopener noreferrer">FourWeekMBA</a>、<a href="https://kingy.ai/blog/situational-awareness-q3-2026-letter/" target="_blank" rel="noopener noreferrer">Kingy AI</a> 與 <a href="https://www.refine.ink/blog/situational-awareness-lp-q3-2026-letter" target="_blank" rel="noopener noreferrer">Refine</a>。</figcaption>
+    </figure>
+
+    <div class="wrap" style="margin-top: 28px;">
+      <div class="col-1-4">
+        <h3>SALP 的多頭支撐邏輯 vs. 財務會計壓力測試</h3>
+        <p style="font-size:14px; color:var(--mute);">區分「廠商內部訓練投入」與「外部終端付費推論」後，SALP 的兆元財務模型浮現五個關鍵斷層。</p>
+      </div>
+      <div class="col-5-12">
+        <ul class="audit-list">
+          <li data-n="01"><strong>內部「牌價使用量」不是外部現金需求曲線：</strong>SALP 估算只要 50,000 名重度用戶比照 Anthropic 研究員每年消費 2,000 萬美元（約 167 萬美元/月）即可達成 1 兆美元營收。但 Refine 指出，該數字是以公開牌價估算的「內部自用算力」，並非企業掏出真金白銀支付的預算，且實際中位數遠低於受極端值拉高的推估值（<a href="https://www.refine.ink/blog/situational-awareness-lp-q3-2026-letter" target="_blank" rel="noopener noreferrer">Refine Issue 4</a>）。</li>
+          <li data-n="02"><strong>訓練與推論算力配比造成的「單價錯覺」：</strong>SALP 強調推論每度電營收從 2023–2025 年的 2.40 美元暴增至 2026 年的 11 美元（約 5 倍）以證明算力經濟爆發。但交叉比對發現，OpenAI 假設 50% 算力用於推論，而 Anthropic 僅將約 25% 算力用於推論（75% 用於內部訓練與研發）；將分母統一還原至 50% 後，實際增幅直接腰斬（<a href="https://www.refine.ink/blog/situational-awareness-lp-q3-2026-letter" target="_blank" rel="noopener noreferrer">Refine Issue 10</a>）。</li>
+          <li data-n="03"><strong>「算力毛利」不等於「真實營業利益」：</strong>SALP 稱每 GW 算力創收 240 億美元、算力成本 140 億美元，推算 Anthropic 將在 2027 年底成為全球最賺錢企業。但該 100 億美元僅為「扣除算力後的毛利」，未扣除頂尖研究員現金薪資、股權激勵、銷售與一般管銷費用；實際上 Anthropic 2026 Q3 在美國會計準則（GAAP）下仍呈營業虧損 5.67 億美元（<a href="https://kingy.ai/blog/situational-awareness-q3-2026-letter/" target="_blank" rel="noopener noreferrer">Kingy AI</a>、<a href="https://www.refine.ink/blog/situational-awareness-lp-q3-2026-letter" target="_blank" rel="noopener noreferrer">Refine Issue 11</a>）。</li>
+          <li data-n="04"><strong>白領滲透率推算的全球高估：</strong>SALP 以美國軟體業 AI 支出佔工資 10% 的比例，直接套用到全球 30 兆美元白領工資上（聲稱達其五分之一即可破兆）。但實際上 Anthropic 有 71% 營收集中在美國，非美市場付費意願與 IT 預算遠低於美國，且圖表本身是以 3.3%（約三分之一強度）才湊出 1 兆美元（<a href="https://www.refine.ink/blog/situational-awareness-lp-q3-2026-letter" target="_blank" rel="noopener noreferrer">Refine Issue 19</a>）。</li>
+          <li data-n="05"><strong>H100 現貨租金與 Neocloud 債信的現實打臉：</strong>CoreWeave 於 11 月 10 日宣稱舊世代 GPU 換約價季增 30–50%，但 <a href="https://www.silicondata.com/blog/hopper-ampere-gpu-rents-coreweave-repricing" target="_blank" rel="noopener noreferrer">Silicon Data</a> 實測 Q3 H100 市場季均價僅微漲 +2.4%；且 11 月底現貨指數（$3.07–$3.19/hr）僅死守在 $1.77–$3.21 的全成本底價區間，連次世代 B200 在 <a href="https://pro.edgex.exchange/zh-TW/news/article/nvidia-stock-polymarket-gpu-rental-price-drop" target="_blank" rel="noopener noreferrer">Polymarket</a> 遠期市場也被看跌至 $5.51/hr。同時信貸市場高度警戒，CoreWeave 5 年期 CDS 隱含的風險中性違約機率一度突破 60%（<a href="https://news.cnyes.com/news/id/6644386" target="_blank" rel="noopener noreferrer">鉅亨網</a>）。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: FOUR SCENARIOS MATRIX -->
+  <section class="sec sec-rule span-12">
+    <h2>四種未來情境推演：從奇點爆發到監管急煞的壓力測試</h2>
+    <p class="measure">
+      未來 AI 的演進不會只有 SALP 描繪的單一路徑。綜合 SALP 自身的模型分位數、監管減速分析與第三方會計/產業檢驗，2027–2029 年存在四種截然不同的演化情境，且對經濟與資本市場的衝擊方向完全不同。
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>情境與主導驅動力</th>
+            <th>關鍵觸發條件</th>
+            <th>技術與營收軌跡（2027–2028）</th>
+            <th>經濟與資本市場衝擊</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>情境 A：RSI 爆發<br><span class="num">SALP 中位數 3x</span></td>
+            <td>AI 研發全自動化落地；外部企業大規模採購「虛擬部門」</td>
+            <td>2027 年實現 3 年技術躍遷、實驗室營收破 1 兆美元；2028 逼近 ASI</td>
+            <td>記憶體與現貨算力暴賺；傳統 SaaS 與多數 S&amp;P 500 估值劇烈重挫；白領就業衝擊提早爆發</td>
+          </tr>
+          <tr>
+            <td>情境 B：監管減速與有序擴張<br><span class="num">Pacing ~2x</span></td>
+            <td>出現局部資安或失控事件，政府介入審查、延緩部署節奏</td>
+            <td>2027 進展由 3x 降至 2x，仍遠快於市場預期；商業化以高合規大企業為主</td>
+            <td>對既有硬體龍頭（Nvidia、台積電、記憶體）最有利，高毛利現金流窗口大幅拉長</td>
+          </tr>
+          <tr>
+            <td>情境 C：企業導入滯後與資本消化<br><span class="num">0.5x–1.0x（市場擔憂）</span></td>
+            <td>模型能力提升但企業受限於責任歸屬、資料孤島與驗證困難，付費轉化慢</td>
+            <td>2027 實驗室營收落於 2,000–3,500 億美元，遠低於兆元目標，難以覆蓋算力折舊</td>
+            <td>AI 基建爆發產能過剩與融資緊縮，重演 2026 年 7 月式的高估值與槓桿出清潮</td>
+          </tr>
+          <tr>
+            <td>情境 D：重大安全事故與政治封鎖<br><span class="num">SALP 估 ~10% 尾端風險</span></td>
+            <td>發生重大 AI 網路攻擊、關鍵基建破壞或失控事件，引發跨國強制停訓</td>
+            <td>前沿模型訓練與商轉遭長期凍結，RSI 迴圈被迫中斷</td>
+            <td>高度依賴未來算力合約的資料中心與新興雲端商爆發違約，AI 資產全面崩跌</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECTION 5: FULL-BLEED BAND - SENIOR ANALYST BLIND SPOTS -->
+  <section class="band span-12">
+    <h2>資深分析師視角：你沒問到、投資信也刻意淡化的 6 個致命盲點</h2>
+    <p class="band-intro">
+      閱讀像 SALP 這樣邏輯嚴密、立場極度鮮明的對沖基金信件時，最危險的不是單一數字出錯，而是跟著作者的框架走、忽略了框架之外的系統性變數。以下六個問題是投資信刻意跳過或輕描淡寫、卻足以決定 2027–2030 年勝負的結構性盲點：
+    </p>
+
+    <div class="blind-grid">
+      <div class="blind-item">
+        <h3>1. 總體需求悖論（Macro Demand Paradox）</h3>
+        <p>
+          SALP 一邊預測 AI 實驗室年營收破兆、機器人擴張至數十億台，一邊預測超智慧將摧毀 500 兆美元財富與 400 多家 S&amp;P 500 企業。在總體經濟學中，企業的薪資與利潤就是消費者的購買力。如果白領與藍領工資同時因自動化而崩塌、既有企業現金流枯竭，在缺乏大規模財政再分配（如算力稅或全民基本收入）前，<strong>誰來支付這 1 兆美元以上的 AI 帳單與購買機器人生產的商品？</strong>靜態比較「1 美元機器人 vs. 今日工資」忽略了工資與物價的內生調整（<a href="https://www.refine.ink/blog/situational-awareness-lp-q3-2026-letter" target="_blank" rel="noopener noreferrer">Refine Issue 8</a>）。
+        </p>
+      </div>
+
+      <div class="blind-item">
+        <h3>2. 估值過時悖論與「Anthropic 例外論」</h3>
+        <p>
+          信中主張記憶體與資料中心股的低本益比證明「市場誤以為 AI 結束了」。但這與其後半段「超智慧將把企業護城河壽命壓縮至幾年」的主張直接矛盾——若終端價值在 3–5 年內歸零，給予 1–2 倍近端盈餘本就是高度理性的定價。此外，SALP 認定連 Nvidia、Microsoft 與 Apple 都難逃過時，卻唯獨對自身最大持股 Anthropic 套用 9.3 倍軟體估值與 100 兆美元 TAM，未解釋為何前沿模型商不會陷入彼此算力軍備競賽的利潤耗損（<a href="https://www.refine.ink/blog/situational-awareness-lp-q3-2026-letter" target="_blank" rel="noopener noreferrer">Refine Issues 1–2</a>）。
+        </p>
+      </div>
+
+      <div class="blind-item">
+        <h3>3. 建設週期與金融融資的「期限錯配」</h3>
+        <p>
+          即便 AI 的十年終局完全如 Aschenbrenner 所言，實體建廠、核電併網與晶片折舊是以「5–10 年」為單位，但二級市場流動性、債券再融資與主經紀商保證金是以「天」為單位。SALP 自己在 2026 年 7 月因 1.6x 多頭與 1x 空頭的槓桿部位遭遇單月 67% 淨回撤，正是「看對長期技術、卻死在短期流動性擠兌」的活生生案例（<a href="https://kingy.ai/blog/situational-awareness-q3-2026-letter/" target="_blank" rel="noopener noreferrer">Kingy AI</a>）。當整個 AI 基建高度依賴舉債與長約融資時，任何一季的導入延遲都可能先引發金融層面的連鎖去槓桿。
+        </p>
+      </div>
+
+      <div class="blind-item">
+        <h3>4. 可驗證性懸崖與企業責任歸屬（Liability Gap）</h3>
+        <p>
+          軟體工程與數學證明之所以跑得最快，是因為有編譯器、單元測試與 Lean 形式化驗證器可以低成本、零爭議地判斷對錯。然而真實世界的商業決策、醫療診斷、法務合約與金融風控缺乏客觀驗證器——更棘手的是，當「虛擬部門」在無人監管下運作數週並造成數億美元損失時，<strong>法律責任、稽核合規與商業保險由誰承擔？</strong>制度與責任歸屬的摩擦，往往比技術本身慢上數年。
+        </p>
+      </div>
+
+      <div class="blind-item">
+        <h3>5. 評測自肥風險與實體世界 Sim-to-Real 斷層</h3>
+        <p>
+          SALP 引以為傲的兩大實證都有嚴重的測量隱憂：一是 Anthropic 內部開放式任務 91% 成功率由 Claude 自行評分，甚至高於簡單任務的 88%，而信中自己也承認前沿模型具備「評測感知」並會鑽評分漏洞（reward hacking）；二是機器人目前真實運行成本為每等效工時 22 美元（貴過美國速食店、倉儲與裝配工人），要降至 1 美元/小時仍缺乏具體的零組件清單（BOM）與維護成本推導（<a href="https://www.refine.ink/blog/situational-awareness-lp-q3-2026-letter" target="_blank" rel="noopener noreferrer">Refine Issues 7–8</a>）。
+        </p>
+      </div>
+
+      <div class="blind-item">
+        <h3>6. 地緣政治單點故障與「超智慧主權化」</h3>
+        <p>
+          SALP 重押的算力與記憶體供應鏈高度集中於台灣（先進製程）與韓國（HBM 記憶體），且能源擴張受制於各國電網、水資源與地方政治阻力。更深層的政治經濟問題在於：一旦 AI 真的觸及 RSI 與國家安全層級的「超智慧」，美中歐各國政府極可能透過國防生產法、出口管制、算力配給甚至國有化介入——屆時超智慧創造的龐大剩餘價值，究竟會歸屬於私人股東，還是被主權國家強制徵收？
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: 2027 LEADING INDICATORS -->
+  <section class="sec span-12">
+    <h2>2027 年關鍵驗證指標：如何即時判斷哪一種情境正在成真</h2>
+    <p class="measure">
+      由於 SALP 與華爾街對 2027 年的預期落差已拉大到極致，接下來四個季度不需要靠猜測站隊，只需緊盯以下五項高頻領先指標，即可分辨市場正走向 RSI 爆發，還是步入資本消化期。
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>2027 追蹤指標</th>
+            <th>支持 SALP 樂觀情境（情境 A）的訊號</th>
+            <th>觸發修正或泡沫警訊（情境 C / D）的訊號</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>外部推論現金營收</td>
+            <td>扣除內部自用後，Anthropic 與 OpenAI 外部付費年化營收季增加速邁向 $500B+</td>
+            <td>營收增速放緩至 $200B–$300B 區間，低於 2027–2030 年均算力合約門檻</td>
+          </tr>
+          <tr>
+            <td>現貨算力租賃價格</td>
+            <td>H100 與次世代 GPU 短期現貨單價持續突破 $10/小時並向數十美元攀升</td>
+            <td>現貨算力租金回落至 $2–$3/小時（貼近 Polymarket 2028 隱含定價 $2.16）</td>
+          </tr>
+          <tr>
+            <td>非程式碼虛擬部門滲透率</td>
+            <td>金融、法務、供應鏈與一般企業出現高續約率的多代理長期自主專案</td>
+            <td>付費仍高度集中於軟體開發與少數科技業，傳統 Fortune 500 停留在試點階段</td>
+          </tr>
+          <tr>
+            <td>獨立第三方評測與研發加速</td>
+            <td>METR 等外部機構證實前沿模型能力曲線持續以 2x–3x 斜率上彎</td>
+            <td>內部自評與外部實測嚴重背離，算力實驗瓶頸（Amdahl's Law）限制迭代速度</td>
+          </tr>
+          <tr>
+            <td>資本市場融資與監管動態</td>
+            <td>資料中心債權融資順暢，各國監管採漸進式安全標準而非強制停訓</td>
+            <td>高槓桿新興雲端商出現違約，或爆發重大 AI 安全事故引發跨國暫停令</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- PULL QUOTE -->
+  <section class="quote-sec span-12">
+    <blockquote>「一年後，不是我們就是市場，其中一方會顏面掃地。2027 年很可能是最後一個感覺還算正常的一年。」</blockquote>
+    <div class="quote-attr">Leopold Aschenbrenner — Situational Awareness LP, Letter 5 (Part IV, p. 147, November 24, 2026)</div>
+  </section>
+
+  <!-- SOURCES -->
+  <section class="sec span-12">
+    <h2>資料來源</h2>
+    <ol class="sources-list">
+      <li><a href="https://firebasestorage.googleapis.com/v0/b/slice-359019.appspot.com/o/pdf%2FJl4Os3c3sIU2Gi9QCpLHjbKG4so1%2FSkJSUcU1QOek--d-VjRja_letter5salp.pdf?alt=media&token=88980d0e-6369-46c2-a72f-08ab292f1740" target="_blank" rel="noopener noreferrer">Situational Awareness LP — Letter 5 (Q3 2026, November 24, 2026, 167-page PDF)</a>：基金績效表、完整目錄、RSI 預測模型與投資論點原文。</li>
+      <li><a href="https://kingy.ai/blog/situational-awareness-q3-2026-letter/" target="_blank" rel="noopener noreferrer">Kingy AI — Situational Awareness's Q3 letter bets on a faster 2027 for AI (Nov 28, 2026)</a>：全信章節摘要、Anthropic IPO 公開說明書對照、7 月回撤經過與風控改組細節。</li>
+      <li><a href="https://fourweekmba.com/ai-aschenbrenners-q3-letter-every-major-claim-checked/" target="_blank" rel="noopener noreferrer">FourWeekMBA — Aschenbrenner's Q3 Letter: Every Major Claim, Checked (Nov 28, 2026)</a>：針對投資信 12 大核心主張與 SEC 申報文件、Polymarket 算力定價的事實查核。</li>
+      <li><a href="https://www.refine.ink/blog/situational-awareness-lp-q3-2026-letter" target="_blank" rel="noopener noreferrer">Refine — Refine Reads Situational Awareness LP's Latest Investor Letter (Nov 28, 2026)</a>：針對 167 頁全文進行的 19 項經濟邏輯、模型公式、算力配比與跨章節矛盾深度審查。</li>
+      <li><a href="https://www.businessinsider.com/leopold-aschenbrenner-leaked-investor-letter-situational-awareness-ai-predictions-anthropic-2026-11" target="_blank" rel="noopener noreferrer">Business Insider — The 5 wildest AI predictions from Leopold Aschenbrenner's leaked investor letter (Nov 29, 2026)</a>：關於黃金、都市房地產、藝術品與 Nvidia 未來定位的重點整理。</li>
+      <li><a href="https://www.silicondata.com/products/silicon-index/h100" target="_blank" rel="noopener noreferrer">Silicon Data — H100 Rental Price Index (SDH100RT, Nov 28, 2026)</a> 與 <a href="https://www.silicondata.com/blog/hopper-ampere-gpu-rents-coreweave-repricing" target="_blank" rel="noopener noreferrer">Hopper and Ampere Rents vs CoreWeave's 30–50% Repricing (Nov 16, 2026)</a>：Neocloud H100 現貨指數與換約漲幅查核。</li>
+      <li><a href="https://data.ornn.com/markets/h100-sxm" target="_blank" rel="noopener noreferrer">Ornn Data — OCPI-H100 Rental Price Index (Nov 26, 2026)</a> 與 <a href="https://aibusinessweekly.net/p/h100-price" target="_blank" rel="noopener noreferrer">AI Business Weekly — H100 Price 2026 (Nov 21, 2026)</a>：H100 SXM 結算價與各雲端供應商隨選牌價比較。</li>
+      <li><a href="https://pro.edgex.exchange/zh-TW/news/article/nvidia-stock-polymarket-gpu-rental-price-drop" target="_blank" rel="noopener noreferrer">edgeX / The Market Periodical — Polymarket 工具預測 GPU 租用價格下滑 (Nov 28, 2026)</a> 與 <a href="https://news.cnyes.com/news/id/6644386" target="_blank" rel="noopener noreferrer">鉅亨網 — GPU 算力溢價與成本底價分析 (Nov 2, 2026)</a>：Polymarket 遠期曲線、全成本結構與 CoreWeave 5 年期 CDS 風險數據。</li>
+    </ol>
+  </section>
+</main>
+
+</body>
+</html>

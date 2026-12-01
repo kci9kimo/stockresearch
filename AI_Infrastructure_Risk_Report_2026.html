@@ -1,0 +1,1548 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 基建金融風險報告 2026</title>
+<style>
+  /* ---------- Design tokens ---------- */
+  :root {
+    --surface: #ffffff;
+    --surface-2: #f6f6f4;
+    --surface-3: #ecebe7;
+    --border: #dcdbd6;
+    --text: #141413;
+    --text-2: #4a4945;
+    --text-3: #77766f;
+    --blue: #2a78d6;
+    --blue-soft: #b7d3f6;
+    --orange: #eb6834;
+    --red: #d03b3a;
+    --red-soft: #f6c9c8;
+    --green: #1f8a4c;
+    --gray-bar: #a8a7a1;
+    --amber-bg: #fff4dc;
+    --amber-border: #e9b949;
+    --focus: #2a78d6;
+    --radius: 10px;
+    --font: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", "Heiti TC", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--surface);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 17px;
+    line-height: 1.75;
+    -webkit-text-size-adjust: 100%;
+  }
+  a { color: var(--blue); text-underline-offset: 2px; }
+  a:hover { text-decoration-thickness: 2px; }
+
+  /* ---------- Layout ---------- */
+  .layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); max-width: 1180px; margin: 0 auto; }
+  nav.toc {
+    position: sticky; top: 0; align-self: start; height: 100vh; overflow-y: auto;
+    padding: 28px 16px 28px 20px; border-right: 1px solid var(--border); font-size: 14px;
+  }
+  nav.toc .toc-title { font-weight: 700; margin-bottom: 10px; color: var(--text-2); }
+  nav.toc ol { list-style: none; margin: 0; padding: 0; counter-reset: ch; }
+  nav.toc li { margin: 2px 0; }
+  nav.toc a { display: block; padding: 5px 8px; border-radius: 6px; color: var(--text-2); text-decoration: none; line-height: 1.45; }
+  nav.toc a:hover, nav.toc a.active { background: var(--surface-2); color: var(--text); }
+  main { padding: 32px 40px 80px; min-width: 0; }
+  .mobile-nav { display: none; }
+
+  /* ---------- Typography ---------- */
+  header.hero { border-bottom: 1px solid var(--border); padding-bottom: 24px; margin-bottom: 8px; }
+  .eyebrow { font-size: 13px; color: var(--text-3); letter-spacing: .04em; }
+  h1 { font-size: 34px; line-height: 1.3; margin: 6px 0 12px; letter-spacing: -.01em; }
+  h2 { font-size: 26px; line-height: 1.35; margin: 0 0 6px; }
+  h3 { font-size: 19px; line-height: 1.45; margin: 0 0 4px; }
+  .lede { font-size: 18px; color: var(--text-2); max-width: 46em; }
+  section.chapter { padding-top: 48px; scroll-margin-top: 12px; }
+  .ch-num { font-size: 13px; color: var(--blue); font-weight: 700; letter-spacing: .06em; }
+  .ch-intro { color: var(--text-2); max-width: 46em; margin: 4px 0 20px; }
+  p { margin: 0 0 12px; max-width: 46em; }
+  .muted { color: var(--text-3); }
+  .small { font-size: 14px; }
+
+  /* ---------- Fact labels ---------- */
+  .tag { display: inline-block; font-size: 12px; line-height: 1; padding: 4px 7px; border-radius: 999px; vertical-align: 2px; margin-right: 4px; font-weight: 600; white-space: nowrap; }
+  .tag.fact { background: #e3efff; color: #184f95; }
+  .tag.infer { background: #fdebdc; color: #8f3a12; }
+  .tag.forecast { background: #ece8fb; color: #3d2f99; }
+  .tag.unverified { background: #f1f1ee; color: #52514e; border: 1px dashed #a8a7a1; }
+  .legend-tags { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 14px; color: var(--text-2); margin-top: 14px; }
+
+  /* ---------- Glossary term ---------- */
+  .term { border-bottom: 1px dotted var(--text-3); cursor: help; }
+
+  /* ---------- Key findings ---------- */
+  .kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 20px 0 8px; }
+  .kpi { background: var(--surface-2); border-radius: var(--radius); padding: 16px 18px; }
+  .kpi .q { font-size: 14px; color: var(--text-2); font-weight: 600; }
+  .kpi .n { font-size: 30px; font-weight: 800; line-height: 1.2; margin: 6px 0 4px; letter-spacing: -.01em; }
+  .kpi .n.warn { color: var(--red); }
+  .kpi .d { font-size: 14.5px; color: var(--text-2); line-height: 1.6; }
+
+  .answers { display: grid; gap: 10px; margin-top: 18px; }
+  .answer { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 16px; padding: 14px 0; border-top: 1px solid var(--border); }
+  .answer .aq { font-weight: 700; }
+  .answer p { margin: 0; }
+
+  /* ---------- Figure ---------- */
+  figure.fig { margin: 22px 0 30px; padding: 20px 22px 16px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); break-inside: avoid; }
+  .fig-title { font-size: 18px; font-weight: 700; margin: 0 0 2px; line-height: 1.45; }
+  .fig-take { font-size: 15.5px; color: var(--text); margin: 4px 0 12px; padding-left: 10px; border-left: 3px solid var(--orange); }
+  .chart { width: 100%; min-height: 40px; }
+  .unit-cap { font-size: 12.5px; color: var(--text-3); margin: 0 0 4px; }
+  .chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .fig-explain { font-size: 15px; color: var(--text-2); margin-top: 10px; }
+  .fig-explain p { font-size: 15px; }
+  .fig-source { font-size: 12.5px; color: var(--text-3); margin-top: 8px; line-height: 1.6; border-top: 1px solid var(--surface-3); padding-top: 8px; }
+  .fig-source a { color: var(--text-3); }
+  .chart-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13.5px; color: var(--text-2); margin: 0 0 6px; }
+  .chart-legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .chart-legend i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+  .chart-legend i.hatch { background: repeating-linear-gradient(45deg, var(--blue-soft), var(--blue-soft) 3px, #fff 3px, #fff 6px); border: 1px solid var(--blue); }
+  .chart-legend i.line { height: 0; border-top: 2px dashed var(--text-2); border-radius: 0; }
+
+  /* ---------- Tables ---------- */
+  .table-wrap { overflow-x: auto; margin: 10px 0 6px; -webkit-overflow-scrolling: touch; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; line-height: 1.55; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { background: var(--surface-2); font-weight: 700; font-size: 14px; color: var(--text-2); white-space: nowrap; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .lvl { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 13px; font-weight: 700; white-space: nowrap; }
+  .lvl.h { background: var(--red-soft); color: #8a1f1e; }
+  .lvl.m { background: #fde3c9; color: #8f3a12; }
+  .lvl.l { background: #e3efff; color: #184f95; }
+  .lvl.p { background: #d8f0e1; color: #135c33; }
+
+  /* ---------- Callouts ---------- */
+  .note { background: var(--amber-bg); border: 1px solid var(--amber-border); border-radius: var(--radius); padding: 12px 16px; font-size: 15px; margin: 14px 0; max-width: 52em; }
+  .note strong { color: #6b4a00; }
+  .compare-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 14px 0; }
+  .card { border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; background: var(--surface); }
+  .card h4 { margin: 0 0 6px; font-size: 16px; }
+  .card ul { margin: 0; padding-left: 1.2em; font-size: 15px; }
+  .card li { margin: 3px 0; }
+
+  /* ---------- Flow diagram ---------- */
+  .flow { display: flex; flex-wrap: wrap; align-items: stretch; gap: 0; margin: 12px 0 4px; }
+  .flow .step { flex: 1 1 0; min-width: 150px; background: var(--surface-2); border-radius: 8px; padding: 12px 14px; font-size: 14.5px; line-height: 1.55; position: relative; }
+  .flow .step b { display: block; font-size: 15.5px; margin-bottom: 4px; }
+  .flow .step .who { color: var(--text-3); font-size: 13px; }
+  .flow .arrow { flex: 0 0 28px; display: flex; align-items: center; justify-content: center; color: var(--text-3); font-size: 22px; font-weight: 700; }
+  .flow .step.hot { background: #fde3c9; }
+  .flow .step.cool { background: #e3efff; }
+
+  /* ---------- Scenario selector ---------- */
+  .scen-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 10px; }
+  .scen-buttons button {
+    font: inherit; font-size: 14.5px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--text); cursor: pointer;
+  }
+  .scen-buttons button[aria-pressed="true"] { background: var(--text); color: #fff; border-color: var(--text); }
+  .scen-buttons button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .scen-panel { border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; background: var(--surface); }
+  .scen-panel[hidden] { display: none; }
+  .scen-panel h3 { margin-bottom: 4px; }
+  .scen-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 22px; margin-top: 10px; }
+  .scen-grid h4 { margin: 0 0 4px; font-size: 14.5px; color: var(--text-2); }
+  .scen-grid ul { margin: 0; padding-left: 1.15em; font-size: 15px; }
+  .scen-grid li { margin: 2px 0; }
+  .scen-grid .tw { grid-column: 1 / -1; background: #e3efff; border-radius: 8px; padding: 10px 14px; }
+
+  /* ---------- Details / appendix ---------- */
+  details { border: 1px solid var(--border); border-radius: var(--radius); margin: 10px 0; background: var(--surface); }
+  details > summary { cursor: pointer; padding: 12px 16px; font-weight: 700; list-style: none; }
+  details > summary::-webkit-details-marker { display: none; }
+  details > summary::before { content: "＋"; display: inline-block; width: 1.4em; color: var(--blue); }
+  details[open] > summary::before { content: "－"; }
+  details .inner { padding: 0 16px 14px; font-size: 15px; }
+  details .inner ol, details .inner ul { padding-left: 1.3em; }
+  details .inner li { margin: 4px 0; word-break: break-word; }
+  code, .formula { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 14px; background: var(--surface-2); padding: 1px 5px; border-radius: 4px; }
+
+  /* ---------- Tooltip ---------- */
+  #tip {
+    position: fixed; z-index: 50; pointer-events: none; background: #141413; color: #fff; font-size: 13.5px; line-height: 1.5;
+    padding: 7px 10px; border-radius: 6px; max-width: 280px; opacity: 0; transition: opacity .08s; box-shadow: 0 4px 14px rgba(0,0,0,.18);
+  }
+  #tip.on { opacity: 1; }
+  .bar-hit { cursor: default; }
+  .bar-hit:hover .bar-fill { filter: brightness(.92); }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 900px) {
+    .layout { display: block; }
+    nav.toc { display: none; }
+    .mobile-nav { display: block; position: sticky; top: 0; z-index: 20; background: var(--surface); border-bottom: 1px solid var(--border); padding: 8px 16px; }
+    .mobile-nav select { width: 100%; font: inherit; font-size: 15px; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text); }
+    main { padding: 20px 16px 60px; }
+    h1 { font-size: 27px; }
+    h2 { font-size: 22px; }
+    .kpis { grid-template-columns: minmax(0, 1fr); }
+    .answer { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+    .compare-2, .scen-grid { grid-template-columns: minmax(0, 1fr); }
+    figure.fig { padding: 16px 14px 12px; margin-left: 0; margin-right: 0; }
+    .flow { flex-direction: column; }
+    .flow .arrow { flex: 0 0 26px; transform: rotate(90deg); }
+    body { font-size: 16px; }
+  }
+
+  /* ---------- Print ---------- */
+  @media print {
+    nav.toc, .mobile-nav, .scen-buttons, #tip, .no-print { display: none !important; }
+    .layout { display: block; }
+    main { padding: 0; }
+    body { font-size: 11.5pt; }
+    section.chapter { padding-top: 18px; break-before: auto; }
+    figure.fig { border-color: #bbb; }
+    .scen-panel[hidden] { display: block !important; margin-bottom: 10px; }
+    details { border: none; }
+    details > summary::before { content: ""; }
+    a { color: var(--text); }
+    .fig-source a::after { content: ""; }
+  }
+</style>
+</head>
+<body>
+<div id="tip" role="tooltip"></div>
+
+<div class="mobile-nav no-print">
+  <label class="muted small" for="mnav">章節快速導覽</label>
+  <select id="mnav" aria-label="章節快速導覽"></select>
+</div>
+
+<div class="layout">
+<nav class="toc" aria-label="章節導覽">
+  <div class="toc-title">目錄</div>
+  <ol id="toc-list"></ol>
+</nav>
+
+<main>
+<header class="hero">
+  <div class="eyebrow">研究基準日：2026 年 10 月 29 日（台北時間）・繁體中文研究報告</div>
+  <h1>AI 熱潮撞上第二波通膨：<br>誰在燒錢、誰會先撐不住、2027 年會怎樣？</h1>
+  <p class="lede">2026 年，美國大型科技公司為了 AI 砸下歷史性的設備投資，好幾家公司「賺進來的現金」已經不夠付「蓋資料中心的錢」。同一時間，中東戰爭推升油價，全球再次出現通膨，各國央行被迫升息。這份報告用圖表回答：這次和 2000 年網路泡沫、2008 年金融海嘯有什麼不同？風險會從哪裡傳出去？台灣會受到什麼影響？</p>
+  <div class="legend-tags" aria-label="內容標示說明">
+    <span><span class="tag fact">事實</span>已公布的財報、官方統計或市場報價</span>
+    <span><span class="tag infer">推論</span>研究者根據證據的分析與計算</span>
+    <span><span class="tag forecast">預測</span>機構或研究者對未來的估計</span>
+    <span><span class="tag unverified">未證實</span>只有單一或二手來源</span>
+  </div>
+</header>
+
+<!-- ===================== Chapter 1 ===================== -->
+<section class="chapter" id="ch1" data-toc="整份研究的結論">
+  <div class="ch-num">第一章</div>
+  <h2>三分鐘看懂結論</h2>
+  <p class="ch-intro">先看六個數字，再看六個問題的簡短答案。細節和證據在後面各章。</p>
+
+  <div class="kpis">
+    <div class="kpi">
+      <div class="q">四大雲端公司 2026 年設備投資</div>
+      <div class="n">約 7,400 億美元</div>
+      <div class="d">是 2023 年（1,550 億）的 <b>4.8 倍</b>。<span class="tag forecast">公司指引</span></div>
+    </div>
+    <div class="kpi">
+      <div class="q">最新一季「現金不夠付設備」的公司</div>
+      <div class="n warn">5 家中 4 家</div>
+      <div class="d">只有 Microsoft 的營運現金足以支付設備投資。<span class="tag fact">財報</span></div>
+    </div>
+    <div class="kpi">
+      <div class="q">每 1 美元設備投資換回的年增營收</div>
+      <div class="n">0.16–0.61 美元</div>
+      <div class="d">Oracle 最低、Amazon 最高；而且營收中還包含非 AI 業務。<span class="tag infer">計算</span></div>
+    </div>
+    <div class="kpi">
+      <div class="q">美國扣除通膨後的政策利率</div>
+      <div class="n warn">約 0.2%</div>
+      <div class="d">2001 年危機前約 2.8%。央行救市空間明顯變小。<span class="tag infer">計算</span></div>
+    </div>
+    <div class="kpi">
+      <div class="q">2027 年發生類似 2008 系統性危機</div>
+      <div class="n">約 6%</div>
+      <div class="d">出現明顯金融壓力（含科技熊市、主權債重定價）約 47%。<span class="tag forecast">研究者主觀估計</span></div>
+    </div>
+    <div class="kpi">
+      <div class="q">台灣 9 月出口年增</div>
+      <div class="n">+60.9%</div>
+      <div class="d">創單月新高。最大風險是「成長變慢就砍單」。<span class="tag fact">財政部</span></div>
+    </div>
+  </div>
+
+  <div class="answers">
+    <div class="answer">
+      <div class="aq">AI 投資是否已經過熱？</div>
+      <p><b>規模上已超過 2000 年電信泡沫。</b>美國 AI 與資料中心支出約占經濟規模（GDP）的 2–2.5%，電信泡沫高峰約 1%（兩者統計範圍不同，見第四章）。過熱的訊號不是金額本身，而是<b>越來越多投資靠借錢支撐</b>。</p>
+    </div>
+    <div class="answer">
+      <div class="aq">AI 公司能賺回投入的錢嗎？</div>
+      <p><b>目前追不上，但雲端業務的成長正在加速。</b>Google 雲端與 Oracle 雲端營收年增超過一倍、Microsoft Azure 年增 48%。但市場估計要合理化這種投資，每年需要約 1.5 兆美元的 AI 營收，目前可辨識的 AI 營收只有數千億美元。</p>
+    </div>
+    <div class="answer">
+      <div class="aq">通膨為什麼會加重風險？</div>
+      <p>通膨讓央行<b>不能像 2001 年那樣大幅降息救市</b>，企業借錢變貴，政府債券價格下跌。AI 本身也推高電價與記憶體價格，這部分即使 AI 降溫也不會馬上回落。</p>
+    </div>
+    <div class="answer">
+      <div class="aq">2027 年金融危機的可能性？</div>
+      <p>研究者主觀估計：<b>約五成機率不出大事</b>（消化期 39%＋泡沫延續 14%）；科技熊市約 25%；通膨與政府債券壓力約 16%；類 2008 系統性危機約 6%。</p>
+    </div>
+    <div class="answer">
+      <div class="aq">風險最高的企業與國家？</div>
+      <p><b>企業：</b>CoreWeave（新興 AI 算力出租公司）、Oracle、OpenAI 等資金需求大的 AI 公司。<b>已開發國家：</b>英國、法國的政府債券壓力最大，但「不付錢」式違約機率極低。<b>新興市場：</b>埃及、巴基斯坦等能源進口國，以及正在債務重組的塞內加爾。</p>
+    </div>
+    <div class="answer">
+      <div class="aq">台灣最可能受到什麼影響？</div>
+      <p>台灣政府不會有違約問題。風險在於：AI 訂單成長一放緩，晶片與伺服器出口、企業獲利和股市就會先受衝擊；另外壽險業外匯避險比率約 45%，若新台幣急升，壽險資本會受損。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== Chapter 2 ===================== -->
+<section class="chapter" id="ch2" data-toc="AI 公司花了多少錢？">
+  <div class="ch-num">第二章</div>
+  <h2>AI 公司花了多少錢？誰付得起？</h2>
+  <p class="ch-intro"><span class="term" title="公司用來購買伺服器、晶片、蓋資料中心等長期設備的支出。">資本支出</span>（下稱「設備投資」）是這一輪 AI 熱潮最核心的數字。本章先看總量，再看每家公司的現金是否付得起。</p>
+
+  <figure class="fig">
+    <div class="fig-title">四大雲端公司一年的設備投資，三年內成長近 5 倍</div>
+    <div class="fig-take">2026 年預估約 7,400 億美元，一年就比 2023 年到 2024 年兩年加總還多。</div>
+    <div class="chart" data-chart="capexYears" role="img" aria-label="四大雲端公司年度設備投資柱狀圖"></div>
+    <div class="chart-legend"><span><i style="background:var(--blue)"></i>已公布</span><span><i class="hatch"></i>2026 年公司指引（7 月，範圍 7,350–7,500 億，取中間值）</span></div>
+    <div class="fig-explain">
+      <p>四大雲端公司指 Amazon、Alphabet（Google 母公司）、Meta、Microsoft。2026 年的指引在每一季財報後都被上修：1 月 6,400 億以上，4 月 6,950–7,250 億，7 月 7,350–7,500 億。這些錢大部分花在 AI 晶片和資料中心。</p>
+    </div>
+    <div class="fig-source">資料來源：<a href="https://platformonomics.com/2026/07/follow-the-capex-q2-2026-scoreboard/">Platformonomics, Q2 2026 Scoreboard</a>（2023 年合計、2026 指引）；<a href="https://platformonomics.com/?p=34926">Platformonomics, 2025 Retrospective</a>（2024、2025 年合計）。Amazon、Meta、Microsoft 數字含融資租賃。2027 年各機構預測範圍不同（約 1–1.4 兆美元），未放入圖中以免混用口徑。</div>
+  </figure>
+
+  <figure class="fig">
+    <div class="fig-title">哪家公司賺進來的現金，付得起設備投資？</div>
+    <div class="fig-take">只有 Microsoft 的營運現金明顯高於設備投資；Alphabet、Amazon、Oracle 的缺口最大。</div>
+    <div class="chart-legend"><span><i style="background:var(--blue)"></i>營運現金流（本業賺進的現金）</span><span><i style="background:var(--orange)"></i>設備投資（購買不動產與設備的現金支出）</span></div>
+    <div class="chart" data-chart="ocfVsCapex" role="img" aria-label="各公司最新一季營運現金流與設備投資並排長條圖"></div>
+    <div class="fig-explain">
+      <p><span class="term" title="公司本業營運實際收到的現金，扣除營運所需的現金支出後的金額。">營運現金流</span>是公司本業實際收進來的現金。如果藍色比橘色短，代表公司必須動用存款、借錢或增資，才能繼續蓋資料中心。</p>
+      <p><b>期間不完全相同：</b>Microsoft、Alphabet、Meta 為 2026 年 7–9 月；Amazon 第三季財報 10/29 美國收盤後才公布，此處用 4–6 月；Oracle 的會計年度不同，為 6–8 月。設備投資一律用「購買不動產與設備」的現金支出，不含融資租賃，讓各公司口徑一致。</p>
+    </div>
+    <div class="fig-source">資料來源：Microsoft <a href="https://www.sec.gov/Archives/edgar/data/0000789019/000119312526436122/msft-ex99_1.htm">FY27 Q1 8-K</a>；Amazon <a href="https://www.sec.gov/Archives/edgar/data/0001018724/000101872426000024/amzn-20260630xex991.htm">Q2 2026 8-K</a>；Meta Q3 2026（<a href="https://beancount.io/blog/2026/10/21/meta-fy2026-q3-earnings-analysis">財報彙整</a>）；Alphabet Q3 2026（<a href="https://fortune.com/2026/10/28/alphabet-google-stock-drops-cloud-revenue-doubles-free-cash-flow-negative/">Fortune 10/28</a>，營運現金流 423 億為「設備投資＋自由現金流」推算）；Oracle <a href="https://www.oracle.com/news/announcement/q1fy27-earnings-release-2026-09-10/">FY27 Q1 新聞稿</a>與 <a href="https://www.sec.gov/Archives/edgar/data/0001341439/000119312526387905/orcl-ex99_1.htm">8-K</a>。</div>
+  </figure>
+
+  <figure class="fig">
+    <div class="fig-title">設備投資占營運現金流的比重：超過 100% 就代表要靠外部資金</div>
+    <div class="fig-take">五家公司中有四家超過 100%。Oracle 與 Alphabet 每賺 1 元現金，要花約 1.2 元蓋設備。</div>
+    <div class="chart" data-chart="capexToOcf" role="img" aria-label="設備投資占營運現金流比重水平長條圖"></div>
+    <div class="fig-explain">
+      <p>計算方式：<span class="formula">設備投資 ÷ 營運現金流</span>，期間同上圖。虛線是 100%：超過虛線的部分，必須用存款、發債或發新股補上。</p>
+      <p>Alphabet 6 月發行約 848 億美元新股（其中 100 億來自 Berkshire Hathaway），Amazon 2026 年發債約 790 億美元 <span class="tag unverified">未證實</span>，Oracle 今年計畫籌資 450–500 億美元，都是在補這個缺口。</p>
+    </div>
+    <div class="fig-source">資料來源：同上圖，比重為研究者計算。籌資資訊：<a href="https://fortune.com/2026/10/28/alphabet-google-stock-drops-cloud-revenue-doubles-free-cash-flow-negative/">Fortune</a>、<a href="https://www.globaldatacenterhub.com/p/119b-borrowed-238b-locked-how-amazon">Global Data Center Hub</a>（二手）、<a href="https://www.sec.gov/Archives/edgar/data/0001341439/000119312526387905/orcl-ex99_1.htm">Oracle 8-K</a>。</div>
+  </figure>
+
+  <figure class="fig">
+    <div class="fig-title">最新一季自由現金流：四家公司轉為負值</div>
+    <div class="fig-take">Alphabet 一季流出 91 億美元，是上市以來最大；Meta 是首次轉負。</div>
+    <div class="chart" data-chart="fcf" role="img" aria-label="各公司最新一季自由現金流正負值長條圖"></div>
+    <div class="fig-explain">
+      <p><span class="term" title="營運現金流扣除設備投資後剩下的現金。負值代表投資花的錢比本業賺進的現金還多。">自由現金流</span>是本業賺進的現金扣掉設備投資後剩下的錢，可以用來發股利、買回股票或還債。負值不代表公司快倒閉，但代表它<b>暫時無法靠自己的錢</b>支撐擴張。</p>
+      <p>Meta、Amazon、Oracle 採公司自己的定義（Meta 扣除融資租賃本金；Amazon 扣除設備出售收入），與上圖簡化計算可能有小差異。Amazon 單季值為研究者依 8-K 計算；其近四季合計為 −76 億。Oracle 近四季合計為 −287 億美元。</p>
+    </div>
+    <div class="fig-source">資料來源：同上圖；Oracle 近四季：<a href="https://www.sec.gov/Archives/edgar/data/0001341439/000119312526387905/orcl-ex99_1.htm">8-K</a>（營運現金流 469 億、設備投資 757 億）。</div>
+  </figure>
+</section>
+
+<!-- ===================== Chapter 3 ===================== -->
+<section class="chapter" id="ch3" data-toc="AI 的收入能追上投資嗎？">
+  <div class="ch-num">第三章</div>
+  <h2>AI 的收入能追上投資嗎？</h2>
+  <p class="ch-intro">營收確實在成長，而且雲端業務在加速。但「每季新增的營收」仍遠小於「每季花掉的設備投資」，而且這些設備在未來幾年還要折舊、汰換。</p>
+
+  <figure class="fig">
+    <div class="fig-title">每季多賺的營收 vs 每季花掉的設備投資</div>
+    <div class="fig-take">五家公司「比去年同期多賺的營收」都低於當季設備投資，Oracle 差距最懸殊。</div>
+    <div class="chart-legend"><span><i style="background:var(--blue)"></i>營收比去年同季增加的金額（全公司）</span><span><i style="background:var(--orange)"></i>當季設備投資</span></div>
+    <div class="chart" data-chart="revIncVsCapex" role="img" aria-label="營收年增金額與設備投資並排長條圖"></div>
+    <div class="fig-explain">
+      <p><b>為什麼用全公司營收：</b>原研究曾把 Microsoft、Google 的「雲端營收」和 Meta 的「全公司營收」放在一起比，口徑不一致。這裡統一改用全公司營收，並另外呈現雲端業務成長率（下一張圖）。</p>
+      <p><b>要注意：</b>全公司營收包含很多與 AI 無關的業務（例如 Amazon 的電商），所以這個比較其實<b>偏向樂觀</b>。真正來自 AI 的新增營收比藍色更少。</p>
+    </div>
+    <div class="fig-source">資料來源：Microsoft 營收 922.8 億（去年 776.7 億）、Alphabet 1,276 億（去年 1,023 億）、Meta 646.0 億（去年 512.4 億）、Amazon 2,006.1 億（去年 1,677.0 億）、Oracle 193 億（年增 30%，去年同期約 148.5 億為推算）。來源同第二章。</div>
+  </figure>
+
+  <figure class="fig">
+    <div class="fig-title">每投入 1 美元設備，換回多少新增營收？</div>
+    <div class="fig-take">Amazon 約 0.61 美元最高，Oracle 只有 0.16 美元最低。即使最好的公司，也還不到 1 美元。</div>
+    <div class="chart" data-chart="incRatio" role="img" aria-label="每一美元設備投資換回的年增營收水平長條圖"></div>
+    <div class="fig-explain">
+      <p>計算方式：<span class="formula">（本季營收 − 去年同季營收）÷ 本季設備投資</span>。這個比值若接近 1，代表一季設備投資在一年後帶來等額的新增季營收，這才算健康。目前的數字代表：設備正在大量投入，營收要好幾年才能追上。</p>
+      <p>與原研究相比，數字較高，是因為改用全公司營收（原研究用雲端營收算出 Microsoft 約 0.24、Alphabet 約 0.25–0.30）。兩種算法各有偏差，真實的 AI 回收率介於兩者之間。</p>
+    </div>
+    <div class="fig-source">資料來源：同上圖，研究者計算。</div>
+  </figure>
+
+  <figure class="fig">
+    <div class="fig-title">雲端業務的營收成長率：正在加速，但基期差很多</div>
+    <div class="fig-take">Oracle 與 Google 雲端翻倍成長，但 Oracle 雲端一季只有 74 億美元，規模是 Azure 的不到四分之一。</div>
+    <div class="chart" data-chart="cloudGrowth" role="img" aria-label="各公司雲端業務營收年增率柱狀圖"></div>
+    <div class="fig-explain">
+      <p>Meta 沒有對外出租雲端，所以不在圖中；它的 AI 效益反映在廣告：廣告單價年增 14%、曝光數年增 10%。成長率高不等於賺得多：Oracle 雲端基數小，翻倍後的金額仍遠低於其每季 285 億美元的設備投資。</p>
+      <p><b>期間：</b>Azure、Google Cloud 為 7–9 月；AWS、CoreWeave 為 4–6 月；Oracle 為 6–8 月。Google Cloud 的成長率來源有矛盾：Fortune 同一篇報導同時寫「超過翻倍」與「48%」；以去年同季約 152 億美元計算，約為 +100%。</p>
+    </div>
+    <div class="fig-source">資料來源：<a href="https://www.sec.gov/Archives/edgar/data/0000789019/000119312526436122/msft-ex99_1.htm">Microsoft 8-K</a>（Azure 331.7 億，+48%）；<a href="https://fortune.com/2026/10/28/alphabet-google-stock-drops-cloud-revenue-doubles-free-cash-flow-negative/">Fortune</a>（Google Cloud 307 億）<span class="tag unverified">成長率待核</span>；<a href="https://www.sec.gov/Archives/edgar/data/0001018724/000101872426000024/amzn-20260630xex991.htm">Amazon 8-K</a>（AWS 422.3 億，+37%）；<a href="https://www.oracle.com/news/announcement/q1fy27-earnings-release-2026-09-10/">Oracle 新聞稿</a>（74 億，+121%）；<a href="https://beancount.io/blog/2026/09/22/coreweave-fy2026-q2-earnings-analysis">CoreWeave Q2 彙整</a>（25.8 億，+112%）。</div>
+  </figure>
+
+  <figure class="fig">
+    <div class="fig-title">AI 設備會「變舊」：2026 年這批投資，每年要攤提多少成本？</div>
+    <div class="fig-take">若 AI 晶片實際只能用 3 年，每年要認列約 2,470 億美元成本，是用 6 年計算的 2 倍。</div>
+    <div class="chart" data-chart="depreciation" role="img" aria-label="不同使用年限下的年度折舊估算柱狀圖"></div>
+    <div class="fig-explain">
+      <p><span class="term" title="把設備的購買成本分攤到可使用的年數，每年認列一部分成本。">折舊</span>是把設備成本分攤到可使用的年數。各公司目前大多假設伺服器可用 5–6 年（Meta 延長到 5.5 年，Amazon 則把部分伺服器從 6 年縮短為 5 年）。批評者認為 AI 晶片更新太快，經濟上可能只撐 1–3 年。年限越短，每年要認列的成本越高，獲利越低。</p>
+      <p><b>假設：</b>以 2026 年四大雲端公司設備投資約 7,420 億美元、全部為可折舊設備、直線攤提計算。實際上土地與建物的年限更長，所以這是上限估計，用來比較「年限假設改變」的影響。</p>
+    </div>
+    <div class="fig-source">研究者計算 <span class="tag infer">推論</span>。年限爭議：<a href="https://www.yardeniquicktakes.com/deep-dive-the-debate-about-the-quality-of-ai-earnings/">Yardeni</a>；Burry 估計 2026–28 年折舊被低估約 1,760 億美元（<a href="https://davefriedman.substack.com/p/the-176-billion-accounting-question">彙整</a>，其個人估算）。</div>
+  </figure>
+
+  <h3>AI 實驗室：已經花掉的錢 vs 未來的承諾</h3>
+  <p>AI 實驗室（OpenAI、Anthropic）與算力出租公司的風險，關鍵在於分清楚「已經借到、已經花掉的錢」和「未來幾年才要付的承諾」。承諾不是負債表上的債務，但多數不可取消。</p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>公司</th><th>已發生（現在的收入、已借或已募的錢）</th><th>未來承諾（尚未支付）</th><th>重點風險</th></tr></thead>
+    <tbody>
+      <tr><td><b>OpenAI</b></td><td>年化營收約 500 億美元（FT）或約 700 億（Axios），兩者相差 200 億；3 月募資 1,220 億</td><td>算力承諾超過 1 兆美元（WSJ）；另有報導下修至約 6,000 億 <span class="tag unverified">未證實</span></td><td>公司自估 2026–30 年自由現金流合計 <b>−2,780 億</b>，募得的錢預計 2028 年前用完</td></tr>
+      <tr><td><b>Anthropic</b></td><td>2026 上半年營收 163 億美元（IPO 文件，二手引述）</td><td>算力承諾 5,180 億，約 80% 不可取消；Broadcom 晶片五年租賃 1,252 億</td><td>約 25% 營收來自兩家客戶且無長約；預定 11 月 IPO</td></tr>
+      <tr><td><b>CoreWeave</b></td><td>債務本金 356 億美元（6 月底）；單季營收 25.8 億</td><td>未完成訂單 1,037 億；已簽未啟用租約 355 億</td><td>利息約占營收 22–25%；2027 年底前 106 億債務到期</td></tr>
+      <tr><td><b>Oracle</b></td><td>借款 1,253 億美元、現金 364 億（8 月底）</td><td>已簽約未認列營收 6,640 億，約一半來自 OpenAI</td><td>信用評等 BBB−，只比「垃圾級」高一級</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="fig-source">資料來源：<a href="https://techcrunch.com/2026/10/08/openais-revenue-is-reportedly-20-billion-less-than-previously-projected/">TechCrunch/FT</a>；<a href="https://www.thestar.com.my/tech/tech-news/2026/09/19/openai-forecasts-cash-burn-near-280-billion-by-2030-ft-reports">The Star/Reuters</a>；<a href="https://aiweekly.co/alerts/anthropic-s-1-shows-163b-h1-revenue-25-from-two-customers-and-807b-non-cash">AI Weekly（Anthropic S-1 二手）</a>；<a href="https://www.thestar.com.my/tech/tech-news/2026/10/01/exclusive-broadcom-to-lend-anthropic-up-to-42-billion-to-lease-its-chips-filing-says">Reuters（Broadcom 租賃）</a>；<a href="https://www.stocktitan.net/articles/coreweave-nebius-ai-cloud-debt-when-it-comes-due">StockTitan（CoreWeave 10-Q 整理）</a>；<a href="https://www.sec.gov/Archives/edgar/data/0001341439/000119312526387905/orcl-ex99_1.htm">Oracle 8-K</a>。</p>
+
+  <div class="note"><strong>收入追不上會怎樣？</strong>根據 2001 年的經驗和 2026 年已出現的動作，公司會<b>由輕到重</b>依序調整：① 延後還沒簽約的擴建 → ② 停止買回股票 → ③ 發債、用表外結構籌錢 → ④ 放慢設備投資的成長 → ⑤ 調整折舊年限 → ⑥ 真正削減設備投資 → ⑦ 認列資產減損、裁員。2026 年已經做到第 ③ 步（Meta 停止買回、Oracle 與 OpenAI 放棄 Abilene 約 600MW 擴建）。UBS 預估 2027 年設備投資成長從 +76% 降到 +25%，這是第 ④ 步。<b>最先受傷的是供應商的新訂單</b>，因為巨頭已簽下大量不可取消合約，總支出不會馬上下降，但新訂單會先減少。</div>
+  <p class="fig-source">資料來源：<a href="https://www.tomshardware.com/tech-industry/oracle-and-openai-scrap-planned-600mw-abilene-expansion">Tom's Hardware</a>；<a href="https://futuresearch.ai/app/p/a/ai-capex-pullback-2026">FutureSearch 彙整 Reuters（UBS）</a>；<a href="https://www.sec.gov/Archives/edgar/data/0000858877/000089161801500994/f73006e10-q.txt">Cisco 2001 10-Q</a>。</p>
+</section>
+
+<!-- ===================== Chapter 4 ===================== -->
+<section class="chapter" id="ch4" data-toc="和 2000、2008 年比較">
+  <div class="ch-num">第四章</div>
+  <h2>為什麼有人把 AI 與 2000 年網路泡沫相比？</h2>
+  <p class="ch-intro">2026 年最像 1998–2002 年的電信泡沫：大量借錢蓋基礎建設、供應商借錢給客戶買自己的產品。但它不像 2008 年那樣，有「短期借錢撐長期資產」的擠兌機制。最大的不同是：<b>這次央行的救市空間比過去小很多</b>。</p>
+
+  <figure class="fig">
+    <div class="fig-title">危機前夕，央行利率扣掉通膨後還剩多少？</div>
+    <div class="fig-take">2001 和 2007 年，美國央行扣除通膨後的利率還有 2.5–2.8%，可以大幅降息；2026 年只剩約 0.2%。</div>
+    <div class="chart" data-chart="realPolicyHistory" role="img" aria-label="三個時期美國實質政策利率柱狀圖"></div>
+    <div class="fig-explain">
+      <p>計算方式：<span class="formula">政策利率 − 當時消費者物價年增率</span>。2001 年聯準會（Fed）從 6.5% 降到 1.75%，降了 4.75 個百分點；2008 年從 5.25% 降到接近 0。今天政策利率 3.75–4.00%，但通膨 3.7%，若在通膨未退時大幅降息，可能讓通膨失控。</p>
+    </div>
+    <div class="fig-source">資料來源：Fed 利率（2001/1 6.5%、2007/9 5.25%、2026/10 3.75–4.00% 取中間值 3.875%）、美國 CPI 年增（2001/1 3.7%、2007/9 2.8%、2026/9 3.7%）。歷史值見 <a href="https://fred.stlouisfed.org/series/FEDFUNDS">FRED 聯邦基金利率</a>、<a href="https://fred.stlouisfed.org/series/CPIAUCSL">FRED CPI</a>；2026 年見 <a href="https://tradingeconomics.com/united-states/interest-rate/news/584300">Trading Economics（9/16 升息）</a>、<a href="https://www.ftportfolios.com/Commentary/EconomicResearch/2026/10/14/the-consumer-price-index-cpi-rose-0.6percent-in-september">First Trust（9 月 CPI）</a>。</div>
+  </figure>
+
+  <figure class="fig">
+    <div class="fig-title">投資規模：AI 已超過電信泡沫高峰</div>
+    <div class="fig-take">AI 與資料中心支出約占美國 GDP 2–2.5%，是電信泡沫高峰的 2 倍以上。</div>
+    <div class="chart" data-chart="gdpShare" role="img" aria-label="投資占美國 GDP 比重柱狀圖"></div>
+    <div class="fig-explain">
+      <p><b>口徑提醒：</b>電信泡沫的 1% 只算電信業設備投資；2026 年的 2–2.5% 包含 AI 與資料中心相關支出，範圍較廣。若用更廣的「全部資訊科技投資」計算，2000 年第四季高峰為 4.6%、2025 年第二季為 4.4%，兩者接近。結論是：AI 規模至少已追平電信泡沫。</p>
+    </div>
+    <div class="fig-source">資料來源：<a href="https://www.advisorperspectives.com/articles/2025/10/09/ai-spending-boom-massive-not-unprecedented">Advisor Perspectives（Kedrosky、Exante）</a>；<a href="https://www.forbes.com/sites/maryroeloffs/2026/06/05/artificial-intelligence-investment-will-hit-2-of-us-gdp-in-2026-analyst-says-nearing-defense-spending-levels/">Forbes（TS Lombard 等）</a>，2026 年取 2.25% 中間值。</div>
+  </figure>
+
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>比較項目</th><th>2000 年電信／網路泡沫</th><th>2008 年金融海嘯</th><th>2026 年 AI 基建</th></tr></thead>
+    <tbody>
+      <tr><td><b>誰在借錢</b></td><td>財務體質弱的新電信業者</td><td>美國家庭（房貸）</td><td>信用很好的大型科技公司；外圍是體質弱的算力出租商與 AI 實驗室</td></tr>
+      <tr><td><b>怎麼借</b></td><td>高風險公司債、設備商借錢給客戶</td><td>表外工具加上隔夜短期借款</td><td>高評等公司債、特殊目的公司、私募基金放款、供應商擔保</td></tr>
+      <tr><td><b>會不會擠兌</b></td><td>不會，損失轉給保險與退休基金</td><td><b>會</b>，短期資金一抽走就連鎖倒閉</td><td>目前沒有大規模短期借款撐 AI 資產；但部分私募基金已限制贖回</td></tr>
+      <tr><td><b>擔保品能用多久</b></td><td>光纖用數十年，泡沫後仍被使用</td><td>房屋</td><td>AI 晶片 1–6 年，有爭議</td></tr>
+      <tr><td><b>金融機構受害程度</b></td><td>沒有大型金融機構倒閉</td><td>大型銀行、投資銀行倒閉或被救</td><td>銀行直接損失有限；保險、退休金、私募基金承擔較多</td></tr>
+      <tr><td><b>央行救市能力</b></td><td>大（降息 4.75 個百分點）</td><td>大（降到 0、大量購債）</td><td><b>小</b>（通膨 3.7%，仍在升息）</td></tr>
+      <tr><td><b>後果</b></td><td>高風險債違約 2001 年 636 億、2002 年 969 億美元；那斯達克指數跌約 78%</td><td>全球金融危機</td><td>尚未發生</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="fig-source">資料來源：<a href="https://www.federalreserve.gov/boarddocs/speeches/2002/200209253/default.htm">Greenspan 2002</a>；<a href="https://archive.nyu.edu/bitstream/2451/27147/2/wpa03010.pdf">Altman &amp; Bana（NYU）</a>；<a href="https://fcic-static.law.stanford.edu/cdn_media/fcic-reports/fcic_final_report_conclusions.pdf">美國金融危機調查委員會（FCIC）</a>；<a href="https://www.csmonitor.com/2001/1224/p12s1-wmgn.html">CSM</a>。</p>
+
+  <div class="compare-2">
+    <div class="card"><h4>相似之處</h4><ul>
+      <li>投資規模追平或超過當年</li>
+      <li>設備商出錢或擔保，讓客戶買自己的產品（當年 Lucent，現在 Nvidia、Broadcom）</li>
+      <li>營收預期遠高於實際收入</li>
+      <li>風險集中在少數幾家客戶</li>
+    </ul></div>
+    <div class="card"><h4>完全不同之處</h4><ul>
+      <li>核心借款人是最賺錢的公司，不是新創電信商</li>
+      <li>設備壽命短，泡沫破裂後的殘值可能更低</li>
+      <li>大量交易放在表外特殊目的公司，透明度較低（像 2008）</li>
+      <li>通膨偏高，央行難以大幅降息</li>
+    </ul></div>
+  </div>
+</section>
+
+<!-- ===================== Chapter 5 ===================== -->
+<section class="chapter" id="ch5" data-toc="AI 公司倒下會怎樣？">
+  <div class="ch-num">第五章</div>
+  <h2>AI 公司或算力出租商倒下，會發生什麼？</h2>
+  <p class="ch-intro">風險不在最大的科技公司，而在「外圍」：燒錢的 AI 實驗室，以及借錢買晶片出租的公司。問題是它們和供應商、銀行、保險公司綁在一起。</p>
+
+  <figure class="fig">
+    <div class="fig-title">風險會如何一路傳下去？</div>
+    <div class="fig-take">一家 AI 實驗室籌不到錢，會依序影響算力出租商、晶片與伺服器供應商，最後才到金融機構。</div>
+    <div class="flow" role="img" aria-label="風險傳遞流程圖">
+      <div class="step hot"><b>① AI 實驗室資金缺口</b>籌資不順、IPO 破發，付不出算力費用<div class="who">OpenAI、Anthropic、xAI</div></div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="step hot"><b>② 算力出租商收入中斷</b>訂單重談或違約，無法再融資<div class="who">CoreWeave、Oracle、Nebius</div></div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="step"><b>③ 供應商砍單＋擔保被要求履行</b>營收和持股價值同時下跌<div class="who">Nvidia、Broadcom、台積電、廣達、緯穎、鴻海、記憶體廠</div></div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="step cool"><b>④ 債權人認列損失</b>晶片擔保品價值下跌<div class="who">私募基金、壽險、退休基金；銀行較少</div></div>
+    </div>
+    <div class="fig-explain">
+      <p>這種結構最危險的地方，是<b>同一件事會同時打擊好幾個地方</b>。例如 Nvidia 擔保 OpenAI 俄亥俄州資料中心的租約與電費（最高 1,050 億美元），而該場址正是 Nvidia 晶片的大客戶。如果 OpenAI 出問題，Nvidia 會同時少了訂單、損失投資，還要履行擔保。國際貨幣基金（IMF）稱之為「三重打擊」。</p>
+      <p>10 月 14 日已經出現預演：CoreWeave 債務疑慮讓其股價單日下跌 15.5%，Oracle 下跌 8.8%、Dell 下跌 11.3%、AMD 下跌 5.7%。</p>
+    </div>
+    <div class="fig-source">資料來源：<a href="https://virginiabusiness.com/nvidia-guarantee-105-billion-openai-ohio-data-center/">Virginia Business/Reuters</a>；<a href="https://www.imf.org/en/publications/gfsr/issues/2026/10/13/global-financial-stability-report-october-2026">IMF 全球金融穩定報告（2026/10）</a>；<a href="https://siliconangle.com/2026/10/14/shares-of-oracle-neoclouds-drop-on-coreweave-debt-concerns/">SiliconANGLE</a>。</div>
+  </figure>
+
+  <figure class="fig">
+    <div class="fig-title">市場認為誰最可能還不出錢？</div>
+    <div class="fig-take">CoreWeave 的「違約保險成本」超過 1,000 點，是 Oracle 的 3 倍以上；Oracle 今年已翻倍。</div>
+    <div class="chart" data-chart="cds" role="img" aria-label="五年期債務違約保險成本水平長條圖"></div>
+    <div class="fig-explain">
+      <p><span class="term" title="信用違約交換（CDS）：買方每年付費，若債務人違約，賣方賠償損失。費用越高，代表市場認為違約機率越高。單位：基點，100 基點＝1%。">債務違約保險成本</span>是投資人為了「萬一這家公司還不出錢」而支付的保費，每 100 基點約等於每年保費 1%。CoreWeave 的水準，隱含市場認為它五年內違約的機率約 63%。</p>
+      <p>這不等於真的會違約，但代表<b>它再借錢會非常貴</b>：CoreWeave 2032 年到期的債券殖利率約 15%，而 2027 年它有 62 億美元債務要到期。</p>
+    </div>
+    <div class="fig-source">資料來源：<a href="https://www.businessday.co.za/world/international-companies/2026-10-15-ai-credit-fears-push-tech-default-insurance-to-record-highs/">BusinessDay/Reuters（10/15）</a>；<a href="https://www.securitasglobal.com/risk-perspectives/oracle-cds-record-288-basis-points-ai-debt/">Securitas（Oracle 288 點）</a>；Oracle 年初 144 點同見 Reuters 10/15 報導。各數值為同一時點（10/15 前後）的 5 年期報價。CoreWeave 為「超過 1,000」，圖中以 1,000 呈現（實際更高）。</div>
+  </figure>
+
+  <figure class="fig">
+    <div class="fig-title">早期警訊：Nvidia 收帳變慢了</div>
+    <div class="fig-take">Nvidia 平均要 60 天才收到貨款，一年前是 45 天；應收帳款季增 64%，營收只季增 18%。</div>
+    <div class="chart" data-chart="nvdaDso" role="img" aria-label="Nvidia 應收帳款天數柱狀圖"></div>
+    <div class="fig-explain">
+      <p>收帳天數變長，可能代表 Nvidia 為了衝銷售，給客戶（尤其是新興算力出租商）更寬鬆的付款條件。2000 年 Lucent 的崩潰也是從這裡開始：借錢給客戶買設備，客戶倒了就收不回來。Nvidia 對新創與算力公司的股權投資也從 223 億增加到 512 億美元。</p>
+    </div>
+    <div class="fig-source">資料來源：<a href="https://www.tomtunguz.com/nvidia-q2-fy27-earnings/index.md">Tunguz（Nvidia Q2 FY27 分析）</a> <span class="tag unverified">二手計算</span>；<a href="https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000075/nvda-20260726.htm">Nvidia 10-Q</a>（非上市股權 512 億）。</div>
+  </figure>
+
+  <h3>損失最後會落在誰身上？</h3>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>金融層級</th><th>壓力（研究者判斷）</th><th>證據</th></tr></thead>
+    <tbody>
+      <tr><td>企業債與股市</td><td><span class="lvl h">高</span></td><td>Oracle 評等 BBB−；91 檔大型科技新債中 78 檔價格低於發行時；前七大科技股占美股 S&amp;P 500 市值超過 35%</td></tr>
+      <tr><td>私募基金、壽險、退休金</td><td><span class="lvl m">中高</span></td><td>直接放款基金約 15% 投向 AI／資訊科技；Blue Owl 旗下基金贖回申請達 22–41% 而設上限；歐洲央行壓力測試：保險損失約資產 4%、退休基金 5–6%</td></tr>
+      <tr><td>銀行</td><td><span class="lvl l">中低</span></td><td>多位於優先受償位置；歐洲央行壓力測試損失不超過銀行權益 1.3%；但對避險基金的放款與保證金業務是間接管道</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="fig-source">資料來源：<a href="https://finance.yahoo.com/markets/stocks/articles/hyperscaler-debt-binge-pushes-yields-134825104.html">Yahoo/Reuters</a>；<a href="https://fortune.com/2026/06/29/bis-central-bank-warning-hyperscaler-data-center-1-trillion-gamble-recession/">Fortune/BIS</a>；<a href="https://www.bloomberg.com/news/articles/2026-04-02/blue-owl-bdcs-impose-caps-after-facing-41-22-requests-to-exit">Bloomberg</a>；<a href="https://www.resultsense.com/news/2026-05-27-ecb-private-credit-ai-financial-system-risk/">ECB 壓力測試彙整</a>。三者損失的分母不同（權益、資產），不能直接比大小，所以不做成長條圖。</p>
+</section>
+
+<!-- ===================== Chapter 6 ===================== -->
+<section class="chapter" id="ch6" data-toc="通膨為什麼更危險？">
+  <div class="ch-num">第六章</div>
+  <h2>全球通膨為什麼會讓情況更危險？</h2>
+  <p class="ch-intro">2026 年 2 月底的美伊戰爭與荷莫茲海峽封鎖，讓油價一度衝上每桶 120 美元，全球通膨再起。AI 本身也在推高電價與記憶體價格。</p>
+
+  <div class="flow" role="img" aria-label="通膨影響流程圖">
+    <div class="step hot"><b>物價上漲</b>能源＋AI 用電與記憶體</div>
+    <div class="arrow" aria-hidden="true">→</div>
+    <div class="step"><b>央行不敢降息、甚至升息</b>Fed、歐洲央行已升息</div>
+    <div class="arrow" aria-hidden="true">→</div>
+    <div class="step"><b>借錢變貴</b>企業與政府都要付更高利息</div>
+    <div class="arrow" aria-hidden="true">→</div>
+    <div class="step hot"><b>股票與政府債券同時下跌</b>AI 股估值被壓低；萬一出事，央行救市空間小</div>
+  </div>
+
+  <figure class="fig">
+    <div class="fig-title">主要經濟體 9 月通膨：歐美英都遠高於 2% 目標</div>
+    <div class="fig-take">歐元區 3.8%、美國 3.7%、英國 3.5%，都接近目標的 2 倍；中國反而只有 0.9%。</div>
+    <div class="chart" data-chart="cpi" role="img" aria-label="各經濟體九月消費者物價年增率水平長條圖"></div>
+    <div class="chart-legend"><span><i class="line"></i>2% 通膨目標（美、歐、英、日央行）</span></div>
+    <div class="fig-explain">
+      <p>這波通膨主要來自能源：美國能源價格年增 20.4%、歐元區 18.8%。扣除能源與食物後的「核心通膨」較溫和（美國 2.6%、歐元區 2.5%、英國 2.8%）。但英國服務業通膨 3.7%、日本扣除生鮮與能源 2.4%，顯示物價上漲已開始擴散。IMF 預估全球通膨 2026 年 4.7%、2027 年 4.1%，前提是荷莫茲海峽在 2027 年 3 月前重開。</p>
+    </div>
+    <div class="fig-source">資料來源：<a href="https://www.ftportfolios.com/Commentary/EconomicResearch/2026/10/14/the-consumer-price-index-cpi-rose-0.6percent-in-september">美國 First Trust</a>；<a href="https://gmk.center/en/news/inflation-in-the-eurozone-accelerated-to-3-8-in-september/amp/">歐元區 GMK Center（初值）</a>；<a href="https://investinglive.com/news/uk-september-cpi-inflation-rises-to-3-5-reinforces-boe-november-rate-hike-expectations/">英國 investingLive</a>；<a href="https://datatrack.trendforce.com/blog/content/65731/japans-september-cpi-rises-21-yoy-meeting-expectations-core-inflation-returns-above-boj-target-after-nine-months">日本 TrendForce</a>；<a href="https://www.stats.gov.cn/english/PressRelease/202610/t20261015_1965500.html">中國國家統計局</a>；<a href="https://eurometal.net/?p=43798">IMF 預測彙整</a>。</div>
+  </figure>
+
+  <figure class="fig">
+    <div class="fig-title">扣除通膨後，各國央行的利率其實很低</div>
+    <div class="fig-take">歐洲央行與日本央行扣除通膨後仍是負利率；美國、英國也只略高於 0。</div>
+    <div class="chart" data-chart="realPolicy" role="img" aria-label="各央行實質政策利率正負值長條圖"></div>
+    <div class="fig-explain">
+      <p>計算方式：<span class="formula">政策利率 − 9 月通膨率</span>。實質利率為負，代表存錢的人被通膨侵蝕、借錢的人相對划算，央行仍在「踩油門」而非「踩煞車」。所以 Fed 9 月 16 日升息到 3.75–4.00%，10 月 28 日暫停但有 2 位委員主張再升；英國央行 11 月 5 日被普遍預期升息到 4%；日本央行可能在 12 月升息。<b>在這種情況下，若 AI 泡沫破裂，央行很難像 2001 年那樣大幅降息。</b></p>
+    </div>
+    <div class="fig-source">政策利率：Fed 3.75–4.00%（取中間值，<a href="https://tradingeconomics.com/united-states/government-bond-yield">Trading Economics 10/28 決議</a>）、歐洲央行存款利率 2.50%（<a href="https://tradingeconomics.com/euro-area/interest-rate">9/10 升息</a>）、英國央行 3.75%（<a href="https://tradingeconomics.com/united-kingdom/interest-rate">Trading Economics</a>）、日本央行 1.25%（<a href="https://tradingeconomics.com/japan/government-bond-yield">Trading Economics</a>）。實質利率為研究者計算。</div>
+  </figure>
+
+  <figure class="fig">
+    <div class="fig-title">AI 本身也在推高物價：美國最大電網的容量價格</div>
+    <div class="fig-take">美國東部 PJM 電網容量拍賣連續三年卡在上限；若沒有上限，價格會高出約 7 成。</div>
+    <div class="chart" data-chart="pjm" role="img" aria-label="PJM 容量拍賣價格柱狀圖"></div>
+    <div class="fig-explain">
+      <p>PJM 是供應美國東部 13 州電力的電網。容量拍賣是電廠承諾未來供電的價格，這筆成本會逐年轉嫁到家庭與企業電費。資料中心占最近一次拍賣成本的 38%（63 億美元）。另外，記憶體（DRAM）合約價在 2026 年第一季單季上漲 90–95%，電腦品牌普遍漲價 15–20%。這些成本<b>即使 AI 降溫也不會立刻回落</b>，會限制央行降息的空間。</p>
+    </div>
+    <div class="fig-source">資料來源：<a href="https://environenergy.com/2026/08/pjm-capacity-prices-2026/">Environ Energy（PJM 2028/29 拍賣）</a>；<a href="https://www.softwareseni.com/dram-prices-in-2026-have-doubled-and-the-numbers-are-getting-worse/">TrendForce 彙整（DRAM）</a>。單位：美元／百萬瓦／天。</div>
+  </figure>
+</section>
+
+<!-- ===================== Chapter 7 ===================== -->
+<section class="chapter" id="ch7" data-toc="哪些國家債券風險最高？">
+  <div class="ch-num">第七章</div>
+  <h2>哪些國家的政府債券風險最高？</h2>
+  <p class="ch-intro">先說清楚一個重要觀念：<b>政府債券殖利率高，不等於這個國家會違約。</b>殖利率反映通膨、央行利率和投資人要求的補償。日本殖利率低，不代表財政健康；美國殖利率高，也不代表會倒債。</p>
+
+  <figure class="fig">
+    <div class="fig-title">各國 10 年期政府債券殖利率（10 月 28–29 日）</div>
+    <div class="fig-take">英國最高（5.35%），美國、法國約 5%；德國 3.4%、日本 2.8%、中國 1.6%。</div>
+    <div class="chart" data-chart="yields10" role="img" aria-label="各國十年期政府債券殖利率水平長條圖"></div>
+    <div class="fig-explain">
+      <p><span class="term" title="買進債券並持有到期，每年可得的報酬率。殖利率上升＝債券價格下跌。">殖利率</span>是買政府債券並持有到期每年可得的報酬率。殖利率上升代表債券價格下跌。過去一個月，美國、德國、日本 10 年期殖利率都下降了約 0.2–0.3 個百分點，壓力比 10 月初稍有緩和；英國在 10/28 預算案公布後也回落到一個多月來低點。</p>
+    </div>
+    <div class="fig-source">資料來源：Trading Economics：<a href="https://tradingeconomics.com/united-states/government-bond-yield">美國</a>、<a href="https://tradingeconomics.com/united-kingdom/government-bond-yield">英國</a>、<a href="https://tradingeconomics.com/france/government-bond-yield">法國</a>、<a href="https://tradingeconomics.com/italy/government-bond-yield">義大利</a>、<a href="https://tradingeconomics.com/germany/government-bond-yield">德國</a>、<a href="https://tradingeconomics.com/japan/government-bond-yield">日本</a>、<a href="https://tradingeconomics.com/china/government-bond-yield">中國</a>（2026/10/28–29 讀取）。</div>
+  </figure>
+
+  <figure class="fig">
+    <div class="fig-title">扣掉通膨後，投資人真正拿到多少？</div>
+    <div class="fig-take">英國、法國、美國的實質殖利率最高（1.3–1.9%），代表投資人要求較多補償；德國接近 0。</div>
+    <div class="chart" data-chart="realYields" role="img" aria-label="各國實質十年期殖利率水平長條圖"></div>
+    <div class="fig-explain">
+      <p>計算方式：<span class="formula">10 年期殖利率 − 9 月通膨率</span>（法國用 3.4%、德國 3.3%、義大利 4.1%）。實質殖利率高，表示市場要求政府付出較高的真實代價才肯借錢給它，常見於財政可信度受質疑時。這是簡化計算，正式的實質殖利率應使用通膨連結債券或預期通膨。</p>
+    </div>
+    <div class="fig-source">研究者計算 <span class="tag infer">推論</span>。歐元區各國通膨：<a href="https://gmk.center/en/news/inflation-in-the-eurozone-accelerated-to-3-8-in-september/amp/">GMK Center</a>。</div>
+  </figure>
+
+  <figure class="fig">
+    <div class="fig-title">歐元區最大的壓力點：法國比德國多付多少利息？</div>
+    <div class="fig-take">法德 10 年期<span class="term" title="兩種債券殖利率的差距，代表投資人對兩者風險差異要求的額外補償。">利差</span>年初約 0.7 個百分點，10 月 23 日擴大到 1.76，是 2011 年歐債危機以來最寬；10/28 回落到約 1.56。</div>
+    <div class="chart" data-chart="oatSpread" role="img" aria-label="法德利差柱狀圖"></div>
+    <div class="fig-explain">
+      <p>法國用歐元借錢，不能自己印鈔，所以若市場失去信心，只能靠歐洲央行出手。法國赤字約占 GDP 5.4%、債務約 119% 並持續上升，政府是少數派，2027 年春季還有總統大選。相比之下，義大利利差約 1.1 個百分點，殖利率已低於法國。</p>
+    </div>
+    <div class="fig-source">資料來源：<a href="https://www.newsquawk.com/headlines/market-analysis-oat-bund-10yr-yield-spread-hits-another-multi-year-wide-moodys-looms">Newsquawk（10/23 高點）</a>；<a href="https://www.borsaitaliana.it/borsa/notizie/teleborsa/finanza/oat-spread-sul-bund-sopra-170-punti-base-spagnol-generali-am-obiettivo-in-area-180200-153_2026-10-22_TLB.html?lang=it">Teleborsa</a>；10/28 值由 <a href="https://tradingeconomics.com/france/government-bond-yield">Trading Economics</a> 法國 4.94% 減德國 3.38% 計算。單位：百分點。</div>
+  </figure>
+
+  <figure class="fig">
+    <div class="fig-title">30 年期長債：英國最高，日本處於歷史轉折</div>
+    <div class="fig-take">英國 30 年期 5.72%（10 月初曾破 6%，1998 年來首見）；日本 3.89%，是過去數十年的高水位。</div>
+    <div class="chart" data-chart="yields30" role="img" aria-label="三國三十年期公債殖利率水平長條圖"></div>
+    <div class="fig-explain">
+      <p>長天期債券是政府債務最敏感的部分。日本的意義特別重大：日本投資人是美國與歐洲債券的大買家，日本國內殖利率升高後，資金有動機調回國內，可能減少購買他國債券。10 月 8 日美國 30 年期標售利率為 5.618%、日本為 4.109%，之後市場殖利率已回落。</p>
+    </div>
+    <div class="fig-source">資料來源：Trading Economics（<a href="https://tradingeconomics.com/united-kingdom/government-bond-yield">英國</a>、<a href="https://tradingeconomics.com/united-states/government-bond-yield">美國</a>、<a href="https://tradingeconomics.com/japan/government-bond-yield">日本</a>，10/28–29）；標售：<a href="https://investinglive.com/news/us-treasury-sells-22-billion-of-30-year-bonds-at-a-high-yield-of-5-618/">美國財政部</a>、<a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/eresul/eresul20261008.htm">日本財務省</a>。</div>
+  </figure>
+
+  <h3>政府會「違約」嗎？分成兩種</h3>
+  <div class="compare-2">
+    <div class="card"><h4>硬違約</h4><p class="small" style="margin:0">政府無法按約定還錢，或要求債權人減債、延期（債務重組）。用自己貨幣借錢的大國極少發生。</p></div>
+    <div class="card"><h4>軟違約</h4><p class="small" style="margin:0">政府照常還錢，但通膨多年高於目標、利率被壓低，債權人拿回的錢「實際購買力」縮水。這是已開發國家較可能的路徑。</p></div>
+  </div>
+  <div class="note"><strong>以下機率都是研究者主觀估計</strong>，沒有任何機構量化過這些數字，本次研究也未取得 10 月各國主權債務違約保險報價。軟違約定義：至 2027 年底前，通膨連續多年高於目標 1 個百分點以上，同時扣除通膨後的政策利率為負。</div>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>國家／地區</th><th class="num">硬違約（至 2027 年底）</th><th class="num">軟違約</th><th>判斷依據</th></tr></thead>
+    <tbody>
+      <tr><td>美國</td><td class="num">&lt;1%</td><td class="num">25–40%</td><td>用美元借錢、央行可買債；但約 90% 新增發債為 2 年內短債，利率上升會很快反映到利息支出；央行獨立性受質疑</td></tr>
+      <tr><td>日本</td><td class="num">&lt;0.5%</td><td class="num">25–40%</td><td>債務多由國內持有；日本央行被認為升息太慢、日圓偏弱</td></tr>
+      <tr><td>英國</td><td class="num">&lt;0.5%</td><td class="num">20–30%</td><td>財政空間在預算案後約 150 億英鎊，七大工業國中財政可信度最弱</td></tr>
+      <tr><td>法國</td><td class="num">約 1%</td><td class="num">15–25%</td><td>用歐元借錢，能否撐住取決於歐洲央行與 2027 大選</td></tr>
+      <tr><td>義大利</td><td class="num">&lt;1%</td><td class="num">15–25%</td><td>信用評等連續調升，利差相對穩定</td></tr>
+      <tr><td>德國</td><td class="num">&lt;0.5%</td><td class="num">10–15%</td><td>歐元區避險資產</td></tr>
+      <tr><td>中國（中央政府）</td><td class="num">&lt;0.5%</td><td class="num">20–30%</td><td>以人民幣、國內持有為主；地方融資平台個別違約機率高</td></tr>
+      <tr><td>台灣、韓國</td><td class="num">≈0%</td><td class="num">&lt;10%</td><td>對外淨債權國，財政緩衝充足</td></tr>
+      <tr><td>巴林、伊拉克</td><td class="num">3–6%</td><td class="num">—</td><td>依賴石油、荷莫茲封鎖直接衝擊；伊拉克無繞道管線</td></tr>
+      <tr><td>埃及、巴基斯坦</td><td class="num">8–15%</td><td class="num">高（貨幣貶值）</td><td>進口能源，依賴 IMF 與海灣國家資金</td></tr>
+      <tr><td>塞內加爾</td><td class="num">&gt;60%</td><td class="num">—</td><td>債務重組已在進行，IMF 計畫以重組為前提</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="fig-source">依據來源：<a href="https://www.imf.org/en/blogs/articles/2026/10/13/rising-sovereign-yields-raise-the-fiscal-stakes">IMF 部落格（縮短到期的警告）</a>；<a href="https://www.abnamro.com/research/en/our-research/a-new-fed-chair-in-a-more-fragile-treasury-market">ABN AMRO（美國短債比重）</a>；<a href="https://tradingeconomics.com/united-kingdom/government-bond-yield">英國預算案</a>；<a href="https://www.allianz-trade.com/en_global/news-insights/economic-insights/middle-east-energy-price-premium-emerging-markets.html">Allianz Trade（新興市場脆弱國）</a>；<a href="https://enterpriseam.com/menaplus/2026/07/31/moodys-turns-negative-on-the-whole-mena-region-as-hormuz-disruption-reshapes-the-credit-map/">Moody's 中東北非展望</a>；<a href="https://dabafinance.com/en/news/imf-optimistic-about-senegal-s-debt-restructuring-2026-10-15">塞內加爾</a>。</p>
+  <p><b>「長債少發、改發短債」能解決問題嗎？</b>政府可以減少發行長天期債券，但風險不會消失，只是變成「每年要重新借更多錢、利率一變動就馬上影響利息支出」。IMF 明確警告，多個已開發國家正以較短期限借錢，讓升息更快傳導到財政。這也會讓政治上要求央行壓低利率的壓力變大，本身就是軟違約的管道。</p>
+</section>
+
+<!-- ===================== Chapter 8 ===================== -->
+<section class="chapter" id="ch8" data-toc="2027 年最可能發生什麼？">
+  <div class="ch-num">第八章</div>
+  <h2>2027 年最可能發生什麼？</h2>
+  <p class="ch-intro">以下五種情境互斥、合計 100%。<b>所有機率都是研究者根據本報告證據所做的主觀估計，不是精確的統計預測，也不是任何機構的預測。</b></p>
+
+  <figure class="fig">
+    <div class="fig-title">五種情境的可能性（研究者主觀估計）</div>
+    <div class="fig-take">最可能的是「消化期、軟著陸」（39%）；但「明顯出事」的三種情境合計也有 47%。</div>
+    <div class="chart-legend"><span><i style="background:var(--blue)"></i>本版估計</span><span><i class="line"></i>原研究估計</span></div>
+    <div class="chart" data-chart="scenarios" role="img" aria-label="2027 年五種情境機率水平長條圖"></div>
+    <div class="fig-explain">
+      <p><b>本版調整：</b>消化期由 37% 上調到 39%，通膨與政府債券重定價由 18% 下調到 16%。理由是過去一個月主要國家殖利率回落（美國 10 年期 −0.29、德國 −0.23、日本 −0.23 個百分點），英國預算案後長債回穩，法德利差也從高點回落。科技熊市維持 25%：Alphabet、Meta 自由現金流進一步轉負，但雲端營收加速成長，兩者互相抵銷。</p>
+      <p><b>限制：</b>這些機率沒有統計模型支撐，是把證據轉成可比較的判斷。各大銀行的 2027 年展望通常 11 月才發布，本次未能取得。請把差距在 5 個百分點以內的情境視為「差不多可能」。</p>
+    </div>
+    <div class="fig-source">研究者主觀估計 <span class="tag forecast">預測</span>。殖利率變化：<a href="https://tradingeconomics.com/united-states/government-bond-yield">Trading Economics</a>。</div>
+  </figure>
+
+  <p class="small muted no-print">點選下方按鈕，查看每個情境的細節。列印時會顯示全部情境。</p>
+  <div class="scen-buttons" role="group" aria-label="選擇情境" id="scen-buttons"></div>
+  <div id="scen-panels"></div>
+</section>
+
+<!-- ===================== Chapter 9 ===================== -->
+<section class="chapter" id="ch9" data-toc="台灣會受到什麼影響？">
+  <div class="ch-num">第九章</div>
+  <h2>台灣會受到什麼影響？</h2>
+  <p class="ch-intro">台灣是這一輪 AI 熱潮最大的受益者之一，也因此是 AI 降溫時最直接的受影響者。台灣與韓國合計占全球 AI 運算硬體淨貿易的 62%。</p>
+
+  <figure class="fig">
+    <div class="fig-title">台灣 AI 相關出口與營收成長（2026 年第三季）</div>
+    <div class="fig-take">資通與視聽產品（含 AI 伺服器）出口年增 103%，對美出口年增 106%，都是整體出口成長的近 2 倍。</div>
+    <div class="chart" data-chart="taiwanGrowth" role="img" aria-label="台灣相關出口與營收年增率水平長條圖"></div>
+    <div class="fig-explain">
+      <p>9 月出口 872.2 億美元，年增 60.9%，創單月紀錄；美國是最大出口市場（占 31.5%）。台積電第三季美元營收年增 41.2%，第四季指引 523–543 億美元。韓國 9 月出口年增 83.5%，晶片占近一半。成長越快、越集中在 AI，<b>未來「成長放緩」時的落差就越大</b>：供應商通常不需要等到巨頭的總支出下降，只要成長速度變慢，新訂單就會先減少。</p>
+    </div>
+    <div class="fig-source">資料來源：<a href="https://tradingeconomics.com/taiwan/exports-yoy/news/590494">Trading Economics（財政部 9 月出口，10/8）</a>；<a href="https://www.sec.gov/Archives/edgar/data/0001046179/000104617926000726/a3q26e_withguidancexfinal.htm">台積電 3Q26 6-K</a>；<a href="https://aljazeera.com/economy/2026/10/1/south-koreas-exports-hit-record-high-on-ai-boom">Al Jazeera（韓國）</a>。期間：台灣出口為 9 月單月；台積電為 7–9 月。</div>
+  </figure>
+
+  <figure class="fig">
+    <div class="fig-title">2026 年經濟成長預估：台灣遠高於全球</div>
+    <div class="fig-take">台灣預估成長 10.7%，是全球（3.1%）的 3 倍以上。</div>
+    <div class="chart" data-chart="gdpGrowth" role="img" aria-label="2026 年經濟成長率預估水平長條圖"></div>
+    <div class="fig-explain">
+      <p>高成長大部分來自 AI 相關出口。這代表台灣經濟對 AI 投資週期的敏感度非常高。政府財政充足（甚至發放每人約 314 美元的 AI 紅利），所以風險在企業獲利、股市與就業，而不是政府債務。</p>
+    </div>
+    <div class="fig-source">資料來源：IMF 2026 年 10 月世界經濟展望（<a href="https://focustaiwan.tw/business/202610130005">中央社（台灣）</a>、<a href="https://eurometal.net/?p=43798">彙整（全球）</a>）；日本 0.7% 見同彙整。<span class="tag forecast">預測</span></div>
+  </figure>
+
+  <figure class="fig">
+    <div class="fig-title">台灣壽險業的匯率保護變少了</div>
+    <div class="fig-take">壽險業外匯避險比率從約 60% 降到約 45%，新台幣若急升，損失會更直接。</div>
+    <div class="chart" data-chart="hedge" role="img" aria-label="台灣壽險業外匯避險比率柱狀圖"></div>
+    <div class="fig-explain">
+      <p>台灣壽險公司持有大量美元債券。<span class="term" title="用金融工具鎖定匯率，避免匯率變動造成損失。">外匯避險</span>比率降低，代表更多資產直接暴露在匯率波動下。若 AI 泡沫破裂伴隨美元走弱、新台幣急升，壽險資本會受損；另一方面，台灣經常帳順差約占 GDP 20–22%，長期本來就有新台幣升值壓力。</p>
+    </div>
+    <div class="fig-source">資料來源：<a href="https://datatrack.trendforce.com/blog/content/61507/ai-exports-push-taiwans-current-account-surplus-close-to-20-of-gdp-increasing-pressure-on-new-taiwan-dollar-exchange-rate-policy">TrendForce</a>（2026 年 2 月資料，為近似值）。</div>
+  </figure>
+
+  <h3>不同情境下，台灣各環節受到的衝擊</h3>
+  <p class="small muted">以下為研究者的<b>定性</b>判斷（高／中／低），缺乏可靠依據估算百分比，因此不給數字。</p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>環節</th><th>A 消化期</th><th>B 科技熊市</th><th>C 通膨＋債券重定價</th><th>D 泡沫延續</th><th>E 系統性危機</th></tr></thead>
+    <tbody>
+      <tr><td>台積電與 AI 晶片</td><td><span class="lvl l">低</span></td><td><span class="lvl h">高</span></td><td><span class="lvl m">中</span></td><td><span class="lvl p">受益</span></td><td><span class="lvl h">高</span></td></tr>
+      <tr><td>伺服器代工（廣達、緯穎、鴻海）</td><td><span class="lvl m">中</span></td><td><span class="lvl h">高</span></td><td><span class="lvl m">中</span></td><td><span class="lvl p">受益</span></td><td><span class="lvl h">高</span></td></tr>
+      <tr><td>出口成長</td><td><span class="lvl m">中（放緩）</span></td><td><span class="lvl h">高（可能轉負）</span></td><td><span class="lvl m">中</span></td><td><span class="lvl p">受益</span></td><td><span class="lvl h">高</span></td></tr>
+      <tr><td>新台幣匯率</td><td><span class="lvl l">低</span></td><td><span class="lvl m">中（波動）</span></td><td><span class="lvl h">高（資金流動劇烈）</span></td><td><span class="lvl m">中（升值壓力）</span></td><td><span class="lvl h">高</span></td></tr>
+      <tr><td>壽險業</td><td><span class="lvl l">低</span></td><td><span class="lvl m">中</span></td><td><span class="lvl h">高（債券跌＋匯率）</span></td><td><span class="lvl l">低</span></td><td><span class="lvl h">高</span></td></tr>
+      <tr><td>股市與整體經濟</td><td><span class="lvl m">中</span></td><td><span class="lvl h">高</span></td><td><span class="lvl m">中</span></td><td><span class="lvl p">受益（但泡沫更大）</span></td><td><span class="lvl h">高</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<!-- ===================== Chapter 10 ===================== -->
+<section class="chapter" id="ch10" data-toc="未來值得注意的數據">
+  <div class="ch-num">第十章</div>
+  <h2>未來哪些數據值得注意？</h2>
+  <p class="ch-intro">下表列出最新讀數與警戒門檻。<b>所有門檻都是研究者設定，不是官方標準</b>（唯一例外是央行的 2% 通膨目標）。</p>
+
+  <figure class="fig">
+    <div class="fig-title">目前讀數離警戒門檻有多遠？</div>
+    <div class="fig-take">美國 10 年期公債、英國 30 年期公債和美國核心通膨最接近門檻（約 87–91%）；Oracle 違約保險成本相對較遠（72%）。</div>
+    <div class="chart" data-chart="thresholds" role="img" aria-label="各指標目前讀數占警戒門檻比例水平長條圖"></div>
+    <div class="fig-explain">
+      <p>計算方式：<span class="formula">目前讀數 ÷ 警戒門檻 × 100%</span>，達到 100% 代表觸發警戒。這只是把不同單位的指標換成「距離門檻多遠」來比較，不代表指標之間的重要性相同。</p>
+    </div>
+    <div class="fig-source">研究者計算與設定 <span class="tag infer">推論</span>。讀數來源見下表。</div>
+  </figure>
+
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>指標</th><th>最新讀數</th><th>警戒門檻（研究者設定）</th><th>代表什麼</th></tr></thead>
+    <tbody>
+      <tr><td>四大雲端公司 2027 年設備投資指引</td><td>仍在上修（Alphabet 稱將「大幅增加」）</td><td>首次「下修」</td><td>需求或資金轉弱，供應鏈會最先受衝擊</td></tr>
+      <tr><td>每 1 美元設備投資換回的年增營收</td><td>0.16（Oracle）–0.61（Amazon）</td><td>連續兩季下降，或 Oracle 低於 0.1</td><td>收入追趕速度變慢</td></tr>
+      <tr><td>OpenAI 營收／AI 實驗室募資</td><td>年化約 500 億（FT）vs 700 億（Axios）</td><td>再次下修，或 IPO 延後、破發</td><td>付不出算力費用的風險上升</td></tr>
+      <tr><td>Oracle 違約保險成本</td><td>288 點（10/15）</td><td>超過 400 點，或評等降到垃圾級</td><td>約 1,180 億美元長債可能被迫拋售</td></tr>
+      <tr><td>CoreWeave 再融資</td><td>違約保險 &gt;1,000 點；債券殖利率約 15%</td><td>2027 年到期債務無法以合理利率展期</td><td>外圍信用事件的起點</td></tr>
+      <tr><td>Nvidia 收帳天數</td><td>60 天（一年前 45 天）</td><td>超過 75 天</td><td>客戶付款能力轉弱</td></tr>
+      <tr><td>美國核心通膨</td><td>2.6%（9 月）</td><td>超過 3%</td><td>Fed 可能持續升息</td></tr>
+      <tr><td>布蘭特油價／荷莫茲海峽</td><td>今年高點約 120 美元；IMF 假設 2027/3 重開</td><td>2027 年第一季仍高於 130 美元</td><td>通膨與新興市場壓力升高</td></tr>
+      <tr><td>法德 10 年期利差</td><td>1.56 個百分點（10/28；10/23 高點 1.76）</td><td>超過 2.0，或 S&amp;P 11/27 調降法國評等</td><td>歐元區債券壓力擴散</td></tr>
+      <tr><td>英國 30 年期公債</td><td>5.72%（10/28）</td><td>超過 6.5%</td><td>英國財政可信度危機</td></tr>
+      <tr><td>日本 30 年期公債</td><td>3.89%（10/29）</td><td>超過 4.5%，或標售投標倍數低於 2.5</td><td>日本資金回流、影響他國債市</td></tr>
+      <tr><td>美國 10 年期公債</td><td>5.00%（10/29）</td><td>超過 5.5%</td><td>借錢成本與股票估值壓力</td></tr>
+      <tr><td>台灣、韓國 AI 相關出口年增</td><td>台灣 +60.9%、韓國 +83.5%（9 月）</td><td>低於 20%</td><td>供應鏈訂單轉向</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<!-- ===================== Chapter 11 ===================== -->
+<section class="chapter" id="ch11" data-toc="研究來源與附錄">
+  <div class="ch-num">第十一章</div>
+  <h2>研究來源與詳細附錄</h2>
+  <p class="ch-intro">一般讀者可以跳過本章。需要驗證數字時，可展開以下各節。</p>
+
+  <details>
+    <summary>與原研究報告相比，修正了哪些內容？</summary>
+    <div class="inner">
+      <ol>
+        <li><b>營收比較口徑統一：</b>原研究把 Microsoft、Alphabet 的雲端營收與 Meta 的全公司營收混用來計算「增量比」。本版統一用全公司營收年增金額 ÷ 當季設備投資（購買不動產與設備現金），結果為 Amazon 0.61、Alphabet 0.49、Meta 0.39、Microsoft 0.37、Oracle 0.16；雲端業務另以成長率呈現。</li>
+        <li><b>設備投資口徑統一：</b>原研究中 Microsoft 用含融資租賃的 452 億、Meta 用含租賃本金的 349 億。本版圖表一律用現金購買設備（Microsoft 393.7 億、Meta 339.4 億），並在說明中保留含租賃數字。</li>
+        <li><b>Fed 利率時間線已查證：</b>7/29 以 3 位委員主張升息的情況維持 3.50–3.75%；9/16 一致決議升息至 3.75–4.00%；10/28 以 10 比 2 維持不變（Cook、Hammack 主張升息）。原研究標示的「未證實」已解除。</li>
+        <li><b>美國 30 年期殖利率矛盾已釐清：</b>10/8 標售 5.618% 與 10/29 市場 5.33% 的落差，是因為過去一個月殖利率下跌約 0.3 個百分點，並非數據錯誤。</li>
+        <li><b>法德利差更新：</b>原研究 176bp 為 10/23 高點；10/28 已回落至約 156bp。義大利利差由原研究的 64–82bp（8 月資料）更新為約 113bp。</li>
+        <li><b>英國長債更新：</b>10 月初 30 年期曾破 6%，10/28 預算案後回落至 5.72%；財政空間估計為 150 億英鎊。</li>
+        <li><b>日本：</b>原研究「10 年期約 3%」更新為 2.83%；30 年期市場殖利率 3.89%（標售 4.109% 為 10/8 數字）。</li>
+        <li><b>Alphabet 第三季：</b>原研究標示未證實；本版以 Fortune 10/28 報導確認營收 1,276 億、設備投資 514 億、自由現金流 −91 億。SEC 原始檔案讀取失敗，營運現金流 423 億為推算。</li>
+        <li><b>情境機率：</b>A 37%→39%、C 18%→16%，其餘不變，理由見第八章。</li>
+        <li><b>新增資料：</b>台積電第三季財報、台灣 9 月出口結構、歐洲央行與英國央行最新利率、中國 10 年期殖利率 1.64%。</li>
+      </ol>
+    </div>
+  </details>
+
+  <details>
+    <summary>計算公式與研究假設</summary>
+    <div class="inner">
+      <ul>
+        <li>設備投資占營運現金流：<span class="formula">購買不動產與設備現金 ÷ 營運現金流</span>（單季）。</li>
+        <li>增量比：<span class="formula">（本季營收 − 去年同季營收）÷ 本季設備投資</span>。Oracle 去年同季營收以 193 億 ÷ 1.30 推算。</li>
+        <li>Alphabet 營運現金流：<span class="formula">設備投資 514 億 + 自由現金流（−91 億）＝ 423 億</span>（推算）。</li>
+        <li>Amazon 單季自由現金流：<span class="formula">營運現金流 453.9 億 − 淨設備投資 530.8 億 ＝ −76.9 億</span>（淨設備投資＝542.1 億 − 出售收入 11.3 億）。</li>
+        <li>折舊估算：<span class="formula">7,420 億 ÷ 使用年限</span>，直線法，假設全部為可折舊設備（上限估計）。</li>
+        <li>實質利率：<span class="formula">名目利率 − 最新一個月消費者物價年增率</span>，屬簡化計算。</li>
+        <li>違約保險隱含違約機率：約為 <span class="formula">保費 ÷（1 − 回收率）</span>，回收率假設 40%。</li>
+        <li>門檻距離：<span class="formula">目前讀數 ÷ 門檻</span>。</li>
+        <li>情境機率：研究者根據證據的主觀判斷，五情境互斥、合計 100%。</li>
+      </ul>
+    </div>
+  </details>
+
+  <details>
+    <summary>尚未證實或互相矛盾的資料</summary>
+    <div class="inner">
+      <ul>
+        <li>OpenAI 年化營收：約 500 億（FT）vs 約 700 億（Axios）；FT 另報 2026 年營收預估 360 億。</li>
+        <li>OpenAI 算力承諾：1.4 兆、8,560 億、約 6,000 億三種數字，口徑與期間不同。</li>
+        <li>Google Cloud 第三季成長率：Fortune 同篇報導有「超過翻倍」與「48%」兩種寫法。</li>
+        <li>CoreWeave 未完成訂單：1,037 億（10-Q）vs 1,290 億（含季後新約）；債務：356 億（本金）vs 約 500 億（含其他義務）。</li>
+        <li>Nvidia 股權投資：10-Q 非上市股權 512 億 vs 二手統計 1,010 億，口徑可能不同。</li>
+        <li>Anthropic 營收與承諾數字來自 IPO 文件的二手報導，尚未讀取原文。</li>
+        <li>Amazon 2026 年發債 790 億、自由現金流降至 12 億（−95%）來自電子報，未與 10-Q 核對。</li>
+        <li>日本央行 1.25% 為 1995 年來最高，僅見標題。</li>
+        <li>中國 PPI +5.0%、印度 CPI 5.54% 僅見標題。</li>
+        <li>英國 10 年期公債「1999 年來最高」vs「2008 年來最高」說法不一。</li>
+        <li>壽險避險比率 45% 為 2026 年 2 月資料，可能已變動。</li>
+        <li>未取得：10 月各國主權違約保險報價、新興市場整體利差、Amazon 第三季財報（10/29 美國盤後公布）、Broadcom 與 AMD 的 AI 營收、各大銀行 2027 年展望。</li>
+      </ul>
+    </div>
+  </details>
+
+  <details>
+    <summary>主要資料來源（依主題）</summary>
+    <div class="inner">
+      <p><b>公司財報（一手）</b></p>
+      <ul>
+        <li><a href="https://www.sec.gov/Archives/edgar/data/0000789019/000119312526436122/msft-ex99_1.htm">Microsoft FY27 Q1 8-K</a></li>
+        <li><a href="https://www.sec.gov/Archives/edgar/data/0001018724/000101872426000024/amzn-20260630xex991.htm">Amazon Q2 2026 8-K</a></li>
+        <li><a href="https://www.sec.gov/Archives/edgar/data/0001341439/000119312526387905/orcl-ex99_1.htm">Oracle FY27 Q1 8-K</a>、<a href="https://www.oracle.com/news/announcement/q1fy27-earnings-release-2026-09-10/">新聞稿</a></li>
+        <li><a href="https://www.sec.gov/Archives/edgar/data/0001652044/000165204426000080/googexhibit991q32026.htm">Alphabet Q3 2026 8-K</a>（讀取失敗，改用 <a href="https://fortune.com/2026/10/28/alphabet-google-stock-drops-cloud-revenue-doubles-free-cash-flow-negative/">Fortune</a>）</li>
+        <li><a href="https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000075/nvda-20260726.htm">Nvidia 10-Q</a>、<a href="https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000073/q2fy27pr.htm">Nvidia Q2 FY27 8-K</a></li>
+        <li><a href="https://www.sec.gov/Archives/edgar/data/0001046179/000104617926000726/a3q26e_withguidancexfinal.htm">台積電 3Q26 6-K</a></li>
+        <li><a href="https://www.sec.gov/Archives/edgar/data/0000858877/000089161801500994/f73006e10-q.txt">Cisco 2001 10-Q</a></li>
+      </ul>
+      <p><b>官方機構</b></p>
+      <ul>
+        <li><a href="https://www.imf.org/en/publications/gfsr/issues/2026/10/13/global-financial-stability-report-october-2026">IMF 全球金融穩定報告 2026/10</a>、<a href="https://www.imf.org/en/blogs/articles/2026/10/13/rising-sovereign-yields-raise-the-fiscal-stakes">IMF 主權殖利率部落格</a></li>
+        <li><a href="https://fortune.com/2026/06/29/bis-central-bank-warning-hyperscaler-data-center-1-trillion-gamble-recession/">國際清算銀行（BIS）2026 年報（Fortune 報導）</a></li>
+        <li><a href="https://www.cbo.gov/publication/62207">美國國會預算辦公室（CBO）2026 基準預測</a></li>
+        <li><a href="https://www.federalreserve.gov/econres/notes/feds-notes/decomposing-hedge-funds-u-s-treasury-exposures-20260622.html">Fed：避險基金美債曝險</a></li>
+        <li><a href="https://www.federalreserve.gov/boarddocs/speeches/2002/200209253/default.htm">Greenspan 2002 演說</a>、<a href="https://fcic-static.law.stanford.edu/cdn_media/fcic-reports/fcic_final_report_conclusions.pdf">FCIC 報告</a></li>
+        <li><a href="https://www.stats.gov.cn/english/PressRelease/202610/t20261015_1965500.html">中國國家統計局</a>、<a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/eresul/eresul20261008.htm">日本財務省標售結果</a></li>
+      </ul>
+      <p><b>市場數據與新聞</b></p>
+      <ul>
+        <li>Trading Economics：<a href="https://tradingeconomics.com/united-states/government-bond-yield">美國公債</a>、<a href="https://tradingeconomics.com/united-states/interest-rate/news/584300">Fed 9 月升息</a>、<a href="https://tradingeconomics.com/euro-area/interest-rate">歐洲央行</a>、<a href="https://tradingeconomics.com/united-kingdom/interest-rate">英國央行</a>、<a href="https://tradingeconomics.com/taiwan/exports-yoy/news/590494">台灣出口</a></li>
+        <li><a href="https://www.xtb.com/en/market-analysis/breaking-fed-keeps-rates-unchanged-amid-regional-dissents-and-warsh-s-pause">XTB（7 月 Fed 決議）</a></li>
+        <li><a href="https://www.businessday.co.za/world/international-companies/2026-10-15-ai-credit-fears-push-tech-default-insurance-to-record-highs/">Reuters：AI 信用疑慮推升違約保險</a></li>
+        <li><a href="https://www.aol.com/articles/banks-reportedly-got-cold-feet-052746000.html">WSJ：Project North Star（Benzinga 轉載）</a></li>
+        <li><a href="https://www.ifre.com/opinion/2363199/the-metablue-owl-deal-broken-down-off-balance-sheet-gymnastics-24-years-after-enron">IFR：Meta Hyperion 結構分析</a></li>
+        <li><a href="https://platformonomics.com/2026/07/follow-the-capex-q2-2026-scoreboard/">Platformonomics 設備投資統計</a></li>
+        <li><a href="https://dcahn.substack.com/p/ais-15t-question">Sequoia David Cahn：AI 的 1.5 兆美元問題</a></li>
+      </ul>
+    </div>
+  </details>
+
+  <details>
+    <summary>名詞小辭典</summary>
+    <div class="inner">
+      <div class="table-wrap"><table>
+        <thead><tr><th>本報告用語</th><th>英文</th><th>意思</th></tr></thead>
+        <tbody>
+          <tr><td>設備投資（資本支出）</td><td>CapEx</td><td>公司購買設備、蓋資料中心的錢</td></tr>
+          <tr><td>營運現金流</td><td>Operating Cash Flow</td><td>本業實際收進來的現金</td></tr>
+          <tr><td>自由現金流</td><td>FCF</td><td>營運現金流扣掉設備投資後剩下的現金</td></tr>
+          <tr><td>大型雲端服務公司</td><td>Hyperscaler</td><td>Amazon、Microsoft、Google 等經營大型資料中心的公司</td></tr>
+          <tr><td>新興 AI 算力出租公司</td><td>Neocloud</td><td>CoreWeave、Nebius 等專門出租 AI 晶片運算力的公司</td></tr>
+          <tr><td>已簽約未認列營收</td><td>RPO / Backlog</td><td>客戶已簽約、但還沒交付所以還沒算進營收的金額</td></tr>
+          <tr><td>債務違約保險成本</td><td>CDS spread</td><td>為債務違約買保險的年費，越高代表市場越擔心</td></tr>
+          <tr><td>殖利率</td><td>Yield</td><td>持有債券到期的年報酬率；上升代表債券價格下跌</td></tr>
+          <tr><td>利差</td><td>Spread</td><td>兩種債券殖利率的差距</td></tr>
+          <tr><td>特殊目的公司</td><td>SPV</td><td>專門為一筆交易設立的公司，常用來把資產與負債放在母公司報表之外</td></tr>
+          <tr><td>停滯性通膨</td><td>Stagflation</td><td>經濟成長疲弱，但物價仍持續上漲</td></tr>
+          <tr><td>硬違約／軟違約</td><td>Hard / Soft default</td><td>無法照約還款／照常還款但被通膨侵蝕購買力</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </details>
+
+  <p class="small muted" style="margin-top:24px">本報告為宏觀研究，不構成投資建議。所有預測與機率皆有高度不確定性。</p>
+</section>
+</main>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  // ---------- Color roles ----------
+  const COLOR = {
+    blue: "#2a78d6",
+    blueSoft: "#b7d3f6",
+    orange: "#eb6834",
+    red: "#d03b3a",
+    gray: "#a8a7a1",
+    text: "#141413",
+    text2: "#4a4945",
+    text3: "#77766f",
+    grid: "#e6e5e0",
+    axis: "#bdbcb5"
+  };
+
+  // ---------- Chart data ----------
+  const CHARTS = {
+    capexYears: {
+      type: "vbar", unit: "億美元", fmt: v => fmtInt(v),
+      data: [
+        { l: "2023", v: 1550 },
+        { l: "2024", v: 2510 },
+        { l: "2025", v: 4160 },
+        { l: "2026（指引）", v: 7420, hatch: true, tip: "7 月指引 7,350–7,500 億美元，取中間值" }
+      ]
+    },
+    ocfVsCapex: {
+      type: "paired", unit: "億美元", names: ["營運現金流", "設備投資"], colors: [COLOR.blue, COLOR.orange],
+      fmt: v => fmtInt(v),
+      data: [
+        { l: "Microsoft", sub: "7–9 月", a: 580.0, b: 393.7 },
+        { l: "Alphabet", sub: "7–9 月", a: 423, b: 514, noteA: "推算值" },
+        { l: "Meta", sub: "7–9 月", a: 327.9, b: 339.4 },
+        { l: "Amazon", sub: "4–6 月", a: 453.9, b: 542.1 },
+        { l: "Oracle", sub: "6–8 月", a: 230, b: 285 }
+      ]
+    },
+    capexToOcf: {
+      type: "hbar", unit: "%", max: 140, fmt: v => v + "%",
+      ref: { v: 100, label: "100%：現金剛好夠付" },
+      data: [
+        { l: "Oracle", v: 124, hot: true },
+        { l: "Alphabet", v: 122, hot: true },
+        { l: "Amazon", v: 119, hot: true },
+        { l: "Meta", v: 104, hot: true },
+        { l: "Microsoft", v: 68 }
+      ]
+    },
+    fcf: {
+      type: "diverge", unit: "億美元", fmt: v => (v > 0 ? "+" : "") + fmtInt(v),
+      data: [
+        { l: "Microsoft", v: 186.3 },
+        { l: "Meta", v: -21.2 },
+        { l: "Oracle", v: -50, tip: "公司公布約 −50 億；近四季合計 −287 億" },
+        { l: "Amazon", v: -76.9, tip: "研究者依 8-K 計算；近四季合計 −76 億" },
+        { l: "Alphabet", v: -91 }
+      ]
+    },
+    revIncVsCapex: {
+      type: "paired", unit: "億美元", names: ["營收年增金額", "當季設備投資"], colors: [COLOR.blue, COLOR.orange],
+      fmt: v => fmtInt(v),
+      data: [
+        { l: "Amazon", sub: "4–6 月", a: 329.0, b: 542.1 },
+        { l: "Alphabet", sub: "7–9 月", a: 253, b: 514 },
+        { l: "Microsoft", sub: "7–9 月", a: 146.1, b: 393.7 },
+        { l: "Meta", sub: "7–9 月", a: 133.6, b: 339.4 },
+        { l: "Oracle", sub: "6–8 月", a: 44.5, b: 285 }
+      ]
+    },
+    incRatio: {
+      type: "hbar", unit: "美元（每 1 美元設備投資）", max: 1.1, fmt: v => v.toFixed(2),
+      ref: { v: 1.0, label: "1.0" },
+      data: [
+        { l: "Amazon", v: 0.61 },
+        { l: "Alphabet", v: 0.49 },
+        { l: "Meta", v: 0.39 },
+        { l: "Microsoft", v: 0.37 },
+        { l: "Oracle", v: 0.16, hot: true }
+      ]
+    },
+    cloudGrowth: {
+      type: "vbar", unit: "%", fmt: v => "+" + v + "%",
+      data: [
+        { l: "Oracle 雲端", v: 121, tip: "74 億美元／季（6–8 月）" },
+        { l: "CoreWeave", v: 112, tip: "25.8 億美元／季（4–6 月）" },
+        { l: "Google Cloud", v: 100, approx: true, tip: "307 億美元／季（7–9 月）；成長率來源矛盾，約 +100%" },
+        { l: "Azure", v: 48, tip: "331.7 億美元／季（7–9 月）" },
+        { l: "AWS", v: 37, tip: "422.3 億美元／季（4–6 月）" }
+      ]
+    },
+    depreciation: {
+      type: "vbar", unit: "億美元／年", fmt: v => fmtInt(v),
+      data: [
+        { l: "6 年", v: 1237 },
+        { l: "5 年", v: 1484, tip: "接近目前多數公司的假設（5–6 年）" },
+        { l: "4 年", v: 1855 },
+        { l: "3 年", v: 2473, hot: true, tip: "批評者主張的經濟壽命上緣" }
+      ]
+    },
+    realPolicyHistory: {
+      type: "vbar", unit: "百分點", fmt: v => v.toFixed(1) + "%",
+      data: [
+        { l: "2001 年 1 月", v: 2.8, tip: "政策利率 6.5% − CPI 3.7%" },
+        { l: "2007 年 9 月", v: 2.45, tip: "政策利率 5.25% − CPI 2.8%" },
+        { l: "2026 年 10 月", v: 0.2, hot: true, tip: "政策利率 3.875% − CPI 3.7%" }
+      ]
+    },
+    gdpShare: {
+      type: "vbar", unit: "% GDP", fmt: v => v.toFixed(v < 2 ? 1 : 2) + "%",
+      data: [
+        { l: "電信設備投資\n2000 年高峰", v: 1.0 },
+        { l: "AI 資料中心\n2025 年", v: 1.3 },
+        { l: "AI 與資料中心\n2026 年", v: 2.25, hot: true, tip: "各機構估計 2–2.5%，取中間值" }
+      ]
+    },
+    cds: {
+      type: "hbar", unit: "基點", max: 1100, fmt: v => v >= 1000 ? "> 1,000" : fmtInt(v),
+      data: [
+        { l: "CoreWeave", v: 1000, hot: true, tip: "超過 1,000 點，隱含五年違約機率約 63%" },
+        { l: "SoftBank", v: 424 },
+        { l: "Oracle（10/15）", v: 288, hot: true },
+        { l: "Oracle（年初）", v: 144, muted: true }
+      ]
+    },
+    nvdaDso: {
+      type: "vbar", unit: "天", fmt: v => v + " 天",
+      data: [
+        { l: "一年前", v: 45, muted: true },
+        { l: "2026 年 5–7 月", v: 60, hot: true }
+      ]
+    },
+    cpi: {
+      type: "hbar", unit: "%", max: 4.5, fmt: v => v.toFixed(1) + "%",
+      ref: { v: 2.0, label: "2% 目標" },
+      data: [
+        { l: "歐元區", v: 3.8, hot: true },
+        { l: "美國", v: 3.7, hot: true },
+        { l: "英國", v: 3.5, hot: true },
+        { l: "日本", v: 2.1 },
+        { l: "中國", v: 0.9 }
+      ]
+    },
+    realPolicy: {
+      type: "diverge", unit: "百分點", fmt: v => (v > 0 ? "+" : "") + v.toFixed(2),
+      data: [
+        { l: "英國央行", v: 0.25, tip: "3.75% − 3.5%" },
+        { l: "美國 Fed", v: 0.18, tip: "3.875% − 3.7%" },
+        { l: "日本央行", v: -0.85, tip: "1.25% − 2.1%" },
+        { l: "歐洲央行", v: -1.30, tip: "存款利率 2.50% − 3.8%" }
+      ]
+    },
+    pjm: {
+      type: "vbar", unit: "美元／MW／天", fmt: v => "$" + v,
+      data: [
+        { l: "實際成交（上限）", v: 325 },
+        { l: "若無上限", v: 555, hot: true, tip: "PJM 估計 2028/29 年度若不設上限的價格" }
+      ]
+    },
+    yields10: {
+      type: "hbar", unit: "%", max: 6, fmt: v => v.toFixed(2) + "%",
+      data: [
+        { l: "英國", v: 5.35 },
+        { l: "美國", v: 5.00 },
+        { l: "法國", v: 4.94 },
+        { l: "義大利", v: 4.51 },
+        { l: "德國", v: 3.38 },
+        { l: "日本", v: 2.83 },
+        { l: "中國", v: 1.64 }
+      ]
+    },
+    realYields: {
+      type: "hbar", unit: "%", max: 2.2, fmt: v => v.toFixed(2) + "%",
+      data: [
+        { l: "英國", v: 1.85, tip: "5.35% − 3.5%" },
+        { l: "法國", v: 1.54, tip: "4.94% − 3.4%" },
+        { l: "美國", v: 1.30, tip: "5.00% − 3.7%" },
+        { l: "中國", v: 0.74, tip: "1.64% − 0.9%" },
+        { l: "日本", v: 0.73, tip: "2.83% − 2.1%" },
+        { l: "義大利", v: 0.41, tip: "4.51% − 4.1%" },
+        { l: "德國", v: 0.08, tip: "3.38% − 3.3%" }
+      ]
+    },
+    oatSpread: {
+      type: "vbar", unit: "百分點", fmt: v => v.toFixed(2),
+      data: [
+        { l: "2026 年 1 月", v: 0.70, muted: true, tip: "約 0.70" },
+        { l: "10/23 高點", v: 1.76, hot: true, tip: "2011 年以來最寬（2011 年高點 1.91）" },
+        { l: "10/28", v: 1.56 }
+      ]
+    },
+    yields30: {
+      type: "hbar", unit: "%", max: 6.5, fmt: v => v.toFixed(2) + "%",
+      data: [
+        { l: "英國", v: 5.72, hot: true },
+        { l: "美國", v: 5.33 },
+        { l: "日本", v: 3.89 }
+      ]
+    },
+    scenarios: {
+      type: "hbar", unit: "%", max: 45, fmt: v => v + "%", wideLabel: true,
+      data: [
+        { l: "A 消化期、軟著陸", v: 39, prev: 37 },
+        { l: "B 外圍信用事件→科技熊市", v: 25, prev: 25, hot: true },
+        { l: "C 停滯性通膨＋多國債券重定價", v: 16, prev: 18, hot: true },
+        { l: "D AI 再加速、泡沫延續", v: 14, prev: 14 },
+        { l: "E 類 2008 系統性危機", v: 6, prev: 6, hot: true }
+      ]
+    },
+    taiwanGrowth: {
+      type: "hbar", unit: "%", max: 120, fmt: v => "+" + v.toFixed(1) + "%", wideLabel: true,
+      data: [
+        { l: "台灣對美國出口（9 月）", v: 106.2 },
+        { l: "資通與視聽產品出口（9 月）", v: 103.0 },
+        { l: "韓國總出口（9 月）", v: 83.5, muted: true },
+        { l: "台灣總出口（9 月）", v: 60.9 },
+        { l: "台積電美元營收（Q3）", v: 41.2 }
+      ]
+    },
+    gdpGrowth: {
+      type: "hbar", unit: "%", max: 12, fmt: v => v.toFixed(1) + "%",
+      data: [
+        { l: "台灣", v: 10.7, hot: true },
+        { l: "全球", v: 3.1 },
+        { l: "日本", v: 0.7 }
+      ]
+    },
+    hedge: {
+      type: "vbar", unit: "%", fmt: v => "約 " + v + "%",
+      data: [
+        { l: "較早水準", v: 60, muted: true },
+        { l: "2026 年 2 月", v: 45, hot: true }
+      ]
+    },
+    thresholds: {
+      type: "hbar", unit: "%", max: 110, fmt: v => v + "%", wideLabel: true,
+      ref: { v: 100, label: "觸發警戒" },
+      data: [
+        { l: "英國 30 年期（5.72 / 6.5）", v: 88 },
+        { l: "美國 10 年期（5.00 / 5.5）", v: 91 },
+        { l: "日本 30 年期（3.89 / 4.5）", v: 86 },
+        { l: "美國核心通膨（2.6 / 3.0）", v: 87 },
+        { l: "法德利差（1.56 / 2.0）", v: 78 },
+        { l: "Oracle 違約保險（288 / 400）", v: 72 },
+        { l: "Nvidia 收帳天數（60 / 75）", v: 80 }
+      ].sort((a, b) => b.v - a.v)
+    }
+  };
+
+  // Fix take-away for threshold chart dynamically is unnecessary; text is static.
+
+  // ---------- Helpers ----------
+  function fmtInt(v) {
+    return Math.round(v).toLocaleString("en-US");
+  }
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  }
+  function niceMax(v) {
+    const p = Math.pow(10, Math.floor(Math.log10(v)));
+    const n = v / p;
+    const step = n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10;
+    return step * p;
+  }
+  function textWidth(s, size) {
+    // Rough width estimate: CJK ≈ 1em, latin ≈ 0.56em
+    let w = 0;
+    for (const ch of String(s)) w += /[⺀-鿿＀-￯]/.test(ch) ? size : size * 0.56;
+    return w;
+  }
+  function barColor(d, base) {
+    if (d.muted) return COLOR.gray;
+    if (d.hot) return COLOR.orange;
+    return base || COLOR.blue;
+  }
+  function tipAttr(text) {
+    return ' data-tip="' + esc(text) + '"';
+  }
+
+  // Rounded-end rectangle path (rounded only at the data end)
+  function hBarPath(x, y, w, h, r) {
+    if (w <= 0) return "";
+    r = Math.min(r, w, h / 2);
+    return `M${x},${y}H${x + w - r}Q${x + w},${y} ${x + w},${y + r}V${y + h - r}Q${x + w},${y + h} ${x + w - r},${y + h}H${x}Z`;
+  }
+  function hBarPathLeft(x, y, w, h, r) {
+    // bar extends to the left from x; rounded at left end
+    if (w <= 0) return "";
+    r = Math.min(r, w, h / 2);
+    const x0 = x - w;
+    return `M${x},${y}H${x0 + r}Q${x0},${y} ${x0},${y + r}V${y + h - r}Q${x0},${y + h} ${x0 + r},${y + h}H${x}Z`;
+  }
+  function vBarPath(x, yBase, w, h, r) {
+    if (h <= 0) return "";
+    r = Math.min(r, h, w / 2);
+    const yTop = yBase - h;
+    return `M${x},${yBase}V${yTop + r}Q${x},${yTop} ${x + r},${yTop}H${x + w - r}Q${x + w},${yTop} ${x + w},${yTop + r}V${yBase}Z`;
+  }
+
+  // ---------- Renderers ----------
+  function renderHBar(cfg, W) {
+    const narrow = W < 520;
+    if (narrow && cfg.wideLabel) return renderHBarStacked(cfg, W);
+    const fs = narrow ? 13 : 14;
+    const maxLabel = Math.max(...cfg.data.map(d => textWidth(d.l, fs)));
+    const labelW = Math.min(Math.max(maxLabel + 12, 70), narrow ? (cfg.wideLabel ? W * 0.5 : W * 0.34) : (cfg.wideLabel ? 260 : 160));
+    const valueW = 74;
+    const rowH = narrow ? 34 : 36;
+    const barH = 18;
+    const top = cfg.ref ? 22 : 6;
+    const H = top + cfg.data.length * rowH + 6;
+    const max = cfg.max || niceMax(Math.max(...cfg.data.map(d => d.v)));
+    const plotW = Math.max(60, W - labelW - valueW);
+    const sx = v => (Math.max(0, v) / max) * plotW;
+    let s = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="inherit">`;
+    // baseline
+    s += `<line x1="${labelW}" y1="${top - 4}" x2="${labelW}" y2="${H - 4}" stroke="${COLOR.axis}" stroke-width="1"/>`;
+    if (cfg.ref) {
+      const rx = labelW + sx(cfg.ref.v);
+      s += `<line x1="${rx}" y1="${top - 6}" x2="${rx}" y2="${H - 4}" stroke="${COLOR.text2}" stroke-width="1.5" stroke-dasharray="5 4"/>`;
+      s += `<text x="${rx}" y="${top - 10}" text-anchor="middle" font-size="12" fill="${COLOR.text2}">${esc(cfg.ref.label)}</text>`;
+    }
+        cfg.data.forEach((d, i) => {
+      const y = top + i * rowH + (rowH - barH) / 2;
+      const w = sx(Math.min(d.v, max));
+      const label = cfg.fmt(d.v);
+      const tip = d.l + "：" + label + (cfg.unit && !/%|美元/.test(label) ? " " + cfg.unit : "") + (d.tip ? "｜" + d.tip : "");
+      s += `<g class="bar-hit"${tipAttr(tip)}>`;
+      s += `<rect x="0" y="${top + i * rowH}" width="${W}" height="${rowH}" fill="transparent"/>`;
+      s += wrapLabel(d.l, labelW - 10, y + barH / 2, fs, "end", COLOR.text);
+      s += `<path class="bar-fill" d="${hBarPath(labelW, y, w, barH, 4)}" fill="${barColor(d)}"/>`;
+      if (d.prev != null) {
+        const px = labelW + sx(d.prev);
+        s += `<line x1="${px}" y1="${y - 4}" x2="${px}" y2="${y + barH + 4}" stroke="${COLOR.text2}" stroke-width="2" stroke-dasharray="3 2"/>`;
+      }
+      const vx = labelW + Math.max(w, d.prev != null ? sx(d.prev) : 0) + 8;
+      const prevTxt = d.prev != null && d.prev !== d.v ? `（原 ${cfg.fmt(d.prev)}）` : "";
+      s += `<text x="${vx}" y="${y + barH / 2}" dy="0.35em" font-size="${fs}" font-weight="700" fill="${COLOR.text}" stroke="#fff" stroke-width="4" paint-order="stroke">${esc(label)}<tspan font-weight="400" fill="${COLOR.text3}" font-size="${fs - 1}">${esc(prevTxt)}</tspan></text>`;
+      s += `</g>`;
+    });
+return s + `</svg>`;
+  }
+
+  // Narrow-screen layout: category label sits above its bar so long labels never clip
+  function renderHBarStacked(cfg, W) {
+    const fs = 13;
+    const valueW = 92;
+    const rowH = 50, barH = 16;
+    const top = cfg.ref ? 20 : 4;
+    const H = top + cfg.data.length * rowH + 4;
+    const max = cfg.max || niceMax(Math.max(...cfg.data.map(d => d.v)));
+    const plotW = Math.max(60, W - valueW);
+    const sx = v => (Math.max(0, v) / max) * plotW;
+    let s = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">`;
+    if (cfg.ref) {
+      const rx = sx(cfg.ref.v);
+      s += `<line x1="${rx}" y1="${top - 4}" x2="${rx}" y2="${H - 2}" stroke="${COLOR.text2}" stroke-width="1.5" stroke-dasharray="5 4"/>`;
+      s += `<text x="${rx}" y="${top - 8}" text-anchor="end" font-size="12" fill="${COLOR.text2}">${esc(cfg.ref.label)}</text>`;
+    }
+        cfg.data.forEach((d, i) => {
+      const y0 = top + i * rowH;
+      const y = y0 + 22;
+      const w = sx(Math.min(d.v, max));
+      const label = cfg.fmt(d.v);
+      s += `<g class="bar-hit"${tipAttr(d.l + "：" + label + (d.tip ? "｜" + d.tip : ""))}>`;
+      s += `<rect x="0" y="${y0}" width="${W}" height="${rowH}" fill="transparent"/>`;
+      s += `<text x="0" y="${y0 + 10}" dy="0.35em" font-size="${fs}" fill="${COLOR.text}">${esc(d.l)}</text>`;
+      s += `<path class="bar-fill" d="${hBarPath(0, y, w, barH, 4)}" fill="${barColor(d)}"/>`;
+      if (d.prev != null) {
+        const px = sx(d.prev);
+        s += `<line x1="${px}" y1="${y - 3}" x2="${px}" y2="${y + barH + 3}" stroke="${COLOR.text2}" stroke-width="2" stroke-dasharray="3 2"/>`;
+      }
+      const vx = Math.max(w, d.prev != null ? sx(d.prev) : 0) + 8;
+      const prevTxt = d.prev != null && d.prev !== d.v ? `（原 ${cfg.fmt(d.prev)}）` : "";
+      s += `<text x="${vx}" y="${y + barH / 2}" dy="0.35em" font-size="${fs}" font-weight="700" fill="${COLOR.text}" stroke="#fff" stroke-width="4" paint-order="stroke">${esc(label)}<tspan font-weight="400" fill="${COLOR.text3}" font-size="${fs - 1}">${esc(prevTxt)}</tspan></text>`;
+      s += `</g>`;
+    });
+return s + `</svg>`;
+  }
+
+  function wrapLabel(text, x, cy, fs, anchor, color) {
+    const lines = String(text).split("\n");
+    const lh = fs * 1.25;
+    const y0 = cy - ((lines.length - 1) * lh) / 2;
+    return lines.map((ln, k) =>
+      `<text x="${x}" y="${y0 + k * lh}" dy="0.35em" text-anchor="${anchor}" font-size="${fs}" fill="${color}">${esc(ln)}</text>`
+    ).join("");
+  }
+
+  function renderPaired(cfg, W) {
+    const narrow = W < 520;
+    const fs = narrow ? 13 : 14;
+    const labelW = narrow ? 92 : 130;
+    const valueW = 62;
+    const barH = 15, gap = 2, groupPad = 16;
+    const rowH = barH * 2 + gap + groupPad;
+    const H = cfg.data.length * rowH + 4;
+    const max = cfg.max || niceMax(Math.max(...cfg.data.map(d => Math.max(d.a, d.b))));
+    const plotW = Math.max(60, W - labelW - valueW);
+    const sx = v => (v / max) * plotW;
+    let s = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">`;
+    s += `<line x1="${labelW}" y1="0" x2="${labelW}" y2="${H - 4}" stroke="${COLOR.axis}"/>`;
+    cfg.data.forEach((d, i) => {
+      const y = i * rowH + groupPad / 2;
+      const cy = y + barH + gap / 2;
+      s += `<g class="bar-hit"${tipAttr(d.l + "（" + d.sub + "）｜" + cfg.names[0] + "：" + cfg.fmt(d.a) + " " + cfg.unit + (d.noteA ? "（" + d.noteA + "）" : "") + "｜" + cfg.names[1] + "：" + cfg.fmt(d.b) + " " + cfg.unit)}>`;
+      s += `<rect x="0" y="${i * rowH}" width="${W}" height="${rowH}" fill="transparent"/>`;
+      s += `<text x="${labelW - 10}" y="${cy - 7}" dy="0.35em" text-anchor="end" font-size="${fs}" font-weight="700" fill="${COLOR.text}">${esc(d.l)}</text>`;
+      s += `<text x="${labelW - 10}" y="${cy + 10}" dy="0.35em" text-anchor="end" font-size="${fs - 2}" fill="${COLOR.text3}">${esc(d.sub)}</text>`;
+      const wa = sx(d.a), wb = sx(d.b);
+      s += `<path class="bar-fill" d="${hBarPath(labelW, y, wa, barH, 4)}" fill="${cfg.colors[0]}"/>`;
+      s += `<path class="bar-fill" d="${hBarPath(labelW, y + barH + gap, wb, barH, 4)}" fill="${cfg.colors[1]}"/>`;
+      s += `<text x="${labelW + wa + 6}" y="${y + barH / 2}" dy="0.35em" font-size="${fs - 1}" fill="${COLOR.text}">${esc(cfg.fmt(d.a))}${d.noteA ? "*" : ""}</text>`;
+      s += `<text x="${labelW + wb + 6}" y="${y + barH + gap + barH / 2}" dy="0.35em" font-size="${fs - 1}" fill="${COLOR.text}">${esc(cfg.fmt(d.b))}</text>`;
+      s += `</g>`;
+    });
+    return s + `</svg>`;
+  }
+
+  function renderDiverge(cfg, W) {
+    const narrow = W < 520;
+    const fs = narrow ? 13 : 14;
+    const labelW = narrow ? 84 : 120;
+    const valueW = 58;
+    const rowH = 36, barH = 18;
+    const H = cfg.data.length * rowH + 22;
+    const maxAbs = Math.max(...cfg.data.map(d => Math.abs(d.v)));
+    const posMax = Math.max(0, ...cfg.data.map(d => d.v));
+    const negMax = Math.max(0, ...cfg.data.map(d => -d.v));
+    const plotW = Math.max(80, W - labelW - valueW * 2);
+    const scale = plotW / (posMax + negMax || maxAbs);
+    const zeroX = labelW + valueW + negMax * scale;
+    let s = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">`;
+    s += `<line x1="${zeroX}" y1="0" x2="${zeroX}" y2="${H - 18}" stroke="${COLOR.text2}" stroke-width="1"/>`;
+    s += `<text x="${zeroX}" y="${H - 4}" text-anchor="middle" font-size="12" fill="${COLOR.text3}">0</text>`;
+    cfg.data.forEach((d, i) => {
+      const y = i * rowH + (rowH - barH) / 2;
+      const w = Math.abs(d.v) * scale;
+      const pos = d.v >= 0;
+      const label = cfg.fmt(d.v);
+      s += `<g class="bar-hit"${tipAttr(d.l + "：" + label + " " + cfg.unit + (d.tip ? "｜" + d.tip : ""))}>`;
+      s += `<rect x="0" y="${i * rowH}" width="${W}" height="${rowH}" fill="transparent"/>`;
+      s += `<text x="${labelW - 10}" y="${y + barH / 2}" dy="0.35em" text-anchor="end" font-size="${fs}" fill="${COLOR.text}">${esc(d.l)}</text>`;
+      if (pos) {
+        s += `<path class="bar-fill" d="${hBarPath(zeroX, y, w, barH, 4)}" fill="${COLOR.blue}"/>`;
+        s += `<text x="${zeroX + w + 6}" y="${y + barH / 2}" dy="0.35em" font-size="${fs}" font-weight="700" fill="${COLOR.text}">${esc(label)}</text>`;
+      } else {
+        s += `<path class="bar-fill" d="${hBarPathLeft(zeroX, y, w, barH, 4)}" fill="${COLOR.red}"/>`;
+        s += `<text x="${zeroX - w - 6}" y="${y + barH / 2}" dy="0.35em" text-anchor="end" font-size="${fs}" font-weight="700" fill="${COLOR.text}">${esc(label)}</text>`;
+      }
+      s += `</g>`;
+    });
+    return s + `</svg>`;
+  }
+
+  function renderVBar(cfg, W) {
+    const narrow = W < 520;
+    const fs = narrow ? 12.5 : 14;
+    const n = cfg.data.length;
+    const H = narrow ? 230 : 260;
+    const top = 26, bottom = 46;
+    const plotH = H - top - bottom;
+    const max = cfg.max || niceMax(Math.max(...cfg.data.map(d => d.v)) * 1.05);
+    const slot = W / n;
+    const barW = Math.min(narrow ? 46 : 72, slot * 0.56);
+    const baseY = top + plotH;
+    let s = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">`;
+    s += `<defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="${COLOR.blueSoft}"/><line x1="0" y1="0" x2="0" y2="6" stroke="${COLOR.blue}" stroke-width="2"/></pattern></defs>`;
+    s += `<line x1="0" y1="${baseY}" x2="${W}" y2="${baseY}" stroke="${COLOR.axis}"/>`;
+    cfg.data.forEach((d0, i) => {
+      const d = Object.assign({}, d0, { l: fitLabel(d0.l, slot - 2, fs - 0.5) });
+      const x = slot * i + (slot - barW) / 2;
+      const h = (d.v / max) * plotH;
+      const label = cfg.fmt(d.v) + (d.approx ? "*" : "");
+      s += `<g class="bar-hit"${tipAttr(d.l.replace(/\n/g, " ") + "：" + cfg.fmt(d.v) + " " + cfg.unit + (d.tip ? "｜" + d.tip : ""))}>`;
+      s += `<rect x="${slot * i}" y="0" width="${slot}" height="${H}" fill="transparent"/>`;
+      const fill = d.hatch ? "url(#hatch)" : barColor(d);
+      s += `<path class="bar-fill" d="${vBarPath(x, baseY, barW, h, 4)}" fill="${fill}"${d.hatch ? ` stroke="${COLOR.blue}" stroke-width="1"` : ""}/>`;
+      s += `<text x="${x + barW / 2}" y="${baseY - h - 8}" text-anchor="middle" font-size="${fs}" font-weight="700" fill="${COLOR.text}">${esc(label)}</text>`;
+      s += wrapLabel(d.l, x + barW / 2, baseY + 16 + (d.l.includes("\n") ? 7 : 0), fs - 0.5, "middle", COLOR.text2);
+      s += `</g>`;
+    });
+    return s + `</svg>`;
+  }
+
+  // Split a category label into two lines when it is wider than its slot
+  function fitLabel(l, maxW, fs) {
+    if (l.includes("\n") || textWidth(l, fs) <= maxW) return l;
+    const sp = l.lastIndexOf(" ");
+    if (sp > 0) return l.slice(0, sp) + "\n" + l.slice(sp + 1);
+    const half = Math.ceil([...l].length / 2);
+    return [...l].slice(0, half).join("") + "\n" + [...l].slice(half).join("");
+  }
+
+  const RENDERERS = { hbar: renderHBar, paired: renderPaired, diverge: renderDiverge, vbar: renderVBar };
+
+  function renderAll() {
+    document.querySelectorAll(".chart[data-chart]").forEach(el => {
+      const cfg = CHARTS[el.dataset.chart];
+      if (!cfg) return;
+      const W = Math.max(280, Math.floor(el.clientWidth || 640));
+      const cap = cfg.unit && cfg.unit !== "%" ? `<div class="unit-cap">單位：${esc(cfg.unit)}</div>` : "";
+      el.innerHTML = cap + RENDERERS[cfg.type](cfg, W);
+    });
+  }
+
+  // ---------- Tooltip ----------
+  const tip = document.getElementById("tip");
+  function showTip(e, text) {
+    tip.textContent = text;
+    tip.classList.add("on");
+    const pad = 12;
+    let x = e.clientX + pad, y = e.clientY + pad;
+    const r = tip.getBoundingClientRect();
+    if (x + r.width > window.innerWidth - 8) x = e.clientX - r.width - pad;
+    if (y + r.height > window.innerHeight - 8) y = e.clientY - r.height - pad;
+    tip.style.left = x + "px";
+    tip.style.top = y + "px";
+  }
+  document.addEventListener("mousemove", e => {
+    const g = e.target.closest && e.target.closest("[data-tip]");
+    if (g) showTip(e, g.getAttribute("data-tip"));
+    else tip.classList.remove("on");
+  });
+  document.addEventListener("touchstart", e => {
+    const g = e.target.closest && e.target.closest("[data-tip]");
+    if (g && e.touches[0]) showTip(e.touches[0], g.getAttribute("data-tip"));
+    else tip.classList.remove("on");
+  }, { passive: true });
+
+  // ---------- Scenarios ----------
+  const SCENARIOS = [
+    {
+      id: "A", name: "A 消化期、軟著陸", p: 39,
+      summary: "設備投資成長有序放緩到約 25%，通膨回落到 3% 左右，AI 股修正 10–20% 後回穩。",
+      why: ["荷莫茲海峽依 IMF 假設在 2027 年 3 月前重開，油價回落", "Microsoft、Google 雲端營收持續加速，證明 AI 能賺錢", "OpenAI、Anthropic 籌資順利（Anthropic 預定 11 月 IPO）"],
+      signals: ["巨頭 2027 年設備投資指引「成長放緩但不下修」", "美國核心通膨維持在 3% 以下", "法德利差回到 1.5 以下"],
+      market: ["AI 股修正、資金輪動到其他產業", "信用利差擴大後回穩", "政府債券殖利率緩步下降"],
+      who: ["高估值 AI 股", "外圍算力出租商需要重組債務，但不至於連鎖倒閉"],
+      tw: "出口成長從 60% 以上放緩到中低水準，台積電受影響有限；伺服器代工的訂單成長放慢。整體經濟仍成長，但不再是兩位數。"
+    },
+    {
+      id: "B", name: "B 外圍信用事件→科技熊市", p: 25,
+      summary: "CoreWeave 等算力出租商違約或被迫重組，Oracle 被降到垃圾級，AI 股下跌 30–45%，美國淺度衰退。",
+      why: ["AI 實驗室營收被下修（OpenAI 已有 200 億美元落差）、IPO 破發或延後", "CoreWeave 2027 年到期 62 億美元債務無法以合理利率展期", "巨頭首次下修設備投資"],
+      signals: ["Nvidia 收帳天數超過 75 天", "Oracle 違約保險超過 400 點", "私募基金接連限制贖回", "台韓出口年增跌破 20%"],
+      market: ["AI 與半導體股大跌，類似 2001 年 Cisco 單季營收 −30%", "高風險公司債利差急升", "政府債券初期上漲（避險），但幅度受通膨限制"],
+      who: ["Nvidia、Broadcom、記憶體廠、伺服器代工", "私募基金、壽險、退休基金", "台灣、韓國等 AI 出口國"],
+      tw: "衝擊最直接：晶片與伺服器訂單減少、出口可能轉負、股市大跌、企業獲利與隔年稅收下降。新台幣可能先貶後震盪。"
+    },
+    {
+      id: "C", name: "C 停滯性通膨＋多國債券重定價", p: 16,
+      summary: "油價長期高於 120 美元，央行繼續升息，英、法、日長債殖利率創新高，股票與債券同時下跌。",
+      why: ["荷莫茲海峽延後重開", "服務業與核心通膨持續上升（英國服務業已 3.7%）", "法國預算或大選危機、英國財政失信、日本央行被迫急升息"],
+      signals: ["法德利差超過 2.0", "英國 30 年期超過 6.5%", "日本 30 年期超過 4.5%", "美國核心通膨超過 3%"],
+      market: ["股債雙殺；AI 股因利率上升而估值下跌", "新興市場能源進口國貨幣與債券重挫", "美元與日圓匯率劇烈波動"],
+      who: ["英國、法國政府債券", "埃及、巴基斯坦等能源進口國", "持有大量長債的保險公司"],
+      tw: "壽險業同時承受債券價格下跌與匯率波動；進口能源成本推高國內物價；外資進出造成新台幣大幅波動。AI 訂單影響居中。"
+    },
+    {
+      id: "D", name: "D AI 再加速、泡沫延續", p: 14,
+      summary: "AI 營收超預期，2027 年設備投資超過 1.4 兆美元，泡沫延到 2028 年以後，但規模與債務更大。",
+      why: ["AI 實驗室營收年增仍超過 100%", "每 1 美元設備投資換回的營收提升到 0.5 以上", "油價回落、央行轉向降息"],
+      signals: ["晶片出租價格回升", "巨頭再次大幅上修指引", "AI 股創新高、信用利差收窄"],
+      market: ["AI 股與半導體續強", "企業發債規模再創新高", "通膨可能因電力與記憶體需求再升"],
+      who: ["短期全面受益", "長期風險累積：2028 年後若反轉，衝擊更大"],
+      tw: "短期最大受益者：出口、台積電、伺服器代工持續高成長；新台幣升值壓力加大，壽險匯率風險上升；經濟對 AI 的依賴更深。"
+    },
+    {
+      id: "E", name: "E 類 2008 系統性危機", p: 6,
+      summary: "B 與 C 同時發生，再加上美債市場失靈、壽險擠兌或詐欺曝光，弱勢銀行出事，需要大規模救援。",
+      why: ["外圍信用事件與通膨衝擊同時發生，央行無法降息", "避險基金約 8,300 億美元美債套利部位被迫平倉", "同一資產被重複抵押等詐欺曝光（已有 First Brands、MFS 前例）"],
+      signals: ["美債在股市大跌時不漲反跌", "多家大型私募基金同時限制贖回", "銀行股與保險股暴跌"],
+      market: ["全球股市重挫、信用市場凍結", "央行被迫在高通膨下緊急購債", "新興市場資金大逃離"],
+      who: ["全球金融機構", "財政脆弱國家", "所有風險資產"],
+      tw: "出口、股市、匯率、壽險全面受衝擊；但政府財政與外匯存底充足，有能力穩定國內金融。"
+    }
+  ];
+
+  function renderScenarios() {
+    const btnWrap = document.getElementById("scen-buttons");
+    const panelWrap = document.getElementById("scen-panels");
+    btnWrap.innerHTML = SCENARIOS.map((s, i) =>
+      `<button type="button" aria-pressed="${i === 0}" aria-controls="scen-${s.id}" data-id="${s.id}">${esc(s.name)}・${s.p}%</button>`
+    ).join("");
+    panelWrap.innerHTML = SCENARIOS.map((s, i) => `
+      <div class="scen-panel" id="scen-${s.id}" ${i === 0 ? "" : "hidden"}>
+        <h3>${esc(s.name)}（${s.p}%，研究者主觀估計）</h3>
+        <p style="margin:0">${esc(s.summary)}</p>
+        <div class="scen-grid">
+          <div><h4>為什麼可能發生</h4><ul>${s.why.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>
+          <div><h4>會先出現哪些警訊</h4><ul>${s.signals.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>
+          <div><h4>金融市場可能的反應</h4><ul>${s.market.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>
+          <div><h4>受影響較大的產業或國家</h4><ul>${s.who.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>
+          <div class="tw"><h4>對台灣的影響</h4><p style="margin:0;font-size:15px">${esc(s.tw)}</p></div>
+        </div>
+      </div>`).join("");
+    btnWrap.addEventListener("click", e => {
+      const b = e.target.closest("button[data-id]");
+      if (!b) return;
+      btnWrap.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+      panelWrap.querySelectorAll(".scen-panel").forEach(p => { p.hidden = p.id !== "scen-" + b.dataset.id; });
+    });
+  }
+
+  // ---------- Navigation ----------
+  function buildNav() {
+    const list = document.getElementById("toc-list");
+    const sel = document.getElementById("mnav");
+    const sections = [...document.querySelectorAll("section.chapter")];
+    list.innerHTML = sections.map((s, i) => `<li><a href="#${s.id}">${i + 1}. ${esc(s.dataset.toc)}</a></li>`).join("");
+    sel.innerHTML = sections.map((s, i) => `<option value="${s.id}">${i + 1}. ${esc(s.dataset.toc)}</option>`).join("");
+    sel.addEventListener("change", () => document.getElementById(sel.value).scrollIntoView());
+    const links = [...list.querySelectorAll("a")];
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(en => {
+          if (en.isIntersecting) {
+            links.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + en.target.id));
+            sel.value = en.target.id;
+          }
+        });
+      }, { rootMargin: "-10% 0px -80% 0px" });
+      sections.forEach(s => io.observe(s));
+    }
+  }
+
+  // ---------- Init ----------
+  buildNav();
+  renderScenarios();
+  renderAll();
+  let rt;
+  window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(renderAll, 120); });
+  window.addEventListener("beforeprint", renderAll);
+  window.addEventListener("afterprint", renderAll);
+})();
+</script>
+</body>
+</html>
