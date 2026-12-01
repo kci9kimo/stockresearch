@@ -1,0 +1,26 @@
+<svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+            <defs>
+              <radialGradient id="rg1" cx="70%" cy="30%" r="75%"><stop offset="0" stop-color="#3a1820"/><stop offset="1" stop-color="#0b0f17"/></radialGradient>
+              <linearGradient id="rg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0716a" stop-opacity=".45"/><stop offset="1" stop-color="#f0716a" stop-opacity="0"/></linearGradient>
+            </defs>
+            <rect width="600" height="400" fill="url(#rg1)"/>
+            <g stroke="rgba(255,255,255,.06)"><path d="M0 100H600M0 200H600M0 300H600M150 0V400M300 0V400M450 0V400"/></g>
+            <!-- capex bars 2023→2026 -->
+            <g font-family="JetBrains Mono,monospace" font-size="12" fill="rgba(255,255,255,.55)">
+              <rect x="60"  y="232" width="56" height="38"  rx="3" fill="rgba(233,179,90,.55)"/><text x="66" y="290">2023</text>
+              <rect x="140" y="206" width="56" height="64"  rx="3" fill="rgba(233,179,90,.7)"/><text x="146" y="290">2024</text>
+              <rect x="220" y="158" width="56" height="112" rx="3" fill="rgba(233,179,90,.85)"/><text x="226" y="290">2025</text>
+              <rect x="300" y="88"  width="56" height="182" rx="3" fill="#e9b35a"/><text x="306" y="290">2026</text>
+              <text x="296" y="78" fill="#fff" font-size="15" font-weight="600">×4.8</text>
+            </g>
+            <path d="M40 200 L120 188 L200 196 L280 150 L340 160 L400 108 L450 128 L500 70 L560 92 L560 270 L40 270Z" fill="url(#rg2)"/>
+            <path d="M40 200 L120 188 L200 196 L280 150 L340 160 L400 108 L450 128 L500 70 L560 92" fill="none" stroke="#f0716a" stroke-width="2.6"/>
+            <g transform="translate(500 70)"><circle r="16" fill="rgba(240,113,106,.18)"/><circle r="5" fill="#f0716a"/></g>
+            <!-- 2027 scenario strip -->
+            <g transform="translate(40 318)" font-family="Noto Sans TC,sans-serif" font-size="12">
+              <text y="-10" fill="rgba(255,255,255,.6)" font-family="JetBrains Mono,monospace" letter-spacing="2">2027 SCENARIOS</text>
+              <rect width="203" height="22" fill="#47d1bd"/><rect x="203" width="73" height="22" fill="#7aa2ff"/><rect x="276" width="130" height="22" fill="#e9b35a"/><rect x="406" width="83" height="22" fill="#f0716a" opacity=".8"/><rect x="489" width="31" height="22" fill="#f0716a"/>
+              <g fill="#0b0f17" font-weight="700"><text x="8" y="15">消化期 39%</text><text x="209" y="15">延續 14%</text><text x="282" y="15">科技熊市 25%</text><text x="412" y="15">債券 16%</text></g>
+              <text x="520" y="40" text-anchor="end" fill="#f0716a" font-weight="700">類 2008 · 6%</text>
+            </g>
+          </svg>

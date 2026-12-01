@@ -1,0 +1,28 @@
+<svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+          <defs>
+            <radialGradient id="cg1" cx="80%" cy="10%" r="80%"><stop offset="0" stop-color="#4a1820"/><stop offset="1" stop-color="#120a0c"/></radialGradient>
+            <linearGradient id="cg2" x1="0" x2="1"><stop offset="0" stop-color="#e9b35a"/><stop offset="1" stop-color="#f0716a"/></linearGradient>
+          </defs>
+          <rect width="600" height="400" fill="url(#cg1)"/>
+          <g stroke="rgba(255,255,255,.06)"><path d="M0 100H600M0 200H600M0 300H600M150 0V400M300 0V400M450 0V400"/></g>
+          <text x="40" y="44" fill="rgba(255,255,255,.6)" font-family="JetBrains Mono,monospace" font-size="12" letter-spacing="2">Q3 2026 · EBIT vs INTEREST</text>
+          <g font-family="Noto Sans TC,sans-serif" font-size="13" fill="rgba(255,255,255,.75)">
+            <g stroke="rgba(255,255,255,.12)" stroke-dasharray="2 4"><path d="M150 70V250M246 70V250M342 70V250M438 70V250M534 70V250"/></g>
+            <text x="40" y="118">營業利益</text>
+            <rect x="150" y="102" width="98" height="22" rx="3" fill="#e9b35a"/>
+            <text x="256" y="119" font-family="JetBrains Mono,monospace" fill="#fff">$207M</text>
+            <text x="40" y="168" fill="#f0716a" font-weight="700">利息淨額</text>
+            <rect x="150" y="152" width="400" height="22" rx="3" fill="#f0716a"/>
+            <text x="560" y="169" font-family="JetBrains Mono,monospace" fill="#f0716a" font-weight="600" text-anchor="end">$846M</text>
+            <text x="40" y="218">覆蓋倍數</text>
+            <rect x="150" y="202" width="96" height="22" rx="3" fill="url(#cg2)"/>
+            <text x="256" y="219" font-family="JetBrains Mono,monospace" fill="#f0716a" font-weight="700">0.24x</text>
+          </g>
+          <g font-family="JetBrains Mono,monospace" font-size="12" fill="rgba(255,255,255,.7)">
+            <text x="40" y="292">DEBT  $47.5B</text>
+            <text x="230" y="292">NEW LOAN  $4.3B @ 7.23%</text>
+            <text x="40" y="322" fill="#f0716a" font-weight="700">CDS  1,314bp</text>
+            <text x="230" y="322">FCF  −$7.5B</text>
+          </g>
+          <text x="40" y="368" fill="rgba(255,255,255,.5)" font-family="Noto Sans TC,sans-serif" font-size="12">營業利益只夠支付當季利息的 24%</text>
+        </svg>

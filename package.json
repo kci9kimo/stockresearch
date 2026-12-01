@@ -1,0 +1,8 @@
+{
+  "name": "stockresearch",
+  "private": true,
+  "description": "投資研究室：靜態研究報告網站",
+  "scripts": {
+    "build": "node build.js"
+  }
+}
