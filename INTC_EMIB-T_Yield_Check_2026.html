@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intel EMIB-T 良率「接近 0%」說法查證</title>
+<meta name="description" content="查證 X 帳號 @Sam67024298780 一再宣稱的「EMIB-T 零良率」。結論：載板良率確實很差、還不能量產，但公開證據都落在 20–60%，沒有任何可查來源支持「接近 0%」。資料截至 2026-12-01（台北時間）。">
+<meta property="og:title" content="Intel EMIB-T 良率「接近 0%」說法查證">
+<meta property="og:description" content="查證 X 帳號 @Sam67024298780 一再宣稱的「EMIB-T 零良率」。結論：載板良率確實很差、還不能量產，但公開證據都落在 20–60%，沒有任何可查來源支持「接近 0%」。資料截至 2026-12-01（台北時間）。">
+<meta name="theme-color" content="#141413">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0f17'/%3E%3Cpath d='M12 44 L24 32 L33 38 L52 18' stroke='%23e9b35a' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='52' cy='18' r='5' fill='%2347d1bd'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800&family=Noto+Serif+TC:wght@600;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --surface: #ffffff;
+    --surface-2: #f6f6f4;
+    --surface-3: #ecebe7;
+    --border: #dcdbd6;
+    --text: #141413;
+    --text-2: #4a4945;
+    --text-3: #77766f;
+    --blue: #2a78d6;
+    --blue-soft: #b7d3f6;
+    --orange: #eb6834;
+    --red: #d03b3a;
+    --red-soft: #f6c9c8;
+    --green: #1f8a4c;
+    --amber-bg: #fff4dc;
+    --amber-border: #e9b949;
+    --danger-bg: #fdecea;
+    --danger-border: #e3a3a1;
+    --focus: #2a78d6;
+    --radius: 10px;
+    --font: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", "Heiti TC", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --serif: "Noto Serif TC", "Songti TC", serif;
+    --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--surface);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 17px;
+    line-height: 1.75;
+    -webkit-text-size-adjust: 100%;
+  }
+  a { color: var(--blue); text-underline-offset: 2px; }
+  a:hover { text-decoration-thickness: 2px; }
+  .layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); max-width: 1180px; margin: 0 auto; }
+  nav.toc {
+    position: sticky; top: 0; align-self: start; height: 100vh; overflow-y: auto;
+    padding: 28px 16px 28px 20px; border-right: 1px solid var(--border); font-size: 14px;
+  }
+  nav.toc .toc-home { display: inline-block; margin-bottom: 18px; color: var(--text-2); text-decoration: none; font-weight: 700; }
+  nav.toc .toc-home:hover { color: var(--text); }
+  nav.toc .toc-title { font-weight: 700; margin-bottom: 10px; color: var(--text-2); }
+  nav.toc ol { list-style: none; margin: 0; padding: 0; counter-reset: ch; }
+  nav.toc li { margin: 2px 0; }
+  nav.toc a { display: block; padding: 5px 8px; border-radius: 6px; color: var(--text-2); text-decoration: none; line-height: 1.45; }
+  nav.toc a:hover, nav.toc a.active { background: var(--surface-2); color: var(--text); }
+  main { padding: 32px 40px 80px; min-width: 0; }
+  .mobile-nav { display: none; }
+  header.hero { border-bottom: 1px solid var(--border); padding-bottom: 24px; margin-bottom: 8px; }
+  .eyebrow { font-size: 13px; color: var(--text-3); letter-spacing: .04em; }
+  h1 { font-family: var(--serif); font-size: 34px; line-height: 1.3; margin: 6px 0 12px; letter-spacing: -.01em; font-weight: 900; }
+  h2 { font-size: 26px; line-height: 1.35; margin: 0 0 6px; }
+  h3 { font-size: 19px; line-height: 1.45; margin: 28px 0 8px; }
+  .lede { font-size: 18px; color: var(--text-2); max-width: 46em; }
+  section.chapter { padding-top: 48px; scroll-margin-top: 16px; }
+  .ch-num { font-size: 13px; color: var(--blue); font-weight: 700; letter-spacing: .06em; font-family: var(--mono); }
+  .ch-intro { color: var(--text-2); max-width: 46em; margin: 4px 0 20px; }
+  p { margin: 0 0 12px; max-width: 46em; }
+  .muted { color: var(--text-3); }
+  .small { font-size: 14px; }
+  .tag { display: inline-block; font-size: 12px; line-height: 1; padding: 4px 7px; border-radius: 999px; vertical-align: 2px; margin-right: 4px; font-weight: 600; white-space: nowrap; }
+  .tag.fact { background: #e3efff; color: #184f95; }
+  .tag.infer { background: #fdebdc; color: #8f3a12; }
+  .tag.forecast { background: #ece8fb; color: #3d2f99; }
+  .legend-tags { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 14px; color: var(--text-2); margin-top: 14px; }
+  .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 20px 0 8px; }
+  .kpi { background: var(--surface-2); border-radius: var(--radius); padding: 16px 18px; }
+  .kpi .q { font-size: 14px; color: var(--text-2); font-weight: 600; }
+  .kpi .n { font-family: var(--mono); font-size: 28px; font-weight: 800; line-height: 1.2; margin: 6px 0 4px; letter-spacing: -.02em; }
+  .kpi .n.warn { color: var(--red); }
+  .kpi .n.ok { color: var(--green); }
+  .kpi .d { font-size: 13.5px; color: var(--text-2); line-height: 1.6; }
+  .table-wrap { overflow-x: auto; margin: 10px 0 16px; -webkit-overflow-scrolling: touch; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; line-height: 1.55; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { background: var(--surface-2); font-weight: 700; font-size: 14px; color: var(--text-2); white-space: nowrap; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; font-family: var(--mono); font-size: 13.5px; }
+  .warn { color: var(--red); font-weight: 700; }
+  .lvl { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 13px; font-weight: 700; white-space: nowrap; }
+  .lvl.xh { background: #8a1f1e; color: #fff; }
+  .lvl.h { background: var(--red-soft); color: #8a1f1e; }
+  .lvl.mh { background: #fde3c9; color: #8f3a12; }
+  .lvl.m { background: #fff4dc; color: #6b4a00; }
+  .lvl.l { background: #e3efff; color: #184f95; }
+  .lvl.ok { background: #dceee3; color: #146c3a; }
+  .note { background: var(--amber-bg); border: 1px solid var(--amber-border); border-radius: var(--radius); padding: 12px 16px; font-size: 15px; margin: 14px 0; max-width: 52em; }
+  .note strong { color: #6b4a00; }
+  .note.danger { background: var(--danger-bg); border-color: var(--danger-border); }
+  .note.danger strong { color: #8a1f1e; }
+  .note.info { background: #e3efff; border-color: var(--blue-soft); }
+  .note.info strong { color: #184f95; }
+  .compare-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 14px 0; }
+  .card { border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; background: var(--surface); }
+  .card h4 { margin: 0 0 6px; font-size: 16px; }
+  .card ul { margin: 0; padding-left: 1.2em; font-size: 15px; }
+  .card li { margin: 3px 0; }
+  .formula { font-family: var(--mono); font-size: 14px; background: var(--surface-2); padding: 10px 14px; border-radius: 8px; display: block; margin: 8px 0 14px; max-width: 52em; overflow-x: auto; }
+  blockquote.quote { margin: 18px 0; padding: 12px 18px; border-left: 3px solid var(--orange); color: var(--text-2); max-width: 46em; }
+  blockquote.quote p { margin: 0 0 6px; font-size: 17px; }
+  blockquote.quote cite { font-size: 13px; color: var(--text-3); font-style: normal; }
+  .sources { list-style: none; margin: 0; padding: 0; max-width: 52em; }
+  .sources li { padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 15px; }
+  .sources .site { color: var(--text-3); font-size: 13px; margin-left: 8px; }
+  figure.fig { margin: 22px 0 30px; padding: 20px 22px 16px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+  .fig-title { font-size: 18px; font-weight: 700; margin: 0 0 2px; line-height: 1.45; }
+  .fig-take { font-size: 15.5px; color: var(--text); margin: 4px 0 12px; padding-left: 10px; border-left: 3px solid var(--orange); }
+  .fig-source { font-size: 12.5px; color: var(--text-3); margin-top: 8px; line-height: 1.6; border-top: 1px solid var(--surface-3); padding-top: 8px; }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 10px; }
+  .filter-btn {
+    font: inherit; font-size: 14px; font-weight: 600;
+    padding: 6px 12px; border-radius: 999px;
+    border: 1px solid var(--border); background: var(--surface);
+    color: var(--text-2); cursor: pointer;
+  }
+  .filter-btn:hover { background: var(--surface-2); color: var(--text); }
+  .filter-btn[aria-pressed="true"] {
+    background: var(--text); color: var(--surface); border-color: var(--text);
+  }
+  .filter-meta { font-size: 14px; color: var(--text-3); margin: 0 0 8px; }
+  .bars { display: grid; gap: 12px; margin: 8px 0 4px; }
+  .bar-row { display: grid; grid-template-columns: minmax(140px, 230px) minmax(0, 1fr) 96px; gap: 10px; align-items: center; font-size: 14px; }
+  .bar-label { color: var(--text-2); line-height: 1.35; }
+  .bar-track { height: 14px; background: var(--surface-3); border-radius: 999px; overflow: hidden; }
+  .bar-fill { height: 100%; background: var(--blue); border-radius: 999px; }
+  .bar-val { font-family: var(--mono); font-size: 13px; font-weight: 600; white-space: nowrap; }
+  .prop-list { display: grid; gap: 12px; margin: 14px 0; max-width: 52em; }
+  @media (max-width: 900px) {
+    .layout { display: block; }
+    nav.toc { display: none; }
+    .mobile-nav { display: block; position: sticky; top: 0; z-index: 20; background: var(--surface); border-bottom: 1px solid var(--border); padding: 8px 16px; }
+    .mobile-nav .row { display: flex; gap: 10px; align-items: center; }
+    .mobile-nav a { white-space: nowrap; font-size: 14px; font-weight: 700; color: var(--text); text-decoration: none; }
+    .mobile-nav select { width: 100%; font: inherit; font-size: 15px; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text); }
+    main { padding: 20px 16px 60px; }
+    h1 { font-size: 27px; }
+    h2 { font-size: 22px; }
+    .kpis { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .compare-2 { grid-template-columns: minmax(0, 1fr); }
+    .bar-row { grid-template-columns: minmax(0, 1fr) auto; }
+    .bar-label { grid-column: 1 / -1; }
+  }
+  @media print {
+    nav.toc, .mobile-nav, .no-print { display: none !important; }
+    .layout { display: block; }
+    main { padding: 0; }
+    body { font-size: 11.5pt; }
+    a { color: inherit; text-decoration: none; }
+  }
+</style>
+</head>
+<body>
+<nav class="mobile-nav no-print" aria-label="手機目錄">
+  <div class="row">
+    <a href="index.html">← 投資研究室</a>
+    <select id="mobile-jump" aria-label="跳到章節"></select>
+  </div>
+</nav>
+<div class="layout">
+<nav class="toc" aria-label="章節導覽">
+  <a class="toc-home" href="index.html">← 投資研究室</a>
+  <div class="toc-title">目錄</div>
+  <ol id="toc-list"></ol>
+</nav>
+<main>
+<header class="hero">
+  <div class="eyebrow">研究基準日：2026-12-01（台北時間）・繁體中文研究報告</div>
+  <h1>Intel EMIB-T 良率「接近 0%」說法查證</h1>
+  <p class="lede">查證 X 帳號 @Sam67024298780 一再宣稱的「EMIB-T 零良率」。結論：載板良率確實很差、還不能量產，但公開證據都落在 20–60%，沒有任何可查來源支持「接近 0%」。資料截至 2026-12-01（台北時間）。</p>
+  <div class="legend-tags" aria-label="內容標示說明">
+    <span><span class="tag fact">事實</span>已公布的法說、報導或可查來源</span>
+    <span><span class="tag infer">推論</span>研究者根據證據的分析與判斷</span>
+    <span><span class="tag forecast">預測</span>機構或研究者對未來的估計</span>
+  </div>
+</header>
+
+<section class="chapter" id="ch-1">
+  <div class="ch-num">01</div>
+  <h2>結論</h2>
+  <div class="note">
+    <strong>判斷：「EMIB-T 良率接近 0%」幾乎可以確定不成立；但「EMIB-T 還沒到可量產的良率」是真的。</strong>
+    載板（矽橋埋進 ABF 載板）的良率，各家報數落在 20–60%，業界平均大約 35–45%，最弱的欣興 20–30%，揖斐電接近 50%。好載板上的組裝良率報 90–98%。零良率這個說法，唯一的源頭是一個沒有引用任何數據的匿名帳號，他過去對聯發科的兩次具體預測也都落空。真正的風險不是零良率，而是良率爬升太慢，讓 Google 把部分 TPU v9 封裝移回台積電。
+  </div>
+  <div class="kpis">
+    <div class="kpi"><div class="q">業界載板良率</div><div class="n">35–45%</div><div class="d">3Q26 至 9 月，多家來源</div></div>
+    <div class="kpi"><div class="q">最差公開報數</div><div class="n">20–30%</div><div class="d">欣興，KeyBanc 10/15</div></div>
+    <div class="kpi"><div class="q">組裝良率</div><div class="n ok">90–98%</div><div class="d">好載板上貼晶片</div></div>
+    <div class="kpi"><div class="q">「接近 0%」可能性</div><div class="n ok">&lt;5%</div><div class="d">就業界平均載板良率而言</div></div>
+  </div>
+  <p>我認為「接近 0%」最有機會成立的地方，是 2026 年某段時間、某家供應商的早期大尺寸工程批。這類事在新製程很常見，但公開資料裡找不到任何直接證據。<span class="tag infer">推論</span></p>
+</section>
+
+<section class="chapter" id="ch-2">
+  <div class="ch-num">02</div>
+  <h2>各口徑「接近 0%」的可能性</h2>
+  <p class="ch-intro">機率是我依現有公開證據做的主觀判斷，不是任何機構的數字。<span class="tag infer">推論</span></p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>良率口徑</th>
+          <th>目前最可信的數字</th>
+          <th>「接近 0%」的可能性</th>
+          <th>理由</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>載板良率（業界平均）</td>
+          <td>約 35–45%（3Q26 至 9 月）</td>
+          <td><span class="lvl ok">低於 5%</span></td>
+          <td>TrendForce、KeyBanc、廣發、專家會議、經濟日報、摩根大通各自報數，都在 20–60%</td>
+        </tr>
+        <tr>
+          <td>載板良率（單一供應商，例如欣興）</td>
+          <td>20–30%（KeyBanc 10/15）</td>
+          <td><span class="lvl ok">約 10%</span></td>
+          <td>最差的報數仍有兩到三成；揖斐電社長也只說「相當有挑戰」</td>
+        </tr>
+        <tr>
+          <td>早期大尺寸工程批或測試載具</td>
+          <td>無公開數字</td>
+          <td><span class="lvl m">約 30%</span></td>
+          <td>新製程初期常見；10 座矽橋各 70% 良率，整片只剩約 3%（示意）</td>
+        </tr>
+        <tr>
+          <td>組裝良率（好載板上貼晶片）</td>
+          <td>90–98%（UBS 7/27、KeyBanc 8 月）</td>
+          <td><span class="lvl ok">低於 5%</span></td>
+          <td>載板先篩過才貼晶片；專家會議的 40.5% 口徑不明</td>
+        </tr>
+        <tr>
+          <td>TPU v9 HumuFish 完整產品</td>
+          <td>還無法量測</td>
+          <td>無法判斷</td>
+          <td>Google 的 Core A 預計 2027 年 1 月才完成設計定案，完整產品封裝目前還不存在</td>
+        </tr>
+        <tr>
+          <td>達到可量產門檻（約 90%）</td>
+          <td>還沒有</td>
+          <td><span class="lvl h">幾乎確定未達</span></td>
+          <td>載板目標是 2027 年量產時 50%；與 CoWoS 約 98% 差距大</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="chapter" id="ch-3">
+  <div class="ch-num">03</div>
+  <h2>目前報出的載板良率</h2>
+  <p class="ch-intro">取各來源報數的區間中點；揖斐電（摩根大通）以「接近 50%」記為 48。<span class="tag fact">事實</span></p>
+  <figure class="fig">
+    <div class="fig-title">載板良率公開報數</div>
+    <p class="fig-take">沒有任何一個報數接近 0%。差異主要來自供應商不同（日系較好）、時間點不同，以及 EMIB 和 EMIB-T 有時被混在一起講。</p>
+    <div class="bars" aria-label="載板良率報數長條圖">
+      <div class="bar-row"><div class="bar-label">揖斐電（KeyBanc 10/15）</div><div class="bar-track"><div class="bar-fill" style="width:55%"></div></div><div class="bar-val">50–60%</div></div>
+      <div class="bar-row"><div class="bar-label">揖斐電（摩根大通 11/28）</div><div class="bar-track"><div class="bar-fill" style="width:48%"></div></div><div class="bar-val">接近 50%</div></div>
+      <div class="bar-row"><div class="bar-label">業界（廣發 10/12）</div><div class="bar-track"><div class="bar-fill" style="width:47.5%"></div></div><div class="bar-val">45–50%</div></div>
+      <div class="bar-row"><div class="bar-label">業界 9 月（TrendForce 9/23）</div><div class="bar-track"><div class="bar-fill" style="width:45%"></div></div><div class="bar-val">約 45%</div></div>
+      <div class="bar-row"><div class="bar-label">業界 3Q26（TrendForce 10/22）</div><div class="bar-track"><div class="bar-fill" style="width:35%"></div></div><div class="bar-val">約 35%</div></div>
+      <div class="bar-row"><div class="bar-label">混合（KeyBanc 10/26）</div><div class="bar-track"><div class="bar-fill" style="width:35%"></div></div><div class="bar-val">30–40%</div></div>
+      <div class="bar-row"><div class="bar-label">矽橋埋入（經濟日報 11/1）</div><div class="bar-track"><div class="bar-fill" style="width:27.5%"></div></div><div class="bar-val">25–30%</div></div>
+      <div class="bar-row"><div class="bar-label">欣興（KeyBanc 10/15）</div><div class="bar-track"><div class="bar-fill" style="width:25%"></div></div><div class="bar-val">20–30%</div></div>
+    </div>
+    <div class="fig-source">長條長度依區間中點繪製，橫軸以 100% 為滿刻度。來源見第 10 章。</div>
+  </figure>
+  <p>沒有任何一個報數接近 0%。各家數字差異主要來自供應商不同（日系較好）、時間點不同，以及 EMIB 和 EMIB-T 有時被混在一起講。</p>
+</section>
+
+<section class="chapter" id="ch-4">
+  <div class="ch-num">04</div>
+  <h2>說法時間軸</h2>
+  <p class="ch-intro">可用下方按鈕篩選類別。可信度：公司在法說會上的原話最高，但公司有立場；券商通路調查次之；匿名帳號、找不到原文的轉述最低。</p>
+  <div class="filters no-print" role="group" aria-label="時間軸篩選">
+    <button type="button" class="filter-btn" data-cat="all" aria-pressed="true">全部</button>
+    <button type="button" class="filter-btn" data-cat="zero" aria-pressed="false">零良率說法</button>
+    <button type="button" class="filter-btn" data-cat="substrate" aria-pressed="false">載板良率</button>
+    <button type="button" class="filter-btn" data-cat="assembly" aria-pressed="false">組裝／測試</button>
+    <button type="button" class="filter-btn" data-cat="company" aria-pressed="false">公司原話</button>
+    <button type="button" class="filter-btn" data-cat="market" aria-pressed="false">媒體與賣方</button>
+  </div>
+  <p class="filter-meta" id="filter-meta">顯示 27 筆</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>日期</th>
+          <th>來源</th>
+          <th>說法或數字</th>
+          <th>口徑</th>
+          <th>可信度</th>
+          <th>連結</th>
+        </tr>
+      </thead>
+      <tbody id="claims-body">
+        <tr data-cat="zero"><td>2026-03-25</td><td>@Sam67024298780</td><td>聯發科有良率問題，2026 年 10 億美元 ASIC 目標遙遠</td><td>未定義</td><td><span class="lvl h">低：事後被打臉</span></td><td><a href="https://x.com/Sam67024298780/status/2036811303608529262" target="_blank" rel="noopener">查看</a></td></tr>
+        <tr data-cat="substrate"><td>2026-07-27</td><td>瑞銀（@888semi 轉述）</td><td>日系龍頭 EMIB-T 載板良率接近 50%，封裝良率 90%</td><td>載板＋組裝</td><td>中：二手轉述</td><td><a href="https://x.com/888semi/status/2104174161820360771" target="_blank" rel="noopener">查看</a></td></tr>
+        <tr data-cat="company"><td>2026-07-30</td><td>欣興法說（DIGITIMES）</td><td>三家載板廠 2027 年量產，首階段良率目標 50%</td><td>載板目標</td><td><span class="lvl ok">高：公司說法</span></td><td><a href="https://www.digitimes.com.tw/tech/dt/n/shwnws.asp?id=0000763376_BVN4H9ZY62DCRZ7OE27Y2" target="_blank" rel="noopener">查看</a></td></tr>
+        <tr data-cat="assembly"><td>2026-08</td><td>KeyBanc（Joho no Todai 轉述）</td><td>EMIB-T 封裝良率 98%（三個月前約 90%）</td><td>組裝</td><td>中：券商通路調查</td><td><a href="https://joho-todai.com/en/intel-emib-t-packaging-yield-competes-cowos/" target="_blank" rel="noopener">查看</a></td></tr>
+        <tr data-cat="substrate"><td>2026-09-23</td><td>TrendForce（引天下）</td><td>載板良率 2Q26 約 30%，升到約 45%；目標 4Q26 50%、1Q27 60%</td><td>載板</td><td>中：業界消息</td><td><a href="https://www.trendforce.com/news/2026/09/23/breaking-intel-emib-substrate-yields-reportedly-hit-45-suppliers-eye-60-by-1q27/" target="_blank" rel="noopener">查看</a></td></tr>
+        <tr data-cat="zero"><td>2026-10-02</td><td>@Sam67024298780</td><td>「V9: ZERO yield on EMIB-T」</td><td>未定義</td><td><span class="lvl h">低：無來源</span></td><td><a href="https://x.com/Sam67024298780/status/2105970918619038197" target="_blank" rel="noopener">查看</a></td></tr>
+        <tr data-cat="substrate"><td>2026-10-12</td><td>廣發 蒲得宇（Yahoo 股市）</td><td>載板良率 45–50%，供應鏈或已找到根因</td><td>載板</td><td>中：券商調研</td><td><a href="https://tw.stock.yahoo.com/news/%E8%81%AF%E7%99%BC%E7%A7%91%E7%9F%AD%E6%9C%9F%E9%80%86%E9%A2%A8%E8%82%A1%E5%83%B9%E6%9C%89%E5%A3%93-%E5%A4%96%E8%B3%87-google-tpu-v9%E5%BB%B6-024449048.html" target="_blank" rel="noopener">查看</a></td></tr>
+        <tr data-cat="substrate"><td>2026-10-15</td><td>KeyBanc（SemiMedia）</td><td>揖斐電 50–60%，欣興 20–30%，可能拖累 HumuFish</td><td>載板（分廠）</td><td>中：券商通路調查</td><td><a href="https://www.semimedia.cc/intel-foundry-reportedly-wins-six-major-customers-keybanc-says/" target="_blank" rel="noopener">查看</a></td></tr>
+        <tr data-cat="company"><td>2026-10-15</td><td>台積電法說 魏哲家（鏡報）</td><td>首要任務是確保客戶產品上市，「我想這個暗示已經很足夠了」</td><td>間接，無數字</td><td><span class="lvl ok">高：原話</span></td><td><a href="https://www.mirrordaily.news/story/91784" target="_blank" rel="noopener">查看</a></td></tr>
+        <tr data-cat="market"><td>2026-10-19</td><td>DIGITIMES Insight</td><td>Intel EMIB-T faces yield challenge（無數字）</td><td>未定義</td><td>中</td><td><a href="https://www.digitimes.com/news/a20261019PD235/microsoft-tsmc-2nm-intel-digitimes.html" target="_blank" rel="noopener">查看</a></td></tr>
+        <tr data-cat="substrate"><td>2026-10-22</td><td>TrendForce（引天下）</td><td>3Q26 載板良率約 35%，年底目標 50%；HumuFish 仍 100% 用 EMIB-T</td><td>載板</td><td>中：業界消息</td><td><a href="https://www.trendforce.com/news/2026/10/22/breaking-google-reportedly-sticks-with-intel-emib-t-despite-35-substrate-yields-as-humufish-schedule-tightens/" target="_blank" rel="noopener">查看</a></td></tr>
+        <tr data-cat="substrate"><td>2026-10-26</td><td>KeyBanc（Investing.com）</td><td>混合載板良率 30–40%，目標 50%；HumuFish 延到 2Q28</td><td>載板</td><td>中</td><td><a href="https://www.investing.com/news/stock-market-news/keybanc-maintains-overweight-rating-on-intel-with-155-target-93CH-4971796" target="_blank" rel="noopener">查看</a></td></tr>
+        <tr data-cat="company"><td>2026-10-29</td><td>Intel Q3 法說 陳立武</td><td>EMIB-T 三個重點：載板產能、良率（大幅改善中）、週期時間；未給數字</td><td>未披露</td><td><span class="lvl ok">高：公司，但有立場</span></td><td><a href="https://www.fool.com/earnings/call-transcripts/2026/10/30/intel-intc-q3-2026-earnings-call-transcript/" target="_blank" rel="noopener">查看</a></td></tr>
+        <tr data-cat="company"><td>2026-10-30</td><td>聯發科法說 蔡力行</td><td>已明確找出兩三個關鍵問題，導入後良率會很快上升</td><td>未披露</td><td><span class="lvl ok">高：公司，但有立場</span></td><td><a href="https://www.mediatek.com/hubfs/MediaTek-Assets/Pdfs/Quarterly%20Earnings%20Release/2026/Quarterly%20Earnings%20Release-2026Q3/Transcript.pdf" target="_blank" rel="noopener">查看</a></td></tr>
+        <tr data-cat="company"><td>2026-10-30</td><td>揖斐電法說 河島浩二</td><td>不揭露數字，良率「相當有挑戰」；聽說對手超過 50% 但存疑；量產時程照計畫</td><td>載板</td><td><span class="lvl m">高：供應商本人</span></td><td><a href="https://stockanalysis.com/quote/tyo/4062/transcripts/724100-q2-2027/" target="_blank" rel="noopener">查看</a></td></tr>
+        <tr data-cat="zero"><td>2026-10-30</td><td>@Sam67024298780</td><td>「EMIB-T is now ZERO yield」（約 8 萬次瀏覽）</td><td>未定義</td><td><span class="lvl h">低：無來源</span></td><td><a href="https://x.com/Sam67024298780/status/2116051595368546488" target="_blank" rel="noopener">查看</a></td></tr>
+        <tr data-cat="substrate"><td>2026-11-01</td><td>經濟日報（引大型法人）</td><td>EMIB 整體 60–65%；矽橋埋入 ABF 25–30%；CoWoS 約 98%</td><td>整體＋載板</td><td>中：未具名法人</td><td><a href="https://money.udn.com/money/story/5607/9849807" target="_blank" rel="noopener">查看</a></td></tr>
+        <tr data-cat="assembly"><td>2026-11-03</td><td>專家電話會議（WK Substack）</td><td>載板 30%→45%（9 月）；整體組裝良率約 40.5%</td><td>口徑不明</td><td>低至中：單一專家</td><td><a href="https://wukong123.substack.com/p/intel-expert-call-emib-capex-yield" target="_blank" rel="noopener">查看</a></td></tr>
+        <tr data-cat="market"><td>2026-11-03</td><td>廣發（旺得富）</td><td>降為持有，2028 EPS 375→258 元；理由是 Core A 設計延誤，「即使 EMIB 載板良率符合預期」</td><td>非良率</td><td>中</td><td><a href="https://wantrich.chinatimes.com/news/20261103900141-420101" target="_blank" rel="noopener">查看</a></td></tr>
+        <tr data-cat="market"><td>2026-11-06</td><td>天下 Tech Taiwan</td><td>聯發科延攬前 Intel 封裝 EVP Navid Shahriari 主管良率與封裝</td><td>間接</td><td><span class="lvl ok">高：公司公告</span></td><td><a href="https://english.cw.com.tw/article/article.action?id=5112" target="_blank" rel="noopener">查看</a></td></tr>
+        <tr data-cat="market"><td>2026-11-20</td><td>MoneyDJ</td><td>Google 實測 EMIB-T 封裝良率未達預期，傳重新找台積電</td><td>產品驗證</td><td><span class="lvl m">中：供應鏈傳聞</span></td><td><a href="https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=04b30cff-be94-4191-a2a1-f28389d7cf68" target="_blank" rel="noopener">查看</a></td></tr>
+        <tr data-cat="market"><td>2026-11-22</td><td>大摩（經濟日報）</td><td>聯發科對良率與產出進度有信心；維持優於大盤、目標價 6,188 元</td><td>非數字</td><td>中</td><td><a href="https://money.udn.com/money/story/5607/9895114" target="_blank" rel="noopener">查看</a></td></tr>
+        <tr data-cat="market"><td>2026-11-25</td><td>ChosunBiz</td><td>Google 驗證良率未達期待；3Q 載板約 35%</td><td>產品驗證＋載板</td><td>中：多為轉述</td><td><a href="https://biz.chosun.com/jp/jp-it/2026/11/25/6SUYH4RFMJBTVKS7IGJDUMECGY/" target="_blank" rel="noopener">查看</a></td></tr>
+        <tr data-cat="assembly"><td>2026-11-26</td><td>美系外資（工商時報）</td><td>聯發科已完成多次測試晶片驗證並達內部階段目標，距量產約需一年</td><td>測試晶片</td><td>中</td><td><a href="https://www.ctee.com.tw/news/20261126700917-430201" target="_blank" rel="noopener">查看</a></td></tr>
+        <tr data-cat="substrate"><td>2026-11-28</td><td>摩根大通（@D_K_Rajasekar 轉述）</td><td>揖斐電客戶目標良率 50%，接近但尚未達到；2027 年中量產</td><td>載板</td><td>中：原文未見</td><td><a href="https://x.com/D_K_Rajasekar/status/2126704350026432802" target="_blank" rel="noopener">查看</a></td></tr>
+        <tr data-cat="market"><td>2026-11-30</td><td>野村（報告封面）</td><td>「Prudent on EMIB-T execution but still one of our top Buys」，計入 2028 執行風險</td><td>非數字</td><td>中：只見封面</td><td><a href="https://x.com/Sam67024298780/status/2127566329842455003" target="_blank" rel="noopener">查看</a></td></tr>
+        <tr data-cat="zero"><td>2026-12-01</td><td>@Sam67024298780</td><td>賣方開始因 EMIB-T 實況下修聯發科</td><td>非數字</td><td>低至中：部分屬實</td><td><a href="https://x.com/Sam67024298780/status/2127566329842455003" target="_blank" rel="noopener">查看</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>可信度：公司在法說會上的原話最高，但公司有立場；券商通路調查次之；匿名帳號、找不到原文的轉述最低。</p>
+</section>
+
+<section class="chapter" id="ch-5">
+  <div class="ch-num">05</div>
+  <h2>「良率」到底指哪一段</h2>
+  <div class="prop-list">
+    <div class="card">
+      <h4>1. 載板良率</h4>
+      <p>把含 TSV 的矽橋埋進 ABF 載板空腔、再壓合增層，這一步是瓶頸。報數 20–60%。難點是矽和 ABF 熱膨脹係數差 6–8 倍造成對位偏移，加上矽橋下 NCF 膠膜壓合時產生氣泡（天下、TrendForce 10/22）。</p>
+    </div>
+    <div class="card">
+      <h4>2. 組裝良率</h4>
+      <p>在已篩過的好載板上貼運算晶片和 HBM。報數 90–98%（UBS、KeyBanc）。</p>
+    </div>
+    <div class="card">
+      <h4>3. 整體良率</h4>
+      <p>經濟日報說 EMIB 整體 60–65%；專家會議說「整體組裝」40.5%。兩者都沒講清楚分母，不能直接比。</p>
+    </div>
+    <div class="card">
+      <h4>4. 產品驗證良率</h4>
+      <p>Google 實測「未達預期」（MoneyDJ 11/20），沒有數字。TPU v9 完整晶片還沒完成設計定案，目前測的應是測試載具。</p>
+    </div>
+  </div>
+  <p>關鍵點：載板會先篩選，壞的不會貼上昂貴的晶片和 HBM。所以 35% 的載板良率代表載板成本和產能吃緊，不代表封好的晶片有六成五報廢。把載板良率講成「封裝良率」，是這個議題最常見的混淆。</p>
+  <p>但良率會相乘。如果一片大封裝要埋 10 座矽橋，每座 90% 良率，整片載板只剩 0.9<sup>10</sup> ≈ 35%；每座掉到 70%，整片就只剩約 3%。TPU 級別的大封裝在早期確實可能出現個位數良率。這是「接近 0%」最強的版本，但仍是推論，不是證據（矽橋數量為示意）。<span class="tag infer">推論</span></p>
+</section>
+
+<section class="chapter" id="ch-6">
+  <div class="ch-num">06</div>
+  <h2>零良率說法的源頭</h2>
+  <p>追溯 X 上的貼文，「EMIB-T 零良率」幾乎全部出自 @Sam67024298780（顯示名稱 Sami，未認證）。他從 2026 年 10 月初開始重複這句話，每次附的圖都不是良率數據。</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>日期</th>
+          <th>他的說法</th>
+          <th>附圖實際內容</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>10/02</td><td>V9: ZERO yield on EMIB-T</td><td>瑞穗 10/2 報告封面：上調聯發科目標價到 6,000 元</td></tr>
+        <tr><td>10/09</td><td>Mediatek is now running zero yield</td><td>Intel 路線圖與潛在外部客戶表（GFHK）</td></tr>
+        <tr><td>10/19</td><td>Mediatek is experiencing ZERO yield</td><td>DIGITIMES 標題「EMIB-T faces yield challenge」，沒有數字</td></tr>
+        <tr><td>10/30</td><td>EMIB-T is now ZERO yield. Lip-Bu lies</td><td>陳立武 Q3 法說原話：對 EMIB／EMIB-T 進展感到滿意</td></tr>
+        <tr><td>11/01</td><td>This is effectively ZERO yield</td><td>回覆經濟日報 25–30% 的報導</td></tr>
+        <tr><td>11/05</td><td>聯發科如果不是零良率就不需要加碼</td><td>天下：聯發科延攬 Intel 封裝主管</td></tr>
+        <tr><td>11/20</td><td>I repeat: EMIB-T has ZERO yield</td><td>MoneyDJ：Google 驗證良率未達預期</td></tr>
+        <tr><td>12/01</td><td>賣方開始下修聯發科</td><td>野村報告封面：仍是首選買進</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>他把 25–30% 直接稱為「實質零良率」（11/01），可見他的「零」是修辭，不是量測值。</p>
+  <p>他的紀錄：3/25 說聯發科 2026 年 10 億美元 ASIC 目標遙遠，結果聯發科光是 4Q26 就預估約 25 億美元。9/21 說台積電大砍聯發科產能，大摩 11/22 則說 TPU v8 出貨符合預期。不過他方向上確實早抓到 EMIB-T 的良率問題，以及 Google 評估回頭找台積電的風險。</p>
+  <p>12/01 那則「賣方開始下修」只對了一部分。真正大砍的是廣發（11/3 降評，2028 EPS 從 375 元砍到 258 元），但它明說理由是 Core A 設計延誤，「即使 EMIB 載板良率符合預期」。他附的野村報告封面，標題其實是「對 EMIB-T 執行審慎，但仍是首選買進」。野村有沒有下修數字，公開資料看不到。</p>
+</section>
+
+<section class="chapter" id="ch-7">
+  <div class="ch-num">07</div>
+  <h2>多空證據</h2>
+  <div class="compare-2">
+    <div class="card">
+      <h4>支持「問題很嚴重」</h4>
+      <ul>
+        <li>揖斐電社長 10/30 親口說良率「相當有挑戰」，拒絕揭露數字，也懷疑對手超過 50% 的說法</li>
+        <li>3Q26 載板約 35%，沒達到年底 50% 的目標（TrendForce 10/22）</li>
+        <li>MoneyDJ 11/20、ChosunBiz 11/25：Google 實測未達預期，傳重新找台積電</li>
+        <li>魏哲家 10/15：「我想這個暗示已經很足夠了」，等於表態願意接手</li>
+        <li>聯發科 11/5 挖來 Intel 前封裝主管專門管良率，顯示問題需要高層介入</li>
+        <li>KeyBanc 10/26：HumuFish 可能延到 2Q28；廣發 11/3 大砍 2028 EPS</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>反駁「接近 0%」</h4>
+      <ul>
+        <li>沒有任何可查證的來源報出低於 20% 的數字；最差的欣興也有 20–30%</li>
+        <li>揖斐電：量產時程照計畫，2027 年中量產時能達 50%（摩根大通轉述）</li>
+        <li>組裝良率 90–98%（UBS、KeyBanc），問題集中在載板一段</li>
+        <li>蔡力行 10/30：已找出兩三個關鍵問題，「very high confidence」良率會很快上升</li>
+        <li>聯發科已完成多次測試晶片驗證，達內部階段目標（工商時報 11/26）</li>
+        <li>TrendForce 10/22：供應鏈調查顯示 HumuFish 仍 100% 採用 EMIB-T</li>
+      </ul>
+    </div>
+  </div>
+  <blockquote class="quote">
+    <p>Unfortunately, we are not able to set forth the actual yields. But to be honest, yields are pretty challenging. Our competitor, I have been hearing that they have far higher yields that exceed 50%. But in a sense, I'm skeptical.</p>
+    <cite>揖斐電社長河島浩二，2026-10-30 法說會（英譯）</cite>
+  </blockquote>
+</section>
+
+<section class="chapter" id="ch-8">
+  <div class="ch-num">08</div>
+  <h2>對 INTC 與聯發科（2454）的意義</h2>
+  <p>INTC：EMIB-T 目前是選擇權，不是營收。KeyBanc 估 TPU v9／v10 封裝商機 120–150 億美元，但 Q3 外部代工營收只有 4.11 億美元。若 Google 把 HumuFish 移回 CoWoS，傷的是「Intel 代工有外部大客戶」的敘事和估值，近期財報影響小。11/18 拿下的微軟 Azure 訂單用的是 EMIB，不是 EMIB-T，不能拿來證明 EMIB-T 沒問題。</p>
+  <p>聯發科：2027 年營收主力是 TPU v8，用台積電 CoWoS，跟 EMIB-T 無關；大摩重申 2027 年約 160 億美元。風險集中在 2028 年的 v9 HumuFish，它全押 EMIB-T。若良率爬太慢，可能延期或改用 CoWoS-L。改封裝要重新設計，時程至少再延後，且會和 v10 撞期。蔡力行強調「TSMC is our most important partner」，表示聯發科保留退路。</p>
+  <p>操作上的含意：零良率不是合理的基本情境。比較合理的空方情境是「2028 年 v9 出貨打折」，廣發已經示範這種下修。這些是研究判斷，不是投資建議。<span class="tag infer">推論</span></p>
+</section>
+
+<section class="chapter" id="ch-9">
+  <div class="ch-num">09</div>
+  <h2>接下來要看的數據</h2>
+  <p class="ch-intro">財報日期未公告者為預估。<span class="tag forecast">預測</span></p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>時間</th>
+          <th>事件</th>
+          <th>看什麼</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>2026 年底</td><td>載板良率階段目標</td><td>業界是否達到 4Q26 的 50%；沒到就是空方加分</td></tr>
+        <tr><td>2027 年 1 月中（預估）</td><td>台積電 Q4 法說</td><td>有沒有提到為 Google 下一代 TPU 承接先進封裝</td></tr>
+        <tr><td>2027 年 1 月</td><td>HumuFish Core A 設計定案</td><td>延不延；再延就和 v10 撞期</td></tr>
+        <tr><td>2027 年 1 月下旬（預估）</td><td>Intel Q4 法說</td><td>會不會給 EMIB-T 良率數字，或宣布陳立武說的「未來兩季」外部客戶</td></tr>
+        <tr><td>2027 年 2 月初（預估）</td><td>聯發科 Q4 法說</td><td>第二代 ASIC 量產是否仍為 2028 年第一季；有沒有提封裝雙軌</td></tr>
+        <tr><td>2027 年 1 月底至 2 月（預估）</td><td>揖斐電 Q3 財報</td><td>EMIB-T 量產時程是否改變、對良率措辭是否轉好</td></tr>
+        <tr><td>1Q27</td><td>載板良率 60% 目標</td><td>TrendForce 9/23 報的供應鏈目標</td></tr>
+        <tr><td>2027 年中至下半年</td><td>揖斐電 EMIB-T 量產</td><td>量產時良率是否達 50%</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="chapter" id="ch-10">
+  <div class="ch-num">10</div>
+  <h2>主要來源</h2>
+  <ul class="sources">
+    <li><a href="https://www.mediatek.com/hubfs/MediaTek-Assets/Pdfs/Quarterly%20Earnings%20Release/2026/Quarterly%20Earnings%20Release-2026Q3/Transcript.pdf">聯發科 3Q26 法說逐字稿</a><span class="site">mediatek.com · 2026-10-30</span></li>
+    <li><a href="https://stockanalysis.com/quote/tyo/4062/transcripts/724100-q2-2027/">揖斐電 FY26 上半年法說逐字稿</a><span class="site">stockanalysis.com · 2026-10-30</span></li>
+    <li><a href="https://www.fool.com/earnings/call-transcripts/2026/10/30/intel-intc-q3-2026-earnings-call-transcript/">Intel Q3 2026 法說逐字稿</a><span class="site">fool.com · 2026-10-29</span></li>
+    <li><a href="https://www.trendforce.com/news/2026/10/22/breaking-google-reportedly-sticks-with-intel-emib-t-despite-35-substrate-yields-as-humufish-schedule-tightens/">Google 仍堅持 EMIB-T，載板良率 35%</a><span class="site">TrendForce · 2026-10-22</span></li>
+    <li><a href="https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=04b30cff-be94-4191-a2a1-f28389d7cf68">Intel 甫獲微軟封裝合作，傳 Google 重新回頭找台積</a><span class="site">MoneyDJ · 2026-11-20</span></li>
+    <li><a href="https://money.udn.com/money/story/5607/9849807">美股激烈反應 CSP 與 Intel 財報（EMIB 25–30%）</a><span class="site">經濟日報 · 2026-11-01</span></li>
+    <li><a href="https://www.semimedia.cc/intel-foundry-reportedly-wins-six-major-customers-keybanc-says/">KeyBanc：揖斐電 50–60%、欣興 20–30%</a><span class="site">SemiMedia · 2026-10-16</span></li>
+    <li><a href="https://www.mirrordaily.news/story/91784">魏哲家：這個暗示已經很足夠</a><span class="site">鏡報 · 2026-10-15</span></li>
+    <li><a href="https://wantrich.chinatimes.com/news/20261103900141-420101">廣發降評聯發科</a><span class="site">旺得富 · 2026-11-03</span></li>
+    <li><a href="https://x.com/Sam67024298780/status/2116051595368546488">@Sam67024298780 零良率貼文</a><span class="site">X · 2026-10-30</span></li>
+  </ul>
+  <div class="note info">
+    <strong>免責聲明。</strong>
+    本報告僅整理公開資料並做查證與判斷，不構成投資建議。資料截至 2026-12-01（台北時間）。時間軸共 27 筆公開說法；「接近 0%」的機率為研究者依現有證據的主觀判斷，不是任何機構的數字。野村報告是否下修數字、摩根大通原文，以及專家會議 40.5% 的口徑，公開資料仍無法確認。
+  </div>
+</section>
+</main>
+</div>
+<script>
+(function () {
+  var toc = document.getElementById("toc-list");
+  var jump = document.getElementById("mobile-jump");
+  var chapters = document.querySelectorAll("section.chapter");
+  chapters.forEach(function (ch, i) {
+    var title = ch.querySelector("h2");
+    if (!title) return;
+    var li = document.createElement("li");
+    var a = document.createElement("a");
+    a.href = "#" + ch.id;
+    a.textContent = title.textContent;
+    li.appendChild(a);
+    toc.appendChild(li);
+    var opt = document.createElement("option");
+    opt.value = ch.id;
+    opt.textContent = (i + 1) + ". " + title.textContent;
+    jump.appendChild(opt);
+  });
+  jump.addEventListener("change", function () {
+    var el = document.getElementById(jump.value);
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  if ("IntersectionObserver" in window) {
+    var links = toc.querySelectorAll("a");
+    var map = {};
+    links.forEach(function (a) { map[a.getAttribute("href").slice(1)] = a; });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          links.forEach(function (a) { a.classList.remove("active"); });
+          var hit = map[en.target.id];
+          if (hit) hit.classList.add("active");
+        }
+      });
+    }, { rootMargin: "0px 0px -70% 0px", threshold: 0.1 });
+    chapters.forEach(function (ch) { io.observe(ch); });
+  }
+
+  var buttons = document.querySelectorAll(".filter-btn");
+  var rows = document.querySelectorAll("#claims-body tr");
+  var meta = document.getElementById("filter-meta");
+  function applyFilter(cat) {
+    var n = 0;
+    rows.forEach(function (row) {
+      var show = cat === "all" || row.getAttribute("data-cat") === cat;
+      row.hidden = !show;
+      if (show) n += 1;
+    });
+    meta.textContent = "顯示 " + n + " 筆";
+    buttons.forEach(function (btn) {
+      btn.setAttribute("aria-pressed", btn.getAttribute("data-cat") === cat ? "true" : "false");
+    });
+  }
+  buttons.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      applyFilter(btn.getAttribute("data-cat"));
+    });
+  });
+})();
+</script>
+</body>
+</html>
