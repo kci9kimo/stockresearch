@@ -2,12 +2,12 @@
   "lastUpdated": "2026-12-01",
   "reports": [
     {
-      "title": "EMIB-T 對聯發科（2454）與 Intel（INTC）的意義",
+      "title": "EMIB-T 只剩揖斐電供貨：對聯發科、Intel、欣興與揖斐電的影響",
       "slug": "INTC_MTK_EMIB-T_Impact_2026",
       "path": "INTC_MTK_EMIB-T_Impact_2026.html",
       "date": "2026-12-01",
-      "ticker": "2454 / INTC",
-      "summary": "聯發科「原本要用 EMIB-T、後來不能用」目前不成立：v9 仍以 EMIB-T 為主，只是良率落後、正準備台積電 CoWoS-L 備援。估算 Google TPU 產量、聯發科 2028 年 EPS、Intel 股價各受多大影響，以及市場在 EMIB-T 上押了多少。資料截至 2026-12-01（台北時間）。",
+      "ticker": "2454 / INTC / 3037",
+      "summary": "前提假設：欣興的 EMIB-T 載板良率為 0，揖斐電實質上是唯一能出貨的載板供應商。在這個前提下，試算 2028 年 TPU v9 能做出多少顆、Google 怎麼補、聯發科 2028 年 EPS、Intel 下檔，以及欣興與揖斐電的股價意義。股價資料截至 2026-12-01（台北時間）。",
       "tags": [
         "半導體",
         "情境分析"
