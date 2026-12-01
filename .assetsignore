@@ -1,0 +1,11 @@
+.git
+.github
+node_modules
+wrangler.jsonc
+package.json
+package-lock.json
+build.js
+index.template.html
+reports.json
+README.md
+.assetsignore
