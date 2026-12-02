@@ -1,6 +1,18 @@
 {
-  "lastUpdated": "2026-12-01",
+  "lastUpdated": "2026-12-02",
   "reports": [
+    {
+      "title": "GTC Washington, D.C. 2026：值得追的七個投資敘事",
+      "slug": "NVDA_GTC_DC_2026_Narratives",
+      "path": "NVDA_GTC_DC_2026_Narratives.html",
+      "date": "2026-12-02",
+      "ticker": "NVDA / SPCX / CBRS",
+      "summary": "整理 NVIDIA 華府場 GTC（11/30–12/3）的七條投資敘事：Vera Rubin 量產、推論分工、美國製造與 DSX POD、太空資料中心、代理人安全、電網彈性、實體 AI；風險放最前面，活動到 12/3 才結束。資料截至 2026-12-02（台北時間）。",
+      "tags": [
+        "AI 基礎設施",
+        "產業敘事"
+      ]
+    },
     {
       "title": "EMIB-T 只剩揖斐電供貨：對聯發科、Intel、欣興與揖斐電的影響",
       "slug": "INTC_MTK_EMIB-T_Impact_2026",
