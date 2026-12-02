@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GTC Washington, D.C. 2026：值得追的七個投資敘事</title>
+<meta name="description" content="整理 NVIDIA 華府場（2026-11-30 至 12-03）的七條投資敘事：Vera Rubin 量產、推論分工、美國製造與 DSX POD、太空資料中心、代理人安全、電網彈性、實體 AI。風險放在最前面，活動到 12/3 才結束。資料截至 2026-12-02（台北時間）。">
+<meta property="og:title" content="GTC Washington, D.C. 2026：值得追的七個投資敘事">
+<meta property="og:description" content="整理 NVIDIA 華府場（2026-11-30 至 12-03）的七條投資敘事：Vera Rubin 量產、推論分工、美國製造與 DSX POD、太空資料中心、代理人安全、電網彈性、實體 AI。風險放在最前面，活動到 12/3 才結束。資料截至 2026-12-02（台北時間）。">
+<meta name="theme-color" content="#141413">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0f17'/%3E%3Cpath d='M12 44 L24 32 L33 38 L52 18' stroke='%23e9b35a' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='52' cy='18' r='5' fill='%2347d1bd'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800&family=Noto+Serif+TC:wght@600;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --surface: #ffffff;
+    --surface-2: #f6f6f4;
+    --surface-3: #ecebe7;
+    --border: #dcdbd6;
+    --text: #141413;
+    --text-2: #4a4945;
+    --text-3: #77766f;
+    --blue: #2a78d6;
+    --blue-soft: #b7d3f6;
+    --orange: #eb6834;
+    --red: #d03b3a;
+    --red-soft: #f6c9c8;
+    --green: #1f8a4c;
+    --amber-bg: #fff4dc;
+    --amber-border: #e9b949;
+    --danger-bg: #fdecea;
+    --danger-border: #e3a3a1;
+    --focus: #2a78d6;
+    --radius: 10px;
+    --font: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", "Heiti TC", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --serif: "Noto Serif TC", "Songti TC", serif;
+    --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--surface);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 17px;
+    line-height: 1.75;
+    -webkit-text-size-adjust: 100%;
+  }
+  a { color: var(--blue); text-underline-offset: 2px; }
+  a:hover { text-decoration-thickness: 2px; }
+  .layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); max-width: 1180px; margin: 0 auto; }
+  nav.toc {
+    position: sticky; top: 0; align-self: start; height: 100vh; overflow-y: auto;
+    padding: 28px 16px 28px 20px; border-right: 1px solid var(--border); font-size: 14px;
+  }
+  nav.toc .toc-home { display: inline-block; margin-bottom: 18px; color: var(--text-2); text-decoration: none; font-weight: 700; }
+  nav.toc .toc-home:hover { color: var(--text); }
+  nav.toc .toc-title { font-weight: 700; margin-bottom: 10px; color: var(--text-2); }
+  nav.toc ol { list-style: none; margin: 0; padding: 0; counter-reset: ch; }
+  nav.toc li { margin: 2px 0; }
+  nav.toc a { display: block; padding: 5px 8px; border-radius: 6px; color: var(--text-2); text-decoration: none; line-height: 1.45; }
+  nav.toc a:hover, nav.toc a.active { background: var(--surface-2); color: var(--text); }
+  main { padding: 32px 40px 80px; min-width: 0; }
+  .mobile-nav { display: none; }
+  header.hero { border-bottom: 1px solid var(--border); padding-bottom: 24px; margin-bottom: 8px; }
+  .eyebrow { font-size: 13px; color: var(--text-3); letter-spacing: .04em; }
+  h1 { font-family: var(--serif); font-size: 34px; line-height: 1.3; margin: 6px 0 12px; letter-spacing: -.01em; font-weight: 900; }
+  h2 { font-size: 26px; line-height: 1.35; margin: 0 0 6px; }
+  h3 { font-size: 19px; line-height: 1.45; margin: 28px 0 8px; }
+  .lede { font-size: 18px; color: var(--text-2); max-width: 46em; }
+  section.chapter { padding-top: 48px; scroll-margin-top: 16px; }
+  .ch-num { font-size: 13px; color: var(--blue); font-weight: 700; letter-spacing: .06em; font-family: var(--mono); }
+  .ch-intro { color: var(--text-2); max-width: 46em; margin: 4px 0 20px; }
+  p { margin: 0 0 12px; max-width: 46em; }
+  .muted { color: var(--text-3); }
+  .small { font-size: 14px; }
+  .tag { display: inline-block; font-size: 12px; line-height: 1; padding: 4px 7px; border-radius: 999px; vertical-align: 2px; margin-right: 4px; font-weight: 600; white-space: nowrap; }
+  .tag.fact { background: #e3efff; color: #184f95; }
+  .tag.infer { background: #fdebdc; color: #8f3a12; }
+  .tag.forecast { background: #ece8fb; color: #3d2f99; }
+  .legend-tags { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 14px; color: var(--text-2); margin-top: 14px; }
+  .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 20px 0 8px; }
+  .kpi { background: var(--surface-2); border-radius: var(--radius); padding: 16px 18px; }
+  .kpi .q { font-size: 14px; color: var(--text-2); font-weight: 600; }
+  .kpi .n { font-family: var(--mono); font-size: 28px; font-weight: 800; line-height: 1.2; margin: 6px 0 4px; letter-spacing: -.02em; }
+  .kpi .n.warn { color: var(--red); }
+  .kpi .d { font-size: 13.5px; color: var(--text-2); line-height: 1.6; }
+  .table-wrap { overflow-x: auto; margin: 10px 0 16px; -webkit-overflow-scrolling: touch; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; line-height: 1.55; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { background: var(--surface-2); font-weight: 700; font-size: 14px; color: var(--text-2); white-space: nowrap; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; font-family: var(--mono); font-size: 13.5px; }
+  .warn { color: var(--red); font-weight: 700; }
+  .lvl { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 13px; font-weight: 700; white-space: nowrap; }
+  .lvl.xh { background: #8a1f1e; color: #fff; }
+  .lvl.h { background: var(--red-soft); color: #8a1f1e; }
+  .lvl.mh { background: #fde3c9; color: #8f3a12; }
+  .lvl.m { background: #fff4dc; color: #6b4a00; }
+  .lvl.l { background: #e3efff; color: #184f95; }
+  .note { background: var(--amber-bg); border: 1px solid var(--amber-border); border-radius: var(--radius); padding: 12px 16px; font-size: 15px; margin: 14px 0; max-width: 52em; }
+  .note strong { color: #6b4a00; }
+  .note.danger { background: var(--danger-bg); border-color: var(--danger-border); }
+  .note.danger strong { color: #8a1f1e; }
+  .note.info { background: #e3efff; border-color: var(--blue-soft); }
+  .note.info strong { color: #184f95; }
+  .compare-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 14px 0; }
+  .card { border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; background: var(--surface); }
+  .card h4 { margin: 0 0 6px; font-size: 16px; }
+  .card ul { margin: 0; padding-left: 1.2em; font-size: 15px; }
+  .card li { margin: 3px 0; }
+  .formula { font-family: var(--mono); font-size: 14px; background: var(--surface-2); padding: 10px 14px; border-radius: 8px; display: block; margin: 8px 0 14px; max-width: 52em; overflow-x: auto; }
+  blockquote.quote { margin: 18px 0; padding: 12px 18px; border-left: 3px solid var(--orange); color: var(--text-2); max-width: 46em; }
+  blockquote.quote p { margin: 0 0 6px; font-size: 17px; }
+  blockquote.quote cite { font-size: 13px; color: var(--text-3); font-style: normal; }
+  .sources { list-style: none; margin: 0; padding: 0; max-width: 52em; }
+  .sources li { padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 15px; }
+  .sources .site { color: var(--text-3); font-size: 13px; margin-left: 8px; }
+  figure.fig { margin: 22px 0 30px; padding: 20px 22px 16px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+  .fig-title { font-size: 18px; font-weight: 700; margin: 0 0 2px; line-height: 1.45; }
+  .fig-take { font-size: 15.5px; color: var(--text); margin: 4px 0 12px; padding-left: 10px; border-left: 3px solid var(--orange); }
+  .fig-source { font-size: 12.5px; color: var(--text-3); margin-top: 8px; line-height: 1.6; border-top: 1px solid var(--surface-3); padding-top: 8px; }
+  .chart-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13.5px; color: var(--text-2); margin: 0 0 6px; }
+  .chart-legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .chart-legend i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+  @media (max-width: 900px) {
+    .layout { display: block; }
+    nav.toc { display: none; }
+    .mobile-nav { display: block; position: sticky; top: 0; z-index: 20; background: var(--surface); border-bottom: 1px solid var(--border); padding: 8px 16px; }
+    .mobile-nav .row { display: flex; gap: 10px; align-items: center; }
+    .mobile-nav a { white-space: nowrap; font-size: 14px; font-weight: 700; color: var(--text); text-decoration: none; }
+    .mobile-nav select { width: 100%; font: inherit; font-size: 15px; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text); }
+    main { padding: 20px 16px 60px; }
+    h1 { font-size: 27px; }
+    h2 { font-size: 22px; }
+    .kpis { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .compare-2 { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media print {
+    nav.toc, .mobile-nav, .no-print { display: none !important; }
+    .layout { display: block; }
+    main { padding: 0; }
+    body { font-size: 11.5pt; }
+    a { color: inherit; text-decoration: none; }
+  }
+</style>
+</head>
+<body>
+<nav class="mobile-nav no-print" aria-label="手機目錄">
+  <div class="row">
+    <a href="index.html">← 投資研究室</a>
+    <select id="mobile-jump" aria-label="跳到章節"></select>
+  </div>
+</nav>
+<div class="layout">
+<nav class="toc" aria-label="章節導覽">
+  <a class="toc-home" href="index.html">← 投資研究室</a>
+  <div class="toc-title">目錄</div>
+  <ol id="toc-list"></ol>
+</nav>
+<main>
+<header class="hero">
+  <div class="eyebrow">資料截止：2026-12-02 13:10（台北時間）・繁體中文研究草稿</div>
+  <h1>GTC Washington, D.C. 2026：值得追的七個投資敘事</h1>
+  <p class="lede">把 NVIDIA 在華府場（2026-11-30 至 12-03）發布的消息，整理成七條可以持續追蹤的敘事：每條寫清楚發生了什麼、為什麼重要、哪些公司被提到、風險在哪、接下來要看什麼。<strong>活動要到 12 月 3 日才結束</strong>，主要新聞稿集中在 12 月 1 日（美東），後兩天可能還有新消息。</p>
+  <div class="legend-tags" aria-label="內容標示說明">
+    <span><span class="tag fact">事實</span>NVIDIA 或夥伴官方稿、SEC 文件、媒體報導的內容</span>
+    <span><span class="tag infer">推論</span>研究者根據事實的判斷</span>
+    <span><span class="tag forecast">預測</span>公司給的未來時程與目標，不保證兌現</span>
+  </div>
+</header>
+
+<section class="chapter" id="ch-1">
+  <div class="ch-num">01</div>
+  <h2>先看風險與限制</h2>
+  <div class="note danger">
+    <strong>請先讀這五點。</strong>
+    <ul>
+      <li><strong>多數效能數字是 NVIDIA 自己或夥伴的測試／宣稱</strong>（例如 Vera Rubin「每兆瓦 token 約 10 倍」、Vera RTX PRO「最高 200 倍」、LPX「最高 20 倍」），新聞稿沒有第三方查核。</li>
+      <li><strong>大部分時程指向 2027 年</strong>（Kyber Galaxy 發射、DSX POD、Vera RTX PRO 系統、Nemotron 4 Super、Agile ONE SN），GR00T 2 仍是「即將開放搶先體驗」。NVIDIA 稿件附有 when-and-if-available 免責，時程可能變動。</li>
+      <li><strong>「合作」「評估」「測試」不等於訂單。</strong>官方稿裡大量夥伴名單是採用、整合或示範，沒有看到對應的金額或合約。</li>
+      <li><strong>5,000 億美元是「最高」目標，不是已簽約金額，也不是 NVIDIA 一家出資。</strong>稿件寫的是 NVIDIA 與夥伴「計畫生產最高達 5,000 億美元」的先進運算基礎設施。</li>
+      <li><strong>本屆沒有黃仁勳公開主題演講。</strong>原定 12/1 的 keynote 改成四場主管 spotlight；路透報導他本週不預期出席公開活動。這讓市場少了一個傳統的消息出口，後續補充訊息可能較零散。</li>
+    </ul>
+  </div>
+  <p>2026-12-01 的公司行情只當背景：Cerebras（Nasdaq: CBRS）當天收 116.77 美元、漲 17.29%，但仍低於 2026-05-14 的 IPO 價 185 美元。這是兩個日期的價格比較，不是估值判斷。</p>
+  <p class="muted small">公司名單僅標示「被官方稿或媒體提到」，不代表推薦。</p>
+</section>
+
+<section class="chapter" id="ch-2">
+  <div class="ch-num">02</div>
+  <h2>七個敘事一覽</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>#</th><th>敘事</th><th>一句話</th></tr></thead>
+      <tbody>
+        <tr><td>A</td><td>Vera Rubin 量產爬坡與雲端開放</td><td>NVIDIA 稱出貨已超過每月 1,000 櫃，AWS 同日開放 Rubin 執行個體。</td></tr>
+        <tr><td>B</td><td>推論分工：Groq 3 LPX 與 Cerebras</td><td>NVIDIA 把「又快又低延遲」的推論分給 LPX 與競爭對手 Cerebras，而不是全靠 GPU。</td></tr>
+        <tr><td>C</td><td>美國本土製造與模組化 AI 工廠</td><td>DSX POD 把資料中心變成工廠出貨的貨櫃，鴻海休士頓廠先做。</td></tr>
+        <tr><td>D</td><td>太空資料中心</td><td>Kyber Galaxy 把 Vera Rubin NVL72 改成太空規格，與已上市的 SpaceX 共同設計。</td></tr>
+        <tr><td>E</td><td>代理人安全成為基礎設施</td><td>OpenShell、Groq 3 LPX 與 Vera RTX PRO 把「管住代理人」寫進硬體與軟體堆疊。</td></tr>
+        <tr><td>F</td><td>電力與電網彈性</td><td>AI 工廠被定位成能降載的電網資產，CEG、GEV、ETN 的角色各不相同。</td></tr>
+        <tr><td>G</td><td>實體 AI 與機器人</td><td>GR00T 2、Alpamayo 2 Edge 與安全認證晶片，把 AI 推向工廠、工地與農場。</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="chapter" id="ch-3">
+  <div class="ch-num">A</div>
+  <h2>敘事 A：Vera Rubin 量產爬坡與雲端開放</h2>
+  <h3>發生了什麼</h3>
+  <ul>
+    <li><span class="tag fact">事實</span>Ian Buck 在 spotlight 上說，Vera Rubin 從第一個量產機櫃到客戶只花約 1 個月，現已進入每家超大型雲端與主要 neocloud，每月出貨超過 1,000 櫃，每兆瓦產生的 token 約為 Grace Blackwell 的 10 倍。這些是 NVIDIA 主管的說法。<a href="https://blogs.nvidia.com/blog/ian-buck-gtc-dc-26/">NVIDIA 部落格</a></li>
+    <li><span class="tag fact">事實</span>AWS 在 2026-12-01 宣布 EC2 P7-VeraRubin UltraServers（每台連接 72 顆 Rubin GPU）與 P7-Rubin 執行個體（8 顆 Rubin GPU）一般可用，透過 EC2 Capacity Blocks for ML 取得；UltraServer 在美東（維吉尼亞北部），P7-Rubin 在美西（奧勒岡）。AWS 稱 UltraServer 的 GPU 運算是 P6e-GB300 UltraServers 的 2.3 倍。<a href="https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ec2-p7-verarubin-rubin-available/">AWS 公告</a></li>
+  </ul>
+  <h3>為什麼重要</h3>
+  <p><span class="tag infer">推論</span>量產能不能跟上，決定 2027 年之後 NVIDIA 平台的收入可見度；雲端開放代表客戶開始能以「租用」而非「買斷」的方式取得 Rubin，也是需求能否轉成實際使用量的第一個驗證點。</p>
+  <h3>被提到的公司</h3>
+  <p>NVIDIA（Nasdaq: NVDA）、Amazon（Nasdaq: AMZN）。其他雲端與 neocloud 官方稿未逐一點名。</p>
+  <div class="note">
+    <strong>風險與不確定。</strong>
+    出貨量、10 倍每兆瓦 token 都是 NVIDIA 自述；Capacity Blocks 是預約制容量，不等於隨需即用；AWS 與 NVIDIA 稿件都沒有揭露客戶用量。其他雲端是否同步開放，我們沒有查到官方稿。
+  </div>
+  <h3>接下來追什麼</h3>
+  <ul>
+    <li>其他雲端與 neocloud 的 Rubin 上線公告與容量預約狀況。</li>
+    <li>NVIDIA 下一次財報對 Rubin 出貨與毛利的說法，是否與每月 1,000 櫃一致。</li>
+  </ul>
+</section>
+
+<section class="chapter" id="ch-4">
+  <div class="ch-num">B</div>
+  <h2>敘事 B：推論分工，Groq 3 LPX 與 Cerebras</h2>
+  <h3>發生了什麼</h3>
+  <ul>
+    <li><span class="tag fact">事實</span>NVIDIA 說 Groq 3 LPX 已「全面量產」。LPX 機櫃架構為 256 顆互連 LPU、128GB 片上 SRAM，主打可預期的低延遲推論。<a href="https://nvidianews.nvidia.com/news/nvidia-and-us-technology-leaders-make-agents-faster-and-safer">NVIDIA 新聞稿</a>Buck 稱代理人安全判斷可從約 1 秒壓到 50 毫秒。<a href="https://blogs.nvidia.com/blog/ian-buck-gtc-dc-26/">NVIDIA 部落格</a></li>
+    <li><span class="tag fact">事實</span>NVIDIA 與 Cerebras 宣布多年合作：初期用 NVIDIA GB300 NVL72 做提示處理（prefill），Cerebras CS-3 做 token 生成（decode），由開源 Dynamo 協調；2027 路線圖包含 Vera Rubin NVL72 與 Cerebras CS-4、CS-5；方案今年內上 Cerebras Cloud，客戶資料中心部署「已開始」。<a href="https://nvidianews.nvidia.com/news/cerebras-and-nvidia-collaborate-to-accelerate-agentic-inference">NVIDIA 新聞室</a></li>
+    <li><span class="tag fact">事實</span>Cerebras 12/1 收盤 116.77 美元、漲 17.29%（前一日 99.56）。<a href="https://stockanalysis.com/stocks/cbrs/history/">StockAnalysis 價格史</a>；CNBC 也報導當日漲 17%。<a href="https://www.cnbc.com/2026/12/01/cerebras-stock-nvidia-partnership.html">CNBC</a></li>
+  </ul>
+  <h3>為什麼重要</h3>
+  <p><span class="tag infer">推論</span>代理人工作流需要長上下文與極低延遲，單一架構很難全包。NVIDIA 選擇把部分市場交給 LPX 與競爭對手 Cerebras 的晶圓級引擎，等於承認推論會分層：GPU 負責大吞吐，專用晶片負責「高價、低延遲」的那一段。</p>
+  <h3>被提到的公司</h3>
+  <p>NVIDIA（NVDA）、Cerebras（Nasdaq: CBRS，2026-05-14 以每股 185 美元 IPO，<a href="https://investors.cerebras.ai/news-releases/news-release-details/cerebras-systems-announces-closing-initial-public-offering">公司公告</a>）、CrowdStrike（Nasdaq: CRWD，以 LPX 加速 Falcon Guardian 決策模型）。</p>
+  <div class="note">
+    <strong>風險與不確定。</strong>
+    我們讀到的稿件沒有揭露合作的金額或分成；Cerebras 同時是 NVIDIA 的競爭者，合作範圍（只含哪些機型、哪些客戶）仍有限；LPX 的 20 倍、14 倍等數字是 NVIDIA 研究或測試結果。Cerebras 當日漲幅雖大，股價仍低於 IPO 價，波動很高。
+  </div>
+  <h3>接下來追什麼</h3>
+  <ul>
+    <li>Cerebras Cloud 實際上線時間，以及哪些客戶用「NVIDIA + Cerebras」組合。</li>
+    <li>LPX 的出貨與客戶名單；以及 NVIDIA 是否把 LPX 列入財報的獨立產品線。</li>
+  </ul>
+</section>
+
+<section class="chapter" id="ch-5">
+  <div class="ch-num">C</div>
+  <h2>敘事 C：美國本土製造與模組化 AI 工廠</h2>
+  <h3>發生了什麼</h3>
+  <ul>
+    <li><span class="tag fact">事實</span>NVIDIA 稱與供應鏈夥伴「計畫在美國生產最高達 5,000 億美元」的先進運算基礎設施，並稱 2026 年美國資料中心投資預估可支撐逾 30 萬個製造業工作。<a href="https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-and-Partners-Expand-US-Manufacturing-Create-Jobs-and-Invest-in-American-Workers/default.aspx">NVIDIA 新聞稿</a></li>
+    <li><span class="tag fact">事實</span>DSX POD 是模組化 AI 工廠貨櫃：7 組液冷 Vera Rubin 機櫃、出廠已佈線與測試，宣稱到場後最快約 14 天上線（傳統約 6 個月）。鴻海（Foxconn）將在德州休士頓率先製造，預期 2027 年初。<a href="https://blogs.nvidia.com/blog/ian-buck-gtc-dc-26/">Buck 場次</a>、<a href="https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-and-Partners-Expand-US-Manufacturing-Create-Jobs-and-Invest-in-American-Workers/default.aspx">新聞稿</a></li>
+    <li><span class="tag fact">事實</span>夥伴數字（來自同一份稿件，屬各公司自己的計畫）：Micron 稱美國記憶體製造與研發投資逾 2,500 億美元；TI 稱投資逾 600 億美元；TSMC 在亞利桑那前三座晶圓廠預計創造 6,000 個直接製造職缺；Amkor 亞利桑那封裝園區可能雇用逾 3,500 人；Corning 預計在三座新廠創造逾 3,000 個職缺；Lumentum 北卡廠逾 400 個；Wistron 德州 Fort Worth 廠已創造逾 500 個職缺。</li>
+    <li><span class="tag fact">事實</span>NVIDIA 部落格另寫緯創德州廠為 7 億美元投資、緯創用 Omniverse 數位雙生驗證產線。<a href="https://blogs.nvidia.com/blog/america-industrial-expansion-chip-production-jobs-local-suppliers/">NVIDIA 部落格</a></li>
+  </ul>
+  <h3>為什麼重要</h3>
+  <p><span class="tag infer">推論</span>這條敘事把「AI 需求」連到「誰來蓋、誰來出貨」：DSX POD 把交期從年縮到週，會讓能做系統整合的代工廠更像基礎設施供應商，也把台灣供應鏈（鴻海、緯創、台積電）放在美國製造的主線上。</p>
+  <h3>被提到的公司</h3>
+  <p>NVIDIA（NVDA）、鴻海（台灣證交所: 2317）、緯創（3231）、台積電（2330；NYSE: TSM）、Micron（Nasdaq: MU）、Texas Instruments（Nasdaq: TXN）、Amkor（Nasdaq: AMKR）、Corning（NYSE: GLW）、Lumentum（Nasdaq: LITE）。SLB、Crusoe 也在稿中被點名（SLB 休士頓模組化設施、Crusoe 科羅拉多與奧克拉荷馬工廠），本頁未核實其代碼。</p>
+  <div class="note">
+    <strong>風險與不確定。</strong>
+    5,000 億美元是「最高」且為「計畫」；Micron 的 2,500 億、TI 的 600 億，是兩家公司各自宣布的投資數字，不是 NVIDIA 新增的訂單，也不能與 5,000 億直接相加或拆分。DSX POD 的 14 天是理想條件下的「最快」；稿件沒有說明首批客戶或數量。職缺數字是公司估計。
+  </div>
+  <h3>接下來追什麼</h3>
+  <ul>
+    <li>鴻海休士頓廠首批 DSX POD 的實際投產時間與客戶。</li>
+    <li>緯創、台積電對美國廠產能與稼動率的法說會說法。</li>
+    <li>是否有人把 5,000 億拆成可驗證的分項、年度與付款對象。</li>
+  </ul>
+</section>
+
+<section class="chapter" id="ch-6">
+  <div class="ch-num">D</div>
+  <h2>敘事 D：太空資料中心</h2>
+  <h3>發生了什麼</h3>
+  <ul>
+    <li><span class="tag fact">事實</span>NVIDIA 發布 Space Computing 平台與 Kyber Galaxy：把 Vera Rubin NVL72 改成太空合格版本，連接 72 顆 Rubin GPU 與 36 顆 Vera CPU，體積約為地面同級的三分之一，採抗輻射、無線纜設計，與 SpaceX 共同設計，計畫 2027 年發射。<a href="https://nvidianews.nvidia.com/news/nvidia-launches-vera-rubin-nvl72-space-computing-platform-in-partnership-with-spacex">NVIDIA 新聞稿</a></li>
+    <li><span class="tag fact">事實</span>路透引 Buck 簡報稱重量約 0.5 公噸，相當一般商用衛星酬載。<a href="https://www.investing.com/news/stock-market-news/nvidia-debuts-supercomputer-for-space-data-centers-amid-lawmakers-scrutiny-of-ceo-5057842">路透（Investing.com 轉載）</a></li>
+    <li><span class="tag fact">事實</span>SpaceX 已上市：Class A 普通股代碼 SPCX，在 Nasdaq Global Select Market 與 Nasdaq Texas 雙掛牌，2026-06-12 開始交易，每股 IPO 價 135 美元，公司稱總籌資約 857 億美元。<a href="https://ir.spacex.com/updates/releases-details/2026/Space-Exploration-Technologies-Corp--Announces-Closing-of-Initial-Public-Offering-Including-Full-Exercise-of-Underwriters-Option-to-Purchase-Additional-Shares-2026-RgoR-Y1Vwh/default.aspx">SpaceX IR</a>、<a href="https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm">SEC 10-Q</a></li>
+    <li><span class="tag fact">事實</span>Elon Musk 在新聞稿中說「最划算的運算位置將是太空」，並稱 Starship 完全重複使用後能大規模發射 Starmind 衛星。</li>
+  </ul>
+  <h3>為什麼重要</h3>
+  <p><span class="tag infer">推論</span>如果軌道運算成立，會是「電力與散熱瓶頸」的另一條出路，也讓太空公司成為 AI 基礎設施的一環。但目前仍是 2027 年的首次發射計畫，離商業規模很遠。</p>
+  <h3>被提到的公司</h3>
+  <p>NVIDIA（NVDA）、SpaceX（Nasdaq / Nasdaq Texas: SPCX）。GeoNeMo、cuGeo、cuRF 等地理空間軟體被列為配套，用於軌道上處理衛星資料。</p>
+  <div class="note danger">
+    <strong>風險與不確定。</strong>
+    路透引述專家：太空資料中心離現實還有數年，輻射、碎片、散熱與延遲都是難題，經濟性不明。CNBC 引述 Financial Times 報導，Musk 的貸款方正尋求保護，避免 GPU 擔保品被送上太空；CNBC 也寫到 Musk 在 10 月稱 SpaceX 簽了 400 億美元的 GPU 債務案，預計明年上半年交割（<a href="https://www.cnbc.com/2026/12/01/nvidia-kyber-galaxy-spacex-space.html">CNBC</a>）。規格以 NVIDIA 官方稿為準：CNBC 把 Vera CPU 寫成 32 顆，與官方的 36 顆不一致。
+  </div>
+  <h3>接下來追什麼</h3>
+  <ul>
+    <li>2027 發射的實際日期、載具與第一批客戶。</li>
+    <li>SpaceX 與 NVIDIA 是否揭露採購、分潤或融資條款，以及 GPU 擔保品問題如何處理。</li>
+    <li>其他太空運算夥伴是否加入 Kyber Galaxy 參考架構。</li>
+  </ul>
+</section>
+
+<section class="chapter" id="ch-7">
+  <div class="ch-num">E</div>
+  <h2>敘事 E：代理人安全成為基礎設施</h2>
+  <h3>發生了什麼</h3>
+  <ul>
+    <li><span class="tag fact">事實</span>NVIDIA 發布 Vera RTX PRO Server（Vera CPU + RTX PRO 6000 Blackwell，空冷 2U／4U，2 或 8 GPU），稱對 CUDA-X 加速工具最高可比 x86 純 CPU 伺服器快 200 倍；Cisco、Dell、HPE、Lenovo 等系統夥伴預計 2027 上半年供貨。<a href="https://nvidianews.nvidia.com/news/nvidia-and-us-technology-leaders-make-agents-faster-and-safer">NVIDIA 新聞稿</a></li>
+    <li><span class="tag fact">事實</span>OpenShell（CNCF 託管的開源安全 runtime）被 CrowdStrike、Databricks、EY、IBM、Nous Research、Palantir、Perplexity、Rockwell Automation、ServiceNow、Skild AI 等採用；Anthropic 與 NVIDIA 在自架 Claude Managed Agents 上整合 OpenShell；Oracle 也與 NVIDIA 合作整合。同上新聞稿</li>
+    <li><span class="tag fact">事實</span>資安夥伴 CrowdStrike、Cisco、Cloudflare、Fortinet、Palo Alto Networks、TrendAI 稱在 Groq 3 LPX 上，代理人安全與資安模型最高快約 20 倍（NVIDIA 測試）。同上新聞稿</li>
+    <li><span class="tag fact">事實</span>Model Risk Bench：與 Microsoft 及 Open Secure AI Alliance 等合作的模型風險評估框架。<a href="https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries">NVIDIA 新聞稿</a></li>
+  </ul>
+  <h3>為什麼重要</h3>
+  <p><span class="tag infer">推論</span>代理人會讀檔、跑工具、寫程式，並且有每個決策都要即時審核的需求。NVIDIA 把「治理代理人」當成要新增的運算層，一頭連著資安軟體與企業平台（誰來管），另一頭連著 LPX 與 CPU 伺服器（誰來算），讓資安與企業軟體廠成為 AI 基礎設施敘事的一部分。</p>
+  <h3>被提到的公司</h3>
+  <p>CrowdStrike（Nasdaq: CRWD）、Cisco（Nasdaq: CSCO）、Cloudflare（NYSE: NET）、Fortinet（Nasdaq: FTNT）、Palo Alto Networks（Nasdaq: PANW）、Palantir（Nasdaq: PLTR，已從 NYSE 轉到 Nasdaq）、ServiceNow（NYSE: NOW）、IBM（NYSE／NYSE Texas: IBM）、Oracle（NYSE: ORCL）、Microsoft（Nasdaq: MSFT）、Dell Technologies（NYSE: DELL）、HPE（NYSE: HPE）、Lenovo（港交所: 992；美國 OTC ADR: LNVGY，不是美股主板）。Anthropic、Databricks、Perplexity、Skild AI 等是未上市公司。</p>
+  <div class="note">
+    <strong>風險與不確定。</strong>
+    採用名單多半是整合、展示或「探索」，並未看到收入或合約金額；200 倍與 20 倍都是 NVIDIA 測試；Vera RTX PRO 要到 2027 上半年才供貨；OpenShell 是開源，NVIDIA 如何從中賺錢（硬體銷售為主）仍不清楚。
+  </div>
+  <h3>接下來追什麼</h3>
+  <ul>
+    <li>資安廠在財報或法說會上，是否把 LPX 或 OpenShell 整合列為產品或收入。</li>
+    <li>Nemotron 4 Super（預期 2027 年初）與 Nemotron 3.5 Decision（計畫 12 月中釋出）的實際發布與採用。</li>
+    <li>各系統廠對 Vera RTX PRO 的訂單與出貨訊號。</li>
+  </ul>
+</section>
+
+<section class="chapter" id="ch-8">
+  <div class="ch-num">F</div>
+  <h2>敘事 F：電力與電網彈性</h2>
+  <h3>發生了什麼</h3>
+  <ul>
+    <li><span class="tag fact">事實</span>NVIDIA DSX AI Factory Platform 把能源管理系統接上工作負載控制，讓營運方依電網訊號暫緩或暫停可等待的工作。能源供應與電網營運夥伴包括 Constellation Energy、ENGIE、Silicon Valley Power、TotalEnergies。<a href="https://nvidianews.nvidia.com/news/nvidia-accelerates-us-leadership-with-infrastructure-across-energy-robotics-healthcare-and-quantum-research">NVIDIA 新聞稿</a></li>
+    <li><span class="tag fact">事實</span>電力系統與軟體夥伴包括 GE Vernova、Eaton、Hitachi Energy、Johnson Controls、Baker Hughes、SLB 等；GE Vernova 完成一次「模擬測試」，顯示其能源系統與 NVIDIA DSX 能交換訊號、依電網條件調整用電。同上新聞稿</li>
+    <li><span class="tag fact">事實</span>基礎設施開發商 Nscale 在早期測試中，收到電網訊號後 GPU 功耗降低 25%。同上新聞稿</li>
+    <li><span class="tag fact">事實</span>Buck 稱 DSX MaxLPS 軟體能以約少 30% 的電力達到相同產出，並可使用不耗水的乾冷。<a href="https://blogs.nvidia.com/blog/ian-buck-gtc-dc-26/">NVIDIA 部落格</a></li>
+  </ul>
+  <h3>為什麼重要</h3>
+  <p><span class="tag infer">推論</span>電力是 AI 資料中心擴張的主要瓶頸之一。如果資料中心能「降載換並網速度」，對公用事業與設備商是新的合作模式；但這三家公司的角色並不相同，不能混為一談。</p>
+  <h3>被提到的公司，角色分開看</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>公司</th><th>代碼</th><th>官方稿中的角色</th></tr></thead>
+      <tbody>
+        <tr><td>Constellation Energy</td><td>Nasdaq: CEG</td><td>列為與 NVIDIA 合作、推進 AI 工廠電網彈性的能源供應商／公用事業之一（電力供給端）。</td></tr>
+        <tr><td>GE Vernova</td><td>NYSE: GEV</td><td>能源基礎設施與控制夥伴；完成與 DSX 交換訊號、調整用電的模擬測試。</td></tr>
+        <tr><td>Eaton</td><td>NYSE: ETN</td><td>列為提供電力系統與軟體控制專業的設備與軟體夥伴，稿中沒有寫成電網營運商，也沒有單獨的測試結果。</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note">
+    <strong>風險與不確定。</strong>
+    GE Vernova 的結果是模擬，Nscale 的 25% 是早期測試；「collaborating」不是商業合約；官方稿沒有訂單、容量（MW）或時程。降載是否真的能加快並網審批，要看監管與電網營運方的實際政策。
+  </div>
+  <h3>接下來追什麼</h3>
+  <ul>
+    <li>是否出現第一個以「可降載」為條件獲得並網或電價優惠的資料中心。</li>
+    <li>CEG、GEV、ETN 在法說會上是否把 DSX 合作講成訂單或產品線。</li>
+    <li>cuPlasma 與能源部 Genesis Mission 的後續（NVIDIA 稱延續其 5 年 10 億美元的科學承諾，並參與全部 14 個進入第二階段的 Genesis 項目，為 Buck 場上說法）。</li>
+  </ul>
+</section>
+
+<section class="chapter" id="ch-9">
+  <div class="ch-num">G</div>
+  <h2>敘事 G：實體 AI 與機器人</h2>
+  <h3>發生了什麼</h3>
+  <ul>
+    <li><span class="tag fact">事實</span>GR00T 2：建在 Cosmos 上的開源 world action 模型。Lebaredian 稱做同一個任務在五次示範後成功率約 95%；官方稿稱加上推理代理後，組裝三種玩具的成功率從 71–84% 提高到至少 97%。早期體驗版「即將推出」。<a href="https://blogs.nvidia.com/blog/gtc-washington-dc-rev-lebaredian/">NVIDIA 部落格</a>、<a href="https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries">新聞稿</a></li>
+    <li><span class="tag fact">事實</span>Alpamayo 2 Edge：20 億參數的機器人導航模型，從乘用車延伸到工業車輛、人形、移動機器人與四足。現已提供。Caterpillar 稱用它開發施工機隊的自動任務，Serve Robotics 測試人行道配送機器人，Windmill AI、PORT、Quantum Systems 也在採用或評估。同上新聞稿</li>
+    <li><span class="tag fact">事實</span>IGX Thor 取得 TÜV Rheinland 的 IEC 61508 符合性認證；Agile ONE SN 研究用人形機器人（與 Agile Robots 合作）預期 2027 年初。Lebaredian 稱美國有 380 萬個製造業空缺。<a href="https://blogs.nvidia.com/blog/gtc-washington-dc-rev-lebaredian/">NVIDIA 部落格</a></li>
+    <li><span class="tag fact">事實</span>Foxconn 把 GR00T 2 用於伺服器製造的工廠自動化，Siemens 與 Nexuni 正在評估。</li>
+  </ul>
+  <h3>為什麼重要</h3>
+  <p><span class="tag infer">推論</span>NVIDIA 把安全認證（Halos、IGX Thor）與開源模型放在一起，是在賣「機器人可以被允許進工廠」的條件，而不只是晶片。它也呼應敘事 C：人手短缺是美國製造回流的限制，機器人是替代方案之一。</p>
+  <h3>被提到的公司</h3>
+  <p>NVIDIA（NVDA）、Caterpillar（NYSE: CAT）、鴻海（2317）。Agility、Boston Dynamics、Skild AI、Aigen、Rovex 等為夥伴；Serve Robotics、Siemens 本頁未核實其代碼。</p>
+  <div class="note">
+    <strong>風險與不確定。</strong>
+    95% 與 97% 都是實驗室或指定任務的結果，離大規模量產部署還有距離；GR00T 2 尚未開放；多數夥伴用語是「測試」「評估」「整合中」。Caterpillar 是「利用」模型開發，稿件沒有說明商業化時程。
+  </div>
+  <h3>接下來追什麼</h3>
+  <ul>
+    <li>GR00T 2 搶先體驗的實際開放時間與第一批使用者回饋。</li>
+    <li>Caterpillar、鴻海是否在財報或法說會上量化機器人的效益。</li>
+    <li>Agile ONE SN 在 2027 年初是否如期交付。</li>
+  </ul>
+</section>
+
+<section class="chapter" id="ch-10">
+  <div class="ch-num">＋</div>
+  <h2>其他同場消息（沒有獨立成條）</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>主題</th><th>重點</th><th>相關公司</th></tr></thead>
+      <tbody>
+        <tr><td>量子糾錯</td><td>NVIDIA 研究稱 Groq 3 LPX 做量子糾錯解碼，最高約 5 倍準確、近 14 倍更快；實用規模約可少用 20%（新聞稿）或「超過 20%」（部落格）的量子位元，對齊美國能源部 2028 年目標。<a href="https://blogs.nvidia.com/blog/us-quantum-groq-3-lpx-error-correction/">NVIDIA 部落格</a></td><td>NVIDIA；Infleqtion 的中性原子系統將進入 NVIDIA 加速量子研究中心</td></tr>
+        <tr><td>6G／5G 感測</td><td>Aerial Sense 開源，用 5G／6G 訊號偵測物體，NVIDIA 估偵測準確度最高約為非加速方法的 1.4 倍；T-Mobile、Nokia、AEG 在體育場做 5G AI-RAN 示範；NVIDIA 與 Northeastern University 規劃 Colosseum 2.0 6G 測試床。</td><td>T-Mobile（Nasdaq: TMUS）、Nokia（Nasdaq Helsinki: NOKIA；NYSE: NOK）</td></tr>
+        <tr><td>醫療與生技</td><td>與 ARPA-H 合作提供 Isaac for Healthcare；CodonFM 5B 開源模型已可用；Verily Pre 以 OpenShell 治理研究代理人。<a href="https://blogs.nvidia.com/blog/healthcare-leaders-patients-better-treatments-speed-research/">NVIDIA 部落格</a></td><td>多為未上市夥伴</td></tr>
+        <tr><td>本地端 AI</td><td>DGX Spark 叢集可擴到 8 台；RTX Spark 筆電實驗性支援 Ubuntu 與 Omarchy。<a href="https://blogs.nvidia.com/blog/local-ai-openshell-rtx-spark-gtc-dc/">NVIDIA 部落格</a></td><td>NVIDIA</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="chapter" id="ch-11">
+  <div class="ch-num">＋</div>
+  <h2>公司與代碼對照（已逐項核對）</h2>
+  <p class="muted small">代碼與交易所取自各公司 IR、SEC 文件或證交所資料，截至 2026-12-02。只表示被提到，不構成推薦。</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>公司</th><th>代碼／交易所</th><th>本屆 GTC 角色</th></tr></thead>
+      <tbody>
+        <tr><td>NVIDIA</td><td>Nasdaq: NVDA</td><td>主辦與所有產品發布</td></tr>
+        <tr><td>SpaceX</td><td>Nasdaq／Nasdaq Texas: SPCX（2026-06-12 上市）</td><td>與 NVIDIA 共同設計 Kyber Galaxy</td></tr>
+        <tr><td>鴻海</td><td>台灣證交所: 2317</td><td>休士頓廠率先製造 DSX POD；GR00T 2 工廠自動化</td></tr>
+        <tr><td>台積電</td><td>台灣證交所: 2330；NYSE: TSM</td><td>美國製造聯盟（亞利桑那前三座晶圓廠）</td></tr>
+        <tr><td>緯創</td><td>台灣證交所: 3231</td><td>Fort Worth 工廠製造先進運算系統</td></tr>
+        <tr><td>Cerebras</td><td>Nasdaq: CBRS（2026-05-14 上市）</td><td>多年推論合作夥伴</td></tr>
+        <tr><td>Amazon</td><td>Nasdaq: AMZN</td><td>EC2 P7-VeraRubin／P7-Rubin 一般可用</td></tr>
+        <tr><td>Dell Technologies</td><td>NYSE: DELL</td><td>Vera RTX PRO Server 系統夥伴</td></tr>
+        <tr><td>HPE</td><td>NYSE: HPE</td><td>Vera RTX PRO Server 系統夥伴</td></tr>
+        <tr><td>Cisco</td><td>Nasdaq: CSCO</td><td>系統夥伴；LPX 資安加速名單</td></tr>
+        <tr><td>Lenovo</td><td>港交所: 992；OTC ADR: LNVGY</td><td>Vera RTX PRO Server 系統夥伴</td></tr>
+        <tr><td>Micron</td><td>Nasdaq: MU</td><td>美國製造聯盟；自述逾 2,500 億美元投資</td></tr>
+        <tr><td>Texas Instruments</td><td>Nasdaq: TXN</td><td>美國製造聯盟；自述逾 600 億美元投資</td></tr>
+        <tr><td>Amkor</td><td>Nasdaq: AMKR</td><td>亞利桑那先進封裝</td></tr>
+        <tr><td>Corning</td><td>NYSE: GLW</td><td>美國光連接新廠</td></tr>
+        <tr><td>Lumentum</td><td>Nasdaq: LITE</td><td>北卡光學元件廠</td></tr>
+        <tr><td>CrowdStrike</td><td>Nasdaq: CRWD</td><td>OpenShell 與 LPX 資安合作</td></tr>
+        <tr><td>Cloudflare</td><td>NYSE: NET</td><td>LPX 資安加速名單</td></tr>
+        <tr><td>Fortinet</td><td>Nasdaq: FTNT</td><td>LPX 資安加速名單</td></tr>
+        <tr><td>Palo Alto Networks</td><td>Nasdaq: PANW</td><td>LPX 資安加速名單</td></tr>
+        <tr><td>Palantir</td><td>Nasdaq: PLTR</td><td>OpenShell 採用名單</td></tr>
+        <tr><td>ServiceNow</td><td>NYSE: NOW</td><td>Arc 企業代理以 OpenShell 打造</td></tr>
+        <tr><td>IBM</td><td>NYSE／NYSE Texas: IBM</td><td>OpenShell 與 Agent Identity、Vault 整合</td></tr>
+        <tr><td>Oracle</td><td>NYSE: ORCL</td><td>Oracle AI Agent Memory 與 OpenShell 整合</td></tr>
+        <tr><td>Microsoft</td><td>Nasdaq: MSFT</td><td>Model Risk Bench 貢獻方</td></tr>
+        <tr><td>Constellation Energy</td><td>Nasdaq: CEG</td><td>電網彈性合作的能源供應商／公用事業</td></tr>
+        <tr><td>GE Vernova</td><td>NYSE: GEV</td><td>電力基礎設施夥伴；DSX 模擬測試</td></tr>
+        <tr><td>Eaton</td><td>NYSE: ETN</td><td>電力系統與軟體控制夥伴</td></tr>
+        <tr><td>T-Mobile</td><td>Nasdaq: TMUS</td><td>體育場 5G AI-RAN 示範</td></tr>
+        <tr><td>Nokia</td><td>Nasdaq Helsinki: NOKIA；NYSE: NOK</td><td>AI-RAN 示範夥伴</td></tr>
+        <tr><td>Caterpillar</td><td>NYSE: CAT</td><td>運用 Alpamayo 2 Edge 開發施工機自動任務</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="chapter" id="ch-12">
+  <div class="ch-num">＋</div>
+  <h2>來源</h2>
+  <ul class="sources">
+    <li><a href="https://blogs.nvidia.com/gtc-washington-dc-2026-news/">NVIDIA GTC Washington, D.C. 滾動報導</a><span class="site">NVIDIA Blog · 2026-11-30 至 12-03</span></li>
+    <li><a href="https://blogs.nvidia.com/blog/ian-buck-gtc-dc-26/">Ian Buck 場次摘要</a><span class="site">NVIDIA Blog · 2026-12-01</span></li>
+    <li><a href="https://blogs.nvidia.com/blog/gtc-washington-dc-rev-lebaredian/">Rev Lebaredian 場次摘要</a><span class="site">NVIDIA Blog · 2026-12-01</span></li>
+    <li><a href="https://nvidianews.nvidia.com/news/nvidia-and-us-technology-leaders-make-agents-faster-and-safer">NVIDIA and US Technology Leaders Make Agents Faster and Safer</a><span class="site">NVIDIA Newsroom · 2026-12-01</span></li>
+    <li><a href="https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries">NVIDIA Open Models Advance Frontier for Enterprises and Industries</a><span class="site">NVIDIA Newsroom · 2026-12-01</span></li>
+    <li><a href="https://nvidianews.nvidia.com/news/nvidia-launches-vera-rubin-nvl72-space-computing-platform-in-partnership-with-spacex">NVIDIA Launches Vera Rubin NVL72 Space Computing Platform</a><span class="site">NVIDIA Newsroom · 2026-12-01</span></li>
+    <li><a href="https://nvidianews.nvidia.com/news/nvidia-accelerates-us-leadership-with-infrastructure-across-energy-robotics-healthcare-and-quantum-research">NVIDIA Accelerates US Leadership With Infrastructure Across Energy, Robotics, Healthcare and Quantum Research</a><span class="site">NVIDIA Newsroom · 2026-12-01</span></li>
+    <li><a href="https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-and-Partners-Expand-US-Manufacturing-Create-Jobs-and-Invest-in-American-Workers/default.aspx">NVIDIA and Partners Expand US Manufacturing, Create Jobs and Invest in American Workers</a><span class="site">NVIDIA IR · 2026-12-01</span></li>
+    <li><a href="https://blogs.nvidia.com/blog/america-industrial-expansion-chip-production-jobs-local-suppliers/">America’s Industrial Expansion Accelerates With NVIDIA and Partners</a><span class="site">NVIDIA Blog · 2026-12-01</span></li>
+    <li><a href="https://nvidianews.nvidia.com/news/cerebras-and-nvidia-collaborate-to-accelerate-agentic-inference">Cerebras and NVIDIA Collaborate to Accelerate Agentic Inference</a><span class="site">NVIDIA Newsroom · 2026-12-01</span></li>
+    <li><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ec2-p7-verarubin-rubin-available/">Amazon EC2 P7-VeraRubin UltraServers and P7-Rubin instances are now generally available</a><span class="site">AWS · 2026-12-01</span></li>
+    <li><a href="https://blogs.nvidia.com/blog/us-quantum-groq-3-lpx-error-correction/">NVIDIA Strengthens US Quantum Leadership With Groq 3 LPX Breakthrough</a><span class="site">NVIDIA Blog · 2026-12-01</span></li>
+    <li><a href="https://blogs.nvidia.com/blog/healthcare-leaders-patients-better-treatments-speed-research/">Patients Move Closer to Better Treatments as NVIDIA and Healthcare Leaders Speed Research</a><span class="site">NVIDIA Blog · 2026-12-01</span></li>
+    <li><a href="https://blogs.nvidia.com/blog/local-ai-openshell-rtx-spark-gtc-dc/">NVIDIA Local AI Systems Give America Private, Secure Access to Open Source Models</a><span class="site">NVIDIA Blog · 2026-12-01</span></li>
+    <li><a href="https://www.investing.com/news/stock-market-news/nvidia-debuts-supercomputer-for-space-data-centers-amid-lawmakers-scrutiny-of-ceo-5057842">Nvidia debuts supercomputer for space data centers amid lawmakers’ scrutiny of CEO</a><span class="site">Reuters（Investing.com 轉載）· 2026-12-01</span></li>
+    <li><a href="https://www.cnbc.com/2026/12/01/nvidia-kyber-galaxy-spacex-space.html">Nvidia Kyber Galaxy space AI system to launch with SpaceX</a><span class="site">CNBC · 2026-12-01</span></li>
+    <li><a href="https://www.cnbc.com/2026/12/01/cerebras-stock-nvidia-partnership.html">Cerebras stock soars 17% on Nvidia AI inference partnership</a><span class="site">CNBC · 2026-12-01</span></li>
+    <li><a href="https://finance.yahoo.com/technology/article/nvidia-hosts-gtc-dc-event-as-ceo-jensen-huang-testifies-across-town-192355142.html">Nvidia hosts GTC DC event as CEO Jensen Huang testifies across town</a><span class="site">Yahoo Finance · 2026-11-30</span></li>
+    <li><a href="https://stockanalysis.com/stocks/cbrs/history/">Cerebras（CBRS）價格史</a><span class="site">StockAnalysis（資料：S&amp;P Global Market Intelligence）· 2026-12-01</span></li>
+    <li><a href="https://investors.cerebras.ai/news-releases/news-release-details/cerebras-systems-announces-closing-initial-public-offering">Cerebras Systems Announces Closing of Initial Public Offering</a><span class="site">Cerebras IR · 2026-05-15</span></li>
+    <li><a href="https://ir.spacex.com/updates/releases-details/2026/Space-Exploration-Technologies-Corp--Announces-Closing-of-Initial-Public-Offering-Including-Full-Exercise-of-Underwriters-Option-to-Purchase-Additional-Shares-2026-RgoR-Y1Vwh/default.aspx">SpaceX 宣布 IPO 交割</a><span class="site">SpaceX IR · 2026-06-15</span></li>
+    <li><a href="https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm">SpaceX 10-Q（2026-09-30）</a><span class="site">SEC EDGAR</span></li>
+    <li><a href="https://investor.lenovo.com/en/ir/stockinfo.php">Lenovo Stock Information</a><span class="site">Lenovo IR</span></li>
+    <li><a href="https://www.sec.gov/Archives/edgar/data/1321655/000132165526000011/pltr-20251231.htm">Palantir 10-K（FY2025）</a><span class="site">SEC EDGAR</span></li>
+  </ul>
+  <div class="note info">
+    <strong>免責聲明。</strong>
+    這是研究草稿，不是投資建議。本頁只整理公開資料；公司被提及不代表推薦買賣。效能數字多為 NVIDIA 或夥伴的宣稱，尚未獨立驗證；活動至 2026-12-03 才結束，內容可能更新。
+  </div>
+</section>
+</main>
+</div>
+<script>
+(function () {
+  var toc = document.getElementById("toc-list");
+  var jump = document.getElementById("mobile-jump");
+  var chapters = document.querySelectorAll("section.chapter");
+  chapters.forEach(function (ch, i) {
+    var title = ch.querySelector("h2");
+    if (!title) return;
+    var li = document.createElement("li");
+    var a = document.createElement("a");
+    a.href = "#" + ch.id;
+    a.textContent = title.textContent;
+    li.appendChild(a);
+    toc.appendChild(li);
+    var opt = document.createElement("option");
+    opt.value = ch.id;
+    opt.textContent = (i + 1) + ". " + title.textContent;
+    jump.appendChild(opt);
+  });
+  jump.addEventListener("change", function () {
+    var el = document.getElementById(jump.value);
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  if ("IntersectionObserver" in window) {
+    var links = toc.querySelectorAll("a");
+    var map = {};
+    links.forEach(function (a) { map[a.getAttribute("href").slice(1)] = a; });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          links.forEach(function (a) { a.classList.remove("active"); });
+          var hit = map[en.target.id];
+          if (hit) hit.classList.add("active");
+        }
+      });
+    }, { rootMargin: "0px 0px -70% 0px", threshold: 0.1 });
+    chapters.forEach(function (ch) { io.observe(ch); });
+  }
+})();
+</script>
+</body>
+</html>
