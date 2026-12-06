@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CoreWeave 43 億美元 Meta 擔保貸款：投影片查證與規模分析</title>
+<meta name="description" content="數字沒有捏造，但「認購熱度」併了兩天的報導、「2.3 倍」是自己算的、字幕把貸款說成債券；規模被 DSCR 1.20x／90% LTC 鎖住，45→43 億原因無來源。資料截至 2026-12-06 22:30（台北時間）。">
+<meta property="og:title" content="CoreWeave 43 億美元 Meta 擔保貸款：投影片查證與規模分析">
+<meta property="og:description" content="數字沒有捏造，但「認購熱度」併了兩天的報導、「2.3 倍」是自己算的、字幕把貸款說成債券；規模被 DSCR 1.20x／90% LTC 鎖住，45→43 億原因無來源。資料截至 2026-12-06 22:30（台北時間）。">
+<meta name="theme-color" content="#141413">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0f17'/%3E%3Cpath d='M12 44 L24 32 L33 38 L52 18' stroke='%23e9b35a' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='52' cy='18' r='5' fill='%2347d1bd'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800&family=Noto+Serif+TC:wght@600;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --surface: #ffffff;
+    --surface-2: #f6f6f4;
+    --surface-3: #ecebe7;
+    --border: #dcdbd6;
+    --text: #141413;
+    --text-2: #4a4945;
+    --text-3: #77766f;
+    --blue: #2a78d6;
+    --blue-soft: #b7d3f6;
+    --orange: #eb6834;
+    --red: #d03b3a;
+    --red-soft: #f6c9c8;
+    --green: #1f8a4c;
+    --amber-bg: #fff4dc;
+    --amber-border: #e9b949;
+    --danger-bg: #fdecea;
+    --danger-border: #e3a3a1;
+    --focus: #2a78d6;
+    --radius: 10px;
+    --font: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", "Heiti TC", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --serif: "Noto Serif TC", "Songti TC", serif;
+    --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--surface);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 17px;
+    line-height: 1.75;
+    -webkit-text-size-adjust: 100%;
+  }
+  a { color: var(--blue); text-underline-offset: 2px; }
+  a:hover { text-decoration-thickness: 2px; }
+  .layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); max-width: 1180px; margin: 0 auto; }
+  nav.toc {
+    position: sticky; top: 0; align-self: start; height: 100vh; overflow-y: auto;
+    padding: 28px 16px 28px 20px; border-right: 1px solid var(--border); font-size: 14px;
+  }
+  nav.toc .toc-home { display: inline-block; margin-bottom: 18px; color: var(--text-2); text-decoration: none; font-weight: 700; }
+  nav.toc .toc-home:hover { color: var(--text); }
+  nav.toc .toc-title { font-weight: 700; margin-bottom: 10px; color: var(--text-2); }
+  nav.toc ol { list-style: none; margin: 0; padding: 0; counter-reset: ch; }
+  nav.toc li { margin: 2px 0; }
+  nav.toc a { display: block; padding: 5px 8px; border-radius: 6px; color: var(--text-2); text-decoration: none; line-height: 1.45; }
+  nav.toc a:hover, nav.toc a.active { background: var(--surface-2); color: var(--text); }
+  main { padding: 32px 40px 80px; min-width: 0; }
+  .mobile-nav { display: none; }
+  header.hero { border-bottom: 1px solid var(--border); padding-bottom: 24px; margin-bottom: 8px; }
+  .eyebrow { font-size: 13px; color: var(--text-3); letter-spacing: .04em; }
+  h1 { font-family: var(--serif); font-size: 34px; line-height: 1.3; margin: 6px 0 12px; letter-spacing: -.01em; font-weight: 900; }
+  h2 { font-size: 26px; line-height: 1.35; margin: 0 0 6px; }
+  h3 { font-size: 19px; line-height: 1.45; margin: 28px 0 8px; }
+  .lede { font-size: 18px; color: var(--text-2); max-width: 46em; }
+  section.chapter { padding-top: 48px; scroll-margin-top: 16px; }
+  .ch-num { font-size: 13px; color: var(--blue); font-weight: 700; letter-spacing: .06em; font-family: var(--mono); }
+  .ch-intro { color: var(--text-2); max-width: 46em; margin: 4px 0 20px; }
+  p { margin: 0 0 12px; max-width: 46em; }
+  .muted { color: var(--text-3); }
+  .small { font-size: 14px; }
+  .tag { display: inline-block; font-size: 12px; line-height: 1; padding: 4px 7px; border-radius: 999px; vertical-align: 2px; margin-right: 4px; font-weight: 600; white-space: nowrap; }
+  .tag.fact { background: #e3efff; color: #184f95; }
+  .tag.infer { background: #fdebdc; color: #8f3a12; }
+  .tag.forecast { background: #ece8fb; color: #3d2f99; }
+  .legend-tags { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 14px; color: var(--text-2); margin-top: 14px; }
+  .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 20px 0 8px; }
+  .kpi { background: var(--surface-2); border-radius: var(--radius); padding: 16px 18px; }
+  .kpi .q { font-size: 14px; color: var(--text-2); font-weight: 600; }
+  .kpi .n { font-family: var(--mono); font-size: 28px; font-weight: 800; line-height: 1.2; margin: 6px 0 4px; letter-spacing: -.02em; }
+  .kpi .n.warn { color: var(--red); }
+  .kpi .d { font-size: 13.5px; color: var(--text-2); line-height: 1.6; }
+  .table-wrap { overflow-x: auto; margin: 10px 0 16px; -webkit-overflow-scrolling: touch; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; line-height: 1.55; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { background: var(--surface-2); font-weight: 700; font-size: 14px; color: var(--text-2); white-space: nowrap; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; font-family: var(--mono); font-size: 13.5px; }
+  .warn { color: var(--red); font-weight: 700; }
+  .lvl { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 13px; font-weight: 700; white-space: nowrap; }
+  .lvl.xh { background: #8a1f1e; color: #fff; }
+  .lvl.h { background: var(--red-soft); color: #8a1f1e; }
+  .lvl.mh { background: #fde3c9; color: #8f3a12; }
+  .lvl.m { background: #fff4dc; color: #6b4a00; }
+  .lvl.l { background: #e3efff; color: #184f95; }
+  .note { background: var(--amber-bg); border: 1px solid var(--amber-border); border-radius: var(--radius); padding: 12px 16px; font-size: 15px; margin: 14px 0; max-width: 52em; }
+  .note strong { color: #6b4a00; }
+  .note.danger { background: var(--danger-bg); border-color: var(--danger-border); }
+  .note.danger strong { color: #8a1f1e; }
+  .note.info { background: #e3efff; border-color: var(--blue-soft); }
+  .note.info strong { color: #184f95; }
+  .compare-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 14px 0; }
+  .card { border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; background: var(--surface); }
+  .card h4 { margin: 0 0 6px; font-size: 16px; }
+  .card ul { margin: 0; padding-left: 1.2em; font-size: 15px; }
+  .card li { margin: 3px 0; }
+  .formula { font-family: var(--mono); font-size: 14px; background: var(--surface-2); padding: 10px 14px; border-radius: 8px; display: block; margin: 8px 0 14px; max-width: 52em; overflow-x: auto; }
+  blockquote.quote { margin: 18px 0; padding: 12px 18px; border-left: 3px solid var(--orange); color: var(--text-2); max-width: 46em; }
+  blockquote.quote p { margin: 0 0 6px; font-size: 17px; }
+  blockquote.quote cite { font-size: 13px; color: var(--text-3); font-style: normal; }
+  .sources { list-style: none; margin: 0; padding: 0; max-width: 52em; }
+  .sources li { padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 15px; }
+  .sources .site { color: var(--text-3); font-size: 13px; margin-left: 8px; }
+  figure.fig { margin: 22px 0 30px; padding: 20px 22px 16px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+  .fig-title { font-size: 18px; font-weight: 700; margin: 0 0 2px; line-height: 1.45; }
+  .fig-take { font-size: 15.5px; color: var(--text); margin: 4px 0 12px; padding-left: 10px; border-left: 3px solid var(--orange); }
+  .fig-source { font-size: 12.5px; color: var(--text-3); margin-top: 8px; line-height: 1.6; border-top: 1px solid var(--surface-3); padding-top: 8px; }
+  .chart-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13.5px; color: var(--text-2); margin: 0 0 6px; }
+  .chart-legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .chart-legend i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+  @media (max-width: 900px) {
+    .layout { display: block; }
+    nav.toc { display: none; }
+    .mobile-nav { display: block; position: sticky; top: 0; z-index: 20; background: var(--surface); border-bottom: 1px solid var(--border); padding: 8px 16px; }
+    .mobile-nav .row { display: flex; gap: 10px; align-items: center; }
+    .mobile-nav a { white-space: nowrap; font-size: 14px; font-weight: 700; color: var(--text); text-decoration: none; }
+    .mobile-nav select { width: 100%; font: inherit; font-size: 15px; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text); }
+    main { padding: 20px 16px 60px; }
+    h1 { font-size: 27px; }
+    h2 { font-size: 22px; }
+    .kpis { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .compare-2 { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media print {
+    nav.toc, .mobile-nav, .no-print { display: none !important; }
+    .layout { display: block; }
+    main { padding: 0; }
+    body { font-size: 11.5pt; }
+    a { color: inherit; text-decoration: none; }
+  }
+</style>
+</head>
+<body>
+<nav class="mobile-nav no-print" aria-label="手機目錄">
+  <div class="row">
+    <a href="index.html">← 投資研究室</a>
+    <select id="mobile-jump" aria-label="跳到章節"></select>
+  </div>
+</nav>
+<div class="layout">
+<nav class="toc" aria-label="章節導覽">
+  <a class="toc-home" href="index.html">← 投資研究室</a>
+  <div class="toc-title">目錄</div>
+  <ol id="toc-list"></ol>
+</nav>
+<main>
+<header class="hero">
+  <div class="eyebrow">資料截至 2026-12-06 22:30（台北時間）・繁體中文查證報告</div>
+  <h1>CoreWeave 43 億美元 Meta 擔保貸款：投影片查證與規模分析</h1>
+  <p class="lede">數字沒有捏造，但「認購熱度」那格把兩天的報導併在一起、「2.3 倍」是自己算的、字幕把貸款說成債券。規模被 DSCR 1.20x／90% LTC 鎖住，100 億訂單只壓低了利差；45→43 億發生在開賣前，原因無任何來源說明。</p>
+  <div class="legend-tags" aria-label="內容標示說明">
+    <span><span class="tag fact">事實</span>有來源與等級</span>
+    <span><span class="tag infer">推論</span>研究者推算，非來源說法</span>
+  </div>
+  <p class="small muted">等級：A＝官方／申報／評級機構原文；B＝兩家以上獨立原始報導；C＝單一來源；D＝未證實。時間皆為台北時間；美東時間會註明。</p>
+</header>
+
+<section class="chapter" id="ch-1">
+  <div class="ch-num">01</div>
+  <h2>結論</h2>
+  <ul>
+    <li><span class="tag fact">事實</span>43 億、SOFR+3.00%、已定價：CoreWeave 財務長自己確認（A）。</li>
+    <li><span class="tag fact">事實</span>「超過 100 億訂單」有 Bloomberg 與 IFR 兩家獨立報導（B），皆為匿名消息；公司沒確認。</li>
+    <li><span class="tag infer">推論</span>「2.3 倍」＝10÷4.347，不在任何原始報導或財務長聲明裡。</li>
+    <li><span class="tag fact">事實</span>「提前 5 小時」發生在訂單僅 &gt;80 億時（12/2 美東）；100 億是隔天才報。投影片把兩者併成一格。</li>
+    <li><span class="tag fact">事實</span>字幕「GPU 擔保的相關債券」有誤：這是定期貸款（term loan B／DDTL）。</li>
+    <li><span class="tag fact">事實</span>額度由 DSCR ≥1.20x 與 90% loan-to-cost 決定；多餘需求只用來壓價（325→300bp）。</li>
+    <li><span class="tag fact">事實</span>45→43 億在開賣前就發生；<strong>沒有任何來源解釋差額</strong>，見第 06 章。</li>
+  </ul>
+</section>
+
+<section class="chapter" id="ch-2">
+  <div class="ch-num">02</div>
+  <h2>紅旗（先看這裡）</h2>
+  <div class="note danger">
+    <strong>貸款本身條件好，不代表母公司健康。</strong>以下全是 CoreWeave 母公司層級的事實。
+  </div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>紅旗</th><th>數字</th><th>來源・等級</th></tr></thead>
+    <tbody>
+      <tr><td>利息蓋不住</td><td class="num">營業利益 2.07 億 vs 淨利息 8.46 億＝0.24x；調整後 EBITDA/利息 2.7x（自算）</td><td>Q3 財報新聞稿 8-K，2026-11-10（美東）・A</td></tr>
+      <tr><td>債務與到期</td><td class="num">本金 475.05 億；2027 年到期 109.74 億；現金 41.22 億（另受限現金 22.82 億）</td><td>10-Q（2026-09-30），2026-11-12 申報（美東）・A</td></tr>
+      <tr><td>資本支出 vs 現金流</td><td class="num">2026 預估 370–390 億；前 9 月營運現金流 56.4 億、資本支出 235.6 億</td><td>新聞稿・10-Q・A</td></tr>
+      <tr><td>母公司非投資級</td><td class="num">Fitch BB-/Positive</td><td>Fitch 2026-12-02 台北・A</td></tr>
+      <tr><td>無擔保債殖利率</td><td class="num">2032 年 9.625% 債 15.2%（12/3 美東；9% 2031 債 11/25 約 18%）</td><td>Bloomberg（Yahoo 轉載）・C</td></tr>
+      <tr><td>客戶集中</td><td class="num">Q3 兩大客戶占營收 30% 與 24%（未具名）</td><td>10-Q・A</td></tr>
+      <tr><td>比上一筆貴</td><td class="num">S+300 比 3 月同結構的 DDTL 4.0（S+225）寬 75bp</td><td>10-Q（S+225）・A；IFR（75bp）・C</td></tr>
+      <tr><td>資產被質押</td><td>越多 GPU／合約進 SPV，無擔保債權人與股東可追索資產越少</td><td>IFR 引述分析師・C</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="chapter" id="ch-3">
+  <div class="ch-num">03</div>
+  <h2>投影片查證表</h2>
+  <p class="small muted">頻道「股市先修班」，標題「CoreWeave融資順利 認購逾2.3倍」。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>投影片說法</th><th>判定</th><th>證據</th><th>等級</th></tr></thead>
+    <tbody>
+      <tr><td>43 億、6 年期擔保聯貸</td><td>正確</td><td>財務長：「$4.3 billion delayed draw term loan」；Bloomberg 11/30 20:49、PitchBook 12/1 皆 6 年期；IFR 最終 US$4.347bn；Fitch 表列 USD 4.33bn</td><td>A（金額）／B（年期）</td></tr>
+      <tr><td>原估 45 億</td><td>正確，應為「最高 45 億」</td><td>Bloomberg 11/25（美東）「$4.5 billion loan sale」；Fitch「up to $4.5 billion」</td><td>B</td></tr>
+      <tr><td>以 Meta 合約下的 GPU 擔保</td><td>大致正確</td><td>Fitch 擔保清單：GB300 GPU、運算合約、託管協議、帳戶、借款 SPV 100% 股權——不只 GPU</td><td>B</td></tr>
+      <tr><td>資金用於採購輝達 GPU</td><td>正確</td><td>Fitch：買 59,688 顆 GB300，喬治亞州 Dalton；PitchBook：「partially finance」</td><td>B</td></tr>
+      <tr><td>認購超過 100 億美元</td><td>正確，但是「訂單」</td><td>Bloomberg 12/4 03:23「more than $10 billion in orders」；IFR「more than US$10bn of orders」；皆匿名</td><td>B</td></tr>
+      <tr><td>逾 2.3 倍</td><td>推算，非報導</td><td>Bloomberg、IFR、財務長均無「2.3」；只見 Crypto Briefing、Substack 等評論。10÷4.347＝2.30</td><td>推論</td></tr>
+      <tr><td>提前 5 小時收單</td><td>大致正確，時序被併</td><td>Bloomberg 12/2（美東）：截止改週四中午 ET，「five hours earlier than planned」，當時訂單 &gt;80 億；原截止 5 p.m. ET 來自 PitchBook；IFR 證實「accelerate the deadline」</td><td>「5 小時」C；「提前」B</td></tr>
+      <tr><td>利差由 3.25% 降到 3.00%</td><td>正確</td><td>財務長「SOFR + 3.00%」；IFR：IPT 325bp、OID 98.5–99，最終 300bp、OID 98.75</td><td>300bp A；收窄 B</td></tr>
+      <tr><td>估計年利率約 7%</td><td>大致正確，但只是票息</td><td>NY Fed SOFR 12/2＝3.99% → 6.99%；12/3＝3.93% → 6.93%（A）。計入 98.75 折價約 7.3–7.4%（自算）；Bloomberg 12/2 以初始條件算約 7.6%</td><td>A＋推論</td></tr>
+      <tr><td>2032 無擔保債殖利率約 15.2%</td><td>正確</td><td>債券＝9.625% Senior Notes，2032-07-15 到期，$1.25B，2026-06-11 定價、面額發行（公司新聞稿、8-K・A）；15.2% 出自 Bloomberg 12/3；以 79.25 反算 15.25%</td><td>債 A／殖利率 C</td></tr>
+      <tr><td>圖表：6/11 約 101 → 低點約 74 → 殖利率約 17%</td><td>大致吻合，無法逐點核對</td><td>6/11＝定價日；101 反算 9.4%、71.75 反算 17.75%；低點 71.75 出現在 11/23–27 那週（Bloomberg）。無 TRACE 資料</td><td>推論</td></tr>
+      <tr><td>字幕「GPU 擔保的相關債券」</td><td>有誤</td><td>財務長稱 DDTL；PitchBook 稱 term loan B</td><td>A／B</td></tr>
+      <tr><td>X 上流傳「財務長說訂單 100 億、2.3 倍」</td><td>張冠李戴</td><td>CoreWeave 官方 X（12/6 03:39）財務長聲明只講 43 億、已定價、SOFR+3.00%、第 8 筆 DDTL；沒有 100 億、2.3 倍、提前收單</td><td>A</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="chapter" id="ch-4">
+  <div class="ch-num">04</div>
+  <h2>時間線</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>時間</th><th>事件</th><th>來源・等級</th></tr></thead>
+    <tbody>
+      <tr><td>6/11（美東）</td><td>發行 9.625% 2032 美元債 $1.25B，面額發行</td><td>公司新聞稿・A</td></tr>
+      <tr><td>11/25（美東）</td><td>Bloomberg：銀行準備賣 $4.5B 貸款，初步收益率 7%–7.5%，「could change」</td><td>C</td></tr>
+      <tr><td>11/30 20:49</td><td>Bloomberg：以 $4.3B 開賣（Morgan Stanley、MUFG）；同日 Fitch 評等委員會；12/1 PitchBook：S+325、OID 98.5–99、12/3 5 p.m. ET 截止</td><td>B</td></tr>
+      <tr><td>12/2（美東）</td><td>Bloomberg：訂單 &gt;80 億，截止提前至週四中午 ET（台北 12/4 01:00），早 5 小時</td><td>C</td></tr>
+      <tr><td>12/4 03:23</td><td>Bloomberg：訂單 &gt;100 億，利差收窄至 S+300、OID 98.75</td><td>B（與 IFR）</td></tr>
+      <tr><td>12/5（期刊日）</td><td>IFR 2662：募得 US$4.347bn，300bp／98.75</td><td>C</td></tr>
+      <tr><td>12/6 03:39</td><td>CoreWeave 官方 X 發出財務長聲明：已定價</td><td>A</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small muted">交割狀態：公司只說「priced」。EDGAR 至 12/3 只有 Form 4／144，無本案 8-K（SPV 結構，推論為可能不需申報）。</p>
+</section>
+
+<section class="chapter" id="ch-5">
+  <div class="ch-num">05</div>
+  <h2>為何訂單超過 100 億</h2>
+  <h3>事實</h3>
+  <ul>
+    <li>投資級：Fitch A-(EXP)、Morningstar DBRS (P)A(low)（A）；IFR 另報 Moody’s Baa1（C）。</li>
+    <li>Meta take-or-pay：付款與使用量無關，Meta 不得因服務表現解約（Fitch・A）。全額攤還、無再融資風險；CoreWeave 破產不連帶違約，Meta 或貸款人可換營運商（DBRS・A）。</li>
+    <li>至少 95% 浮動利率債務須避險（Fitch・DBRS・A）。</li>
+    <li>價格：S+300、OID 98.75，前兩年不可贖回、第 3 年 103、之後 101（PitchBook・C）。IFR 引述：「sold to a different market: the institutional term loan B market」。</li>
+    <li>供給稀缺：美國槓桿貸款 11 月新發行僅 286 億（PitchBook LCD 摘要・C）；美歐 CLO 籌備倉位創紀錄、新增擔保貸款供給受抑（Janus Henderson 11/30・C）。</li>
+  </ul>
+  <h3>推論</h3>
+  <ul>
+    <li><span class="tag infer">推論</span>投資級評級卻給接近 BB 級貸款的利差與贖回保護，加上新貸款稀缺，CLO 與貸款基金搶購。</li>
+    <li><span class="tag infer">推論</span>銀團貸款常超額下單以防被砍配額，100 億不等於 100 億真實資金；本案無來源量化膨脹程度。</li>
+  </ul>
+</section>
+
+<section class="chapter" id="ch-6">
+  <div class="ch-num">06</div>
+  <h2>為何是 43 億，為何不是 45 億</h2>
+  <h3>事實</h3>
+  <ul>
+    <li>規則：Fitch「Debt is resized, if necessary, to achieve a projected DSCR of at least 1.20x」（A）；每次提領 90% loan-to-cost（PitchBook・C）；DBRS：「debt and equity, sized to a… DSCR of 1.20x」、一次撥款至 escrow（A）。</li>
+    <li>先例：DDTL 4.0 先借約 75 億，資產穩定後才增至 85 億（公司新聞稿・A）。</li>
+    <li>順序：Bloomberg 11/25「$4.5 billion」→ 11/30 開賣即 $4.3B → Fitch 摘要寫「up to $4.5 billion」但評級表列 USD 4.33bn → DBRS「approximately $4.3 billion」→ 定價 4.347B。</li>
+    <li>縮減發生在開賣前，不是因需求不足；100 億訂單沒有加碼，只換來利差 325→300bp。</li>
+    <li>沒有任何來源提到另有一檔 1.5–2 億分券：PitchBook、IFR、DBRS 都只描述單一 TLB、單次撥款。</li>
+    <li><strong>沒有任何來源直接解釋 45→43 億的原因。</strong></li>
+  </ul>
+  <h3>差額假說（全是推論，依可能性排序）</h3>
+  <ol>
+    <li><span class="tag infer">推論</span><strong>依 DSCR 重算（最可能）</strong>：45 億只是上限；利率假設升高則可借額下降。粗算（65 個月等額攤還）利率 7.0%→7.6–8.0%，4.5B 降到約 4.39–4.43B，只能解釋約 0.7–1.1 億，其餘無法驗證。</li>
+    <li><span class="tag infer">推論</span><strong>成本較低、90% LTC 上限下降</strong>：4.347B÷59,688＝每顆約 7.28 萬美元債務；若受 90% 約束，總成本至少約 48.3 億、CoreWeave 自出資至少約 4.8 億（自算）。</li>
+    <li><span class="tag infer">推論</span>CoreWeave 多出資、少借債（無證據）。</li>
+    <li><span class="tag infer">推論</span>Fitch 43.3 億與最終 43.47 億差約 1,700 萬：費用、折價或四捨五入（無證據）。</li>
+    <li><span class="tag infer">推論</span>差額由另一分券補足：無來源支持，可能性低。</li>
+  </ol>
+</section>
+
+<section class="chapter" id="ch-7">
+  <div class="ch-num">07</div>
+  <h2>缺口</h2>
+  <ul>
+    <li>Fitch、DBRS、Moody’s 完整付費報告未取得：Meta Order Form 5 合約金額、GPU 單價、股權出資額、DSCR 模型利率假設皆無法核實。</li>
+    <li>本案 Moody’s 原始新聞稿未取得。</li>
+    <li>無 TRACE 與 CDS 原始數據；債價與殖利率取自 Bloomberg 轉載。</li>
+    <li>PitchBook 全文與 Bloomberg 11/30 原文為付費牆，只取得摘要。</li>
+    <li>未取得 YouTube 投影片原圖，表格與圖表依使用者轉錄判讀。</li>
+    <li>交割日未知；本案無 8-K 或新聞稿。</li>
+  </ul>
+</section>
+
+<section class="chapter" id="ch-8">
+  <div class="ch-num">08</div>
+  <h2>來源</h2>
+  <ul class="sources">
+    <li><a href="https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm">CoreWeave 10-Q（2026-09-30）</a><span class="site">SEC EDGAR・2026-11-12 申報</span></li>
+    <li><a href="https://www.sec.gov/Archives/edgar/data/1769628/000176962826000461/coreweave3q26earningspress.htm">CoreWeave Q3 2026 財報新聞稿</a><span class="site">SEC EDGAR 8-K・2026-11-10</span></li>
+    <li><a href="https://www.sec.gov/Archives/edgar/data/1769628/000176962826000291/crwv-20260618.htm">9.625% 2032 債 8-K</a><span class="site">SEC EDGAR・2026-06-18</span></li>
+    <li><a href="https://investors.coreweave.com/news/news-details/2026/CoreWeave-Announces-Pricing-of-1-25-Billion-of-Senior-Notes-and-2-Billion-of-Senior-Notes/">債券定價新聞稿</a><span class="site">CoreWeave IR・2026-06-11</span></li>
+    <li><a href="https://investors.coreweave.com/news/news-details/2026/CoreWeave-Closes-Landmark-8-5-Billion-Financing-Facility-Achieving-First-Investment-Grade-Rated-GPU-backed-Financing/default.aspx">DDTL 4.0 新聞稿</a><span class="site">CoreWeave IR・2026-03-31</span></li>
+    <li><a href="https://x.com/CoreWeave/status/2129299698246906187">財務長 Nitin Agrawal 聲明</a><span class="site">CoreWeave 官方 X・2026-12-06 03:39 台北</span></li>
+    <li><a href="https://www.fitchratings.com/research/infrastructure-project-finance/fitch-expects-to-rate-coreweave-financing-ddtl-iv-v-llc-senior-secured-term-loan-at-a-exp-01-12-2026">Fitch：A-(EXP)</a><span class="site">Fitch Ratings・2026-12-01 ET</span></li>
+    <li><a href="https://dbrs.morningstar.com/research/494748/morningstar-dbrs-assigns-provisional-credit-ratings-of-p-a-low-with-stable-trends-to-coreweave-financing-ddtl-iv-v-llc">Morningstar DBRS：(P)A(low)</a><span class="site">Morningstar DBRS・2026-12-01</span></li>
+    <li><a href="https://www.ifre.com/loans/2521897/coreweave-pays-a-premium-to-land-us4.35bn-meta-backed-chip-loan">CoreWeave pays a premium to land US$4.35bn Meta-backed chip loan</a><span class="site">IFR 2662・2026-12-05</span></li>
+    <li><a href="https://finance.yahoo.com/technology/ai/articles/coreweave-cuts-4-3-billion-192309013.html">CoreWeave Cuts $4.3 Billion Loan Cost as Orders Top $10 Billion</a><span class="site">Bloomberg 經 Yahoo Finance・2026-12-03 美東</span></li>
+    <li><a href="https://finance.yahoo.com/markets/stocks/articles/coreweave-banks-sell-4-5-172523161.html">CoreWeave’s Banks to Sell $4.5 Billion Meta-Tied Loan Next Week</a><span class="site">Bloomberg 經 Yahoo Finance・2026-11-25 美東</span></li>
+    <li><a href="https://www.zaobao.com.sg/en/finance/world/coreweave-brings-forward-deadline-oversubscribed-us4-3-billion-loan">CoreWeave brings forward deadline for oversubscribed US$4.3 billion loan</a><span class="site">聯合早報（Bloomberg 轉載）・2026-12-03 11:41 新加坡</span></li>
+    <li><a href="https://qz.com/coreweave-ai-chip-loan-orders-meta-120226">CoreWeave AI chip loan draws more than $8 billion in orders</a><span class="site">Quartz（引 Bloomberg）・2026-12-02</span></li>
+    <li><a href="https://pitchbook.com/news/articles/coreweave-launches-4-3b-leveraged-loan-to-finance-gpus">CoreWeave launches $4.3B leveraged loan to finance GPUs</a><span class="site">PitchBook・2026-12-01</span></li>
+    <li><a href="https://markets.newyorkfed.org/api/rates/secured/sofr/search.json?startDate=2026-11-20&amp;endDate=2026-12-05">SOFR 日資料</a><span class="site">紐約聯準會</span></li>
+  </ul>
+  <div class="note info">
+    <strong>免責聲明。</strong>
+    本頁僅整理公開資料並查證，不構成投資建議。標示「推論」或「自算」的數字由引用來源推得，非來源說法。資料截至 2026-12-06 22:30（台北時間）。
+  </div>
+</section>
+</main>
+</div>
+<script>
+(function () {
+  var toc = document.getElementById("toc-list");
+  var jump = document.getElementById("mobile-jump");
+  var chapters = document.querySelectorAll("section.chapter");
+  chapters.forEach(function (ch, i) {
+    var title = ch.querySelector("h2");
+    if (!title) return;
+    var li = document.createElement("li");
+    var a = document.createElement("a");
+    a.href = "#" + ch.id;
+    a.textContent = title.textContent;
+    li.appendChild(a);
+    toc.appendChild(li);
+    var opt = document.createElement("option");
+    opt.value = ch.id;
+    opt.textContent = (i + 1) + ". " + title.textContent;
+    jump.appendChild(opt);
+  });
+  jump.addEventListener("change", function () {
+    var el = document.getElementById(jump.value);
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  if ("IntersectionObserver" in window) {
+    var links = toc.querySelectorAll("a");
+    var map = {};
+    links.forEach(function (a) { map[a.getAttribute("href").slice(1)] = a; });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          links.forEach(function (a) { a.classList.remove("active"); });
+          var hit = map[en.target.id];
+          if (hit) hit.classList.add("active");
+        }
+      });
+    }, { rootMargin: "0px 0px -70% 0px", threshold: 0.1 });
+    chapters.forEach(function (ch) { io.observe(ch); });
+  }
+})();
+</script>
+</body>
+</html>

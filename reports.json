@@ -1,6 +1,18 @@
 {
-  "lastUpdated": "2026-12-02",
+  "lastUpdated": "2026-12-06",
   "reports": [
+    {
+      "title": "CoreWeave 43 億美元 Meta 擔保貸款：投影片查證與規模分析",
+      "slug": "CRWV_Meta_Loan_Factcheck_2026",
+      "path": "CRWV_Meta_Loan_Factcheck_2026.html",
+      "date": "2026-12-06",
+      "ticker": "CRWV",
+      "summary": "查證投影片的認購熱度、利率與債券殖利率：數字沒有捏造，但「2.3 倍」是推算、「提前 5 小時」與 100 億訂單被併成一格、字幕把貸款說成債券。並分析為何訂單超過 100 億、最終規模 43.47 億、為何不是 45 億（差額原因無來源）。資料截至 2026-12-06 22:30（台北時間）。",
+      "tags": [
+        "信用市場",
+        "事實查核"
+      ]
+    },
     {
       "title": "GTC Washington, D.C. 2026：值得追的七個投資敘事",
       "slug": "NVDA_GTC_DC_2026_Narratives",
