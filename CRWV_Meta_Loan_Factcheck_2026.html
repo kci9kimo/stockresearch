@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CoreWeave 43 億美元 Meta 擔保貸款：投影片查證與規模分析</title>
-<meta name="description" content="數字沒有捏造，但「認購熱度」併了兩天的報導、「2.3 倍」是自己算的、字幕把貸款說成債券；規模被 DSCR 1.20x／90% LTC 鎖住，45→43 億原因無來源。資料截至 2026-12-06 22:30（台北時間）。">
+<meta name="description" content="查證投影片數字；另以「毒藥」為空方前提，分析風險如何從 SPV 轉移到母公司股東與無擔保債權人。資料截至 2026-12-06 22:30（台北時間）。">
 <meta property="og:title" content="CoreWeave 43 億美元 Meta 擔保貸款：投影片查證與規模分析">
-<meta property="og:description" content="數字沒有捏造，但「認購熱度」併了兩天的報導、「2.3 倍」是自己算的、字幕把貸款說成債券；規模被 DSCR 1.20x／90% LTC 鎖住，45→43 億原因無來源。資料截至 2026-12-06 22:30（台北時間）。">
+<meta property="og:description" content="查證投影片數字；另以「毒藥」為空方前提，分析風險如何從 SPV 轉移到母公司股東與無擔保債權人。資料截至 2026-12-06 22:30（台北時間）。">
 <meta name="theme-color" content="#141413">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0f17'/%3E%3Cpath d='M12 44 L24 32 L33 38 L52 18' stroke='%23e9b35a' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='52' cy='18' r='5' fill='%2347d1bd'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -163,7 +163,7 @@
 <header class="hero">
   <div class="eyebrow">資料截至 2026-12-06 22:30（台北時間）・繁體中文查證報告</div>
   <h1>CoreWeave 43 億美元 Meta 擔保貸款：投影片查證與規模分析</h1>
-  <p class="lede">數字沒有捏造，但「認購熱度」那格把兩天的報導併在一起、「2.3 倍」是自己算的、字幕把貸款說成債券。規模被 DSCR 1.20x／90% LTC 鎖住，100 億訂單只壓低了利差；45→43 億發生在開賣前，原因無任何來源說明。</p>
+  <p class="lede">數字沒有捏造，但「認購熱度」那格把兩天的報導併在一起、「2.3 倍」是自己算的、字幕把貸款說成債券。規模被 DSCR 1.20x／90% LTC 鎖住，100 億訂單只壓低了利差；45→43 億發生在開賣前，原因無任何來源說明。另以「毒藥」為空方前提，分析誰賠、誰先受害、怎麼發作——這不是已查證事實，「故意」無證據。</p>
   <div class="legend-tags" aria-label="內容標示說明">
     <span><span class="tag fact">事實</span>有來源與等級</span>
     <span><span class="tag infer">推論</span>研究者推算，非來源說法</span>
@@ -181,7 +181,8 @@
     <li><span class="tag fact">事實</span>「提前 5 小時」發生在訂單僅 &gt;80 億時（12/2 美東）；100 億是隔天才報。投影片把兩者併成一格。</li>
     <li><span class="tag fact">事實</span>字幕「GPU 擔保的相關債券」有誤：這是定期貸款（term loan B／DDTL）。</li>
     <li><span class="tag fact">事實</span>額度由 DSCR ≥1.20x 與 90% loan-to-cost 決定；多餘需求只用來壓價（325→300bp）。</li>
-    <li><span class="tag fact">事實</span>45→43 億在開賣前就發生；<strong>沒有任何來源解釋差額</strong>，見第 06 章。</li>
+    <li><span class="tag fact">事實</span>45→43 億在開賣前就發生；<strong>沒有任何來源解釋差額</strong>，見第 07 章。</li>
+    <li><span class="tag infer">推論</span>若以「毒藥」為前提：風險沒被消滅，只是從貸款人轉到母公司股東與無擔保債權人。見第 03 章。這不是已查證事實，「故意」無證據。</li>
   </ul>
 </section>
 
@@ -206,8 +207,60 @@
   </table></div>
 </section>
 
-<section class="chapter" id="ch-3">
+
+<section class="chapter" id="ch-poison">
   <div class="ch-num">03</div>
+  <h2>前提：這是包裝過的毒藥——誰賠、誰受害、怎麼發作</h2>
+  <div class="note danger">
+    <strong>本章以「毒藥」為分析前提（空方觀點），非已查證事實；「故意」無證據。</strong>
+    以下「事實」附來源與等級；「推論」是在此前提下的論點，不是來源說法。
+  </div>
+
+  <h3>1. 誰賠</h3>
+  <ul>
+    <li><span class="tag fact">事實</span>Meta 的義務是 take-or-pay 合約付款：與使用量無關，不得因服務表現解約（Fitch・A）。</li>
+    <li><span class="tag infer">推論</span>Meta 不是貸款保證人，不擔保本息；只付合約款。沒有來源寫「Meta 保證這筆貸款」。</li>
+    <li><span class="tag fact">事實</span>還款路徑：Meta 付款 → 破產隔離 SPV；CoreWeave 破產不連帶違約，Meta 或貸款人可更換營運商（DBRS・A）。</li>
+    <li><span class="tag fact">事實</span>擔保品含 59,688 顆 GB300（Fitch・A）。</li>
+    <li><span class="tag infer">推論</span>若合約中斷，貸款人只能處分 GPU；二手價值折舊快，殘值可能遠低於未償本金。</li>
+  </ul>
+
+  <h3>2. 毒在哪（前提下的論點）</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>論點</th><th>內容</th><th>標示</th></tr></thead>
+    <tbody>
+      <tr><td>評級套利</td><td>母公司 Fitch BB-（A），營業利益只夠付 0.24 倍利息（Q3 新聞稿，自算・A）。SPV 貸款評 Fitch A-（A），以更低利差借到錢。風險沒消失，只是換地方。</td><td><span class="tag fact">事實</span>結構與數字；<span class="tag infer">推論</span>「套利／轉移」</td></tr>
+      <tr><td>結構性次順位</td><td>最好的現金流（Meta 合約）先鎖給 SPV 貸款人（Fitch／DBRS 擔保與優先順位・A）。母公司無擔保債權人拿剩餘：2032 年 9.625% 債殖利率約 15.2%（Bloomberg 12/3・C）。股東更後面。</td><td><span class="tag fact">事實</span>擔保順位與殖利率；<span class="tag infer">推論</span>「剩餘索償」的後果</td></tr>
+      <tr><td>同一套模板連用</td><td>8 筆 DDTL 合計約 340.5 億（IFR「just over US$34bn」；申報加總 340.47 億・A／B）。母公司債務本金 475.05 億，2027 年到期 109.74 億，現金 41.22 億（10-Q・A）。</td><td><span class="tag fact">事實</span></td></tr>
+      <tr><td>相關性押注</td><td>GPU 殘值、Meta 的 AI 支出、整體 AI 需求會一起走弱。</td><td><span class="tag infer">推論</span></td></tr>
+      <tr><td>擔保品過時 vs 6 年期</td><td>貸款 6 年（Bloomberg／PitchBook・B）；Fitch：合約合計約 5.4 年、債務在合約期內攤完，不依賴再出租或升級（A）。晶片迭代仍可能讓殘值崩得比模型快。</td><td><span class="tag fact">事實</span>年期與攤還設計；<span class="tag infer">推論</span>過時風險被低估</td></tr>
+      <tr><td>最終承受人</td><td>買方是機構定期貸款市場／CLO 與貸款基金（IFR・C）。損失最終可能落到基金投資人，含零售管道。</td><td><span class="tag fact">事實</span>銷售對象；<span class="tag infer">推論</span>終端承受人</td></tr>
+      <tr><td>成本在上升</td><td>本案 S+300，比 3 月同結構 DDTL 4.0 的 S+225 寬 75bp（10-Q・A；IFR・C）。</td><td><span class="tag fact">事實</span></td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>3. 誰先中毒（損失順序）</h3>
+  <ol>
+    <li><span class="tag infer">推論</span>CoreWeave 在 SPV 的股權：若受 90% loan-to-cost 約束（PitchBook・C），股權至少約 10%，約 4.8 億（自算，未見官方股權數字）。</li>
+    <li><span class="tag infer">推論</span>母公司無擔保債權人（含 2032 年 9.625% 債）。</li>
+    <li><span class="tag infer">推論</span>SPV 貸款人最後：有第一順位擔保、Meta 現金流與營運商替換權（Fitch／DBRS・A），但不是零風險。</li>
+  </ol>
+
+  <h3>4. 發作條件／觀察指標</h3>
+  <ul>
+    <li><strong>最大缺口：</strong>Meta 合約的終止與不可抗力條款未公開（完整評級報告付費牆）。沒有這段，無法判斷「Meta 什麼情況下可以停付」。</li>
+    <li>Meta 削減資本支出或延後 AI 基礎設施。</li>
+    <li>GB300 二手價格。</li>
+    <li>CoreWeave 2027 年 109.74 億到期如何再融資（10-Q・A）。</li>
+    <li>母公司債券殖利率與 CDS；後續 DDTL 利差；評級行動。</li>
+  </ul>
+
+  <h3>5. 反方論點（短）</h3>
+  <p>這是標準專案融資，不是把垃圾債重新包裝：單一投資級交易對手（Meta，Moody's 3 月評 Aa3，僅搜尋摘要）、全額攤還、至少 95% 避險（Fitch／DBRS・A）、沒有 2008 年那種把差資產再切層出售的做法，貸款人看得到擔保與合約結構。風險在母公司與無擔保債，不必然等於這筆 SPV 貸款會違約。</p>
+</section>
+
+<section class="chapter" id="ch-4">
+  <div class="ch-num">04</div>
   <h2>投影片查證表</h2>
   <p class="small muted">頻道「股市先修班」，標題「CoreWeave融資順利 認購逾2.3倍」。</p>
   <div class="table-wrap"><table>
@@ -230,8 +283,8 @@
   </table></div>
 </section>
 
-<section class="chapter" id="ch-4">
-  <div class="ch-num">04</div>
+<section class="chapter" id="ch-5">
+  <div class="ch-num">05</div>
   <h2>時間線</h2>
   <div class="table-wrap"><table>
     <thead><tr><th>時間</th><th>事件</th><th>來源・等級</th></tr></thead>
@@ -248,8 +301,8 @@
   <p class="small muted">交割狀態：公司只說「priced」。EDGAR 至 12/3 只有 Form 4／144，無本案 8-K（SPV 結構，推論為可能不需申報）。</p>
 </section>
 
-<section class="chapter" id="ch-5">
-  <div class="ch-num">05</div>
+<section class="chapter" id="ch-6">
+  <div class="ch-num">06</div>
   <h2>為何訂單超過 100 億</h2>
   <h3>事實</h3>
   <ul>
@@ -266,8 +319,8 @@
   </ul>
 </section>
 
-<section class="chapter" id="ch-6">
-  <div class="ch-num">06</div>
+<section class="chapter" id="ch-7">
+  <div class="ch-num">07</div>
   <h2>為何是 43 億，為何不是 45 億</h2>
   <h3>事實</h3>
   <ul>
@@ -288,8 +341,8 @@
   </ol>
 </section>
 
-<section class="chapter" id="ch-7">
-  <div class="ch-num">07</div>
+<section class="chapter" id="ch-8">
+  <div class="ch-num">08</div>
   <h2>缺口</h2>
   <ul>
     <li>Fitch、DBRS、Moody’s 完整付費報告未取得：Meta Order Form 5 合約金額、GPU 單價、股權出資額、DSCR 模型利率假設皆無法核實。</li>
@@ -301,8 +354,8 @@
   </ul>
 </section>
 
-<section class="chapter" id="ch-8">
-  <div class="ch-num">08</div>
+<section class="chapter" id="ch-9">
+  <div class="ch-num">09</div>
   <h2>來源</h2>
   <ul class="sources">
     <li><a href="https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm">CoreWeave 10-Q（2026-09-30）</a><span class="site">SEC EDGAR・2026-11-12 申報</span></li>
