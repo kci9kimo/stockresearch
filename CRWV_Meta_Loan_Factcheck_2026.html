@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CoreWeave 43 億美元 Meta 擔保貸款：投影片查證與規模分析</title>
-<meta name="description" content="查證投影片數字；另以「毒藥」為空方前提，分析風險如何從 SPV 轉移到母公司股東與無擔保債權人。資料截至 2026-12-06 22:30（台北時間）。">
-<meta property="og:title" content="CoreWeave 43 億美元 Meta 擔保貸款：投影片查證與規模分析">
-<meta property="og:description" content="查證投影片數字；另以「毒藥」為空方前提，分析風險如何從 SPV 轉移到母公司股東與無擔保債權人。資料截至 2026-12-06 22:30（台北時間）。">
+<title>CoreWeave 43 億美元 Meta 貸款：手法、意義、風險</title>
+<meta name="description" content="手法：BB- 母公司把風險裝進 Meta 合約、包成 A- 貸款。意義、還款來源、毒藥前提、100 億／43 億／45 億、投影片查證。資料截至 2026-12-06 22:40（台北時間）。">
+<meta property="og:title" content="CoreWeave 43 億美元 Meta 貸款：手法、意義、風險">
+<meta property="og:description" content="手法：BB- 母公司把風險裝進 Meta 合約、包成 A- 貸款。意義、還款來源、毒藥前提、100 億／43 億／45 億、投影片查證。資料截至 2026-12-06 22:40（台北時間）。">
 <meta name="theme-color" content="#141413">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0f17'/%3E%3Cpath d='M12 44 L24 32 L33 38 L52 18' stroke='%23e9b35a' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='52' cy='18' r='5' fill='%2347d1bd'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -144,6 +144,29 @@
     body { font-size: 11.5pt; }
     a { color: inherit; text-decoration: none; }
   }
+
+  .verdict { font-size: 21px; line-height: 1.6; font-weight: 700; max-width: 34em; margin: 8px 0 10px; }
+  .flow { display: flex; flex-direction: column; align-items: stretch; max-width: 30em; margin: 14px 0; }
+  .flow .box { border: 2px solid var(--border); border-radius: var(--radius); padding: 10px 14px; line-height: 1.5; font-size: 15.5px; }
+  .flow .box b { display: block; font-size: 16.5px; }
+  .flow .box.parent { background: var(--danger-bg); border-color: var(--danger-border); }
+  .flow .box.spv { background: #e3efff; border-color: var(--blue-soft); }
+  .flow .box.meta { background: #e6f4ea; border-color: #a9d6b8; }
+  .flow .arr { text-align: center; color: var(--text-2); font-size: 14px; padding: 4px 0; }
+  .flow .arr::before { content: "↓ "; font-weight: 800; color: var(--blue); }
+  ul.tight, ol.tight { margin: 6px 0 10px; padding-left: 1.3em; max-width: 40em; }
+  ul.tight li, ol.tight li { margin: 4px 0; }
+  .g { display: inline-block; font-size: 11px; line-height: 1; padding: 2px 5px; margin-left: 4px; border-radius: 4px; background: var(--surface-3); color: var(--text-2); font-family: var(--mono); vertical-align: 1px; }
+  .src { font-size: 13px; color: var(--text-3); }
+  .counter { background: var(--surface-2); border-radius: var(--radius); padding: 10px 14px; max-width: 40em; }
+  table.slim td:first-child { white-space: normal; min-width: 9em; }
+  .v { display: inline-block; font-weight: 700; padding: 1px 7px; border-radius: 6px; font-size: 14px; }
+  .v.ok { background: #e2f3e8; color: #17653a; }
+  .v.mid { background: #fff4dc; color: #6b4a00; }
+  .v.bad { background: var(--red-soft); color: #8a1f1e; }
+  details summary { cursor: pointer; font-weight: 700; padding: 6px 0; }
+  section.chapter { padding-top: 34px; }
+  h3 { margin: 18px 0 4px; font-size: 17px; }
 </style>
 </head>
 <body>
@@ -161,223 +184,160 @@
 </nav>
 <main>
 <header class="hero">
-  <div class="eyebrow">資料截至 2026-12-06 22:30（台北時間）・繁體中文查證報告</div>
-  <h1>CoreWeave 43 億美元 Meta 擔保貸款：投影片查證與規模分析</h1>
-  <p class="lede">數字沒有捏造，但「認購熱度」那格把兩天的報導併在一起、「2.3 倍」是自己算的、字幕把貸款說成債券。規模被 DSCR 1.20x／90% LTC 鎖住，100 億訂單只壓低了利差；45→43 億發生在開賣前，原因無任何來源說明。另以「毒藥」為空方前提，分析誰賠、誰先受害、怎麼發作——這不是已查證事實，「故意」無證據。</p>
-  <div class="legend-tags" aria-label="內容標示說明">
-    <span><span class="tag fact">事實</span>有來源與等級</span>
-    <span><span class="tag infer">推論</span>研究者推算，非來源說法</span>
-  </div>
-  <p class="small muted">等級：A＝官方／申報／評級機構原文；B＝兩家以上獨立原始報導；C＝單一來源；D＝未證實。時間皆為台北時間；美東時間會註明。</p>
+  <h1>CoreWeave 43 億美元 Meta 貸款：手法、意義、風險</h1>
+  <p class="verdict">把 BB- 母公司的風險，裝進 Meta 合約，包成 A- 貸款。條件是真的；風險沒消失，轉給了母公司股東與無擔保債權人。</p>
+  <p class="small muted">資料截至 2026-12-06 22:40 台北｜非投資建議｜標「推論」者為分析，非來源說法</p>
 </header>
 
-<section class="chapter" id="ch-1">
-  <div class="ch-num">01</div>
-  <h2>結論</h2>
-  <ul>
-    <li><span class="tag fact">事實</span>43 億、SOFR+3.00%、已定價：CoreWeave 財務長自己確認（A）。</li>
-    <li><span class="tag fact">事實</span>「超過 100 億訂單」有 Bloomberg 與 IFR 兩家獨立報導（B），皆為匿名消息；公司沒確認。</li>
-    <li><span class="tag infer">推論</span>「2.3 倍」＝10÷4.347，不在任何原始報導或財務長聲明裡。</li>
-    <li><span class="tag fact">事實</span>「提前 5 小時」發生在訂單僅 &gt;80 億時（12/2 美東）；100 億是隔天才報。投影片把兩者併成一格。</li>
-    <li><span class="tag fact">事實</span>字幕「GPU 擔保的相關債券」有誤：這是定期貸款（term loan B／DDTL）。</li>
-    <li><span class="tag fact">事實</span>額度由 DSCR ≥1.20x 與 90% loan-to-cost 決定；多餘需求只用來壓價（325→300bp）。</li>
-    <li><span class="tag fact">事實</span>45→43 億在開賣前就發生；<strong>沒有任何來源解釋差額</strong>，見第 07 章。</li>
-    <li><span class="tag infer">推論</span>若以「毒藥」為前提：風險沒被消滅，只是從貸款人轉到母公司股東與無擔保債權人。見第 03 章。這不是已查證事實，「故意」無證據。</li>
-  </ul>
-</section>
-
-<section class="chapter" id="ch-2">
-  <div class="ch-num">02</div>
-  <h2>紅旗（先看這裡）</h2>
-  <div class="note danger">
-    <strong>貸款本身條件好，不代表母公司健康。</strong>以下全是 CoreWeave 母公司層級的事實。
+<section class="chapter" id="s-how">
+  <h2>手法</h2>
+  <div class="flow">
+    <div class="box parent"><b>CoreWeave 母公司</b>BB-，利息都付不起</div>
+    <div class="arr">成立 100% 持有的 SPV</div>
+    <div class="box spv"><b>SPV（破產隔離）</b>借 43 億｜A- 投資級｜S+300</div>
+    <div class="arr">買</div>
+    <div class="box spv"><b>59,688 顆 GB300</b>放在喬治亞州 Dalton</div>
+    <div class="arr">租給</div>
+    <div class="box meta"><b>Meta</b>take-or-pay，不用也要付</div>
+    <div class="arr">Meta 付款，先進 SPV</div>
+    <div class="box spv"><b>① 電費、機房租金、營運費</b></div>
+    <div class="arr">再</div>
+    <div class="box spv"><b>② 還貸款本息</b>現金流要達本息的 1.20 倍</div>
+    <div class="arr">剩下的才</div>
+    <div class="box parent"><b>回到 CoreWeave</b></div>
   </div>
-  <div class="table-wrap"><table>
-    <thead><tr><th>紅旗</th><th>數字</th><th>來源・等級</th></tr></thead>
-    <tbody>
-      <tr><td>利息蓋不住</td><td class="num">營業利益 2.07 億 vs 淨利息 8.46 億＝0.24x；調整後 EBITDA/利息 2.7x（自算）</td><td>Q3 財報新聞稿 8-K，2026-11-10（美東）・A</td></tr>
-      <tr><td>債務與到期</td><td class="num">本金 475.05 億；2027 年到期 109.74 億；現金 41.22 億（另受限現金 22.82 億）</td><td>10-Q（2026-09-30），2026-11-12 申報（美東）・A</td></tr>
-      <tr><td>資本支出 vs 現金流</td><td class="num">2026 預估 370–390 億；前 9 月營運現金流 56.4 億、資本支出 235.6 億</td><td>新聞稿・10-Q・A</td></tr>
-      <tr><td>母公司非投資級</td><td class="num">Fitch BB-/Positive</td><td>Fitch 2026-12-02 台北・A</td></tr>
-      <tr><td>無擔保債殖利率</td><td class="num">2032 年 9.625% 債 15.2%（12/3 美東；9% 2031 債 11/25 約 18%）</td><td>Bloomberg（Yahoo 轉載）・C</td></tr>
-      <tr><td>客戶集中</td><td class="num">Q3 兩大客戶占營收 30% 與 24%（未具名）</td><td>10-Q・A</td></tr>
-      <tr><td>比上一筆貴</td><td class="num">S+300 比 3 月同結構的 DDTL 4.0（S+225）寬 75bp</td><td>10-Q（S+225）・A；IFR（75bp）・C</td></tr>
-      <tr><td>資產被質押</td><td>越多 GPU／合約進 SPV，無擔保債權人與股東可追索資產越少</td><td>IFR 引述分析師・C</td></tr>
-    </tbody>
-  </table></div>
+  <p><span class="tag infer">推論</span>CoreWeave 只出約一成：90% loan-to-cost 下，約 4.8 億。</p>
+  <p class="src">來源：Fitch、DBRS（A）；90% 為 PitchBook（C）。</p>
 </section>
 
-
-<section class="chapter" id="ch-poison">
-  <div class="ch-num">03</div>
-  <h2>前提：這是包裝過的毒藥——誰賠、誰受害、怎麼發作</h2>
-  <div class="note danger">
-    <strong>本章以「毒藥」為分析前提（空方觀點），非已查證事實；「故意」無證據。</strong>
-    以下「事實」附來源與等級；「推論」是在此前提下的論點，不是來源說法。
-  </div>
-
-  <h3>1. 誰賠</h3>
-  <ul>
-    <li><span class="tag fact">事實</span>Meta 的義務是 take-or-pay 合約付款：與使用量無關，不得因服務表現解約（Fitch・A）。</li>
-    <li><span class="tag infer">推論</span>Meta 不是貸款保證人，不擔保本息；只付合約款。沒有來源寫「Meta 保證這筆貸款」。</li>
-    <li><span class="tag fact">事實</span>還款路徑：Meta 付款 → 破產隔離 SPV；CoreWeave 破產不連帶違約，Meta 或貸款人可更換營運商（DBRS・A）。</li>
-    <li><span class="tag fact">事實</span>擔保品含 59,688 顆 GB300（Fitch・A）。</li>
-    <li><span class="tag infer">推論</span>若合約中斷，貸款人只能處分 GPU；二手價值折舊快，殘值可能遠低於未償本金。</li>
-  </ul>
-
-  <h3>2. 毒在哪（前提下的論點）</h3>
-  <div class="table-wrap"><table>
-    <thead><tr><th>論點</th><th>內容</th><th>標示</th></tr></thead>
-    <tbody>
-      <tr><td>評級套利</td><td>母公司 Fitch BB-（A），營業利益只夠付 0.24 倍利息（Q3 新聞稿，自算・A）。SPV 貸款評 Fitch A-（A），以更低利差借到錢。風險沒消失，只是換地方。</td><td><span class="tag fact">事實</span>結構與數字；<span class="tag infer">推論</span>「套利／轉移」</td></tr>
-      <tr><td>結構性次順位</td><td>最好的現金流（Meta 合約）先鎖給 SPV 貸款人（Fitch／DBRS 擔保與優先順位・A）。母公司無擔保債權人拿剩餘：2032 年 9.625% 債殖利率約 15.2%（Bloomberg 12/3・C）。股東更後面。</td><td><span class="tag fact">事實</span>擔保順位與殖利率；<span class="tag infer">推論</span>「剩餘索償」的後果</td></tr>
-      <tr><td>同一套模板連用</td><td>8 筆 DDTL 合計約 340.5 億（IFR「just over US$34bn」；申報加總 340.47 億・A／B）。母公司債務本金 475.05 億，2027 年到期 109.74 億，現金 41.22 億（10-Q・A）。</td><td><span class="tag fact">事實</span></td></tr>
-      <tr><td>相關性押注</td><td>GPU 殘值、Meta 的 AI 支出、整體 AI 需求會一起走弱。</td><td><span class="tag infer">推論</span></td></tr>
-      <tr><td>擔保品過時 vs 6 年期</td><td>貸款 6 年（Bloomberg／PitchBook・B）；Fitch：合約合計約 5.4 年、債務在合約期內攤完，不依賴再出租或升級（A）。晶片迭代仍可能讓殘值崩得比模型快。</td><td><span class="tag fact">事實</span>年期與攤還設計；<span class="tag infer">推論</span>過時風險被低估</td></tr>
-      <tr><td>最終承受人</td><td>買方是機構定期貸款市場／CLO 與貸款基金（IFR・C）。損失最終可能落到基金投資人，含零售管道。</td><td><span class="tag fact">事實</span>銷售對象；<span class="tag infer">推論</span>終端承受人</td></tr>
-      <tr><td>成本在上升</td><td>本案 S+300，比 3 月同結構 DDTL 4.0 的 S+225 寬 75bp（10-Q・A；IFR・C）。</td><td><span class="tag fact">事實</span></td></tr>
-    </tbody>
-  </table></div>
-
-  <h3>3. 誰先中毒（損失順序）</h3>
-  <ol>
-    <li><span class="tag infer">推論</span>CoreWeave 在 SPV 的股權：若受 90% loan-to-cost 約束（PitchBook・C），股權至少約 10%，約 4.8 億（自算，未見官方股權數字）。</li>
-    <li><span class="tag infer">推論</span>母公司無擔保債權人（含 2032 年 9.625% 債）。</li>
-    <li><span class="tag infer">推論</span>SPV 貸款人最後：有第一順位擔保、Meta 現金流與營運商替換權（Fitch／DBRS・A），但不是零風險。</li>
-  </ol>
-
-  <h3>4. 發作條件／觀察指標</h3>
-  <ul>
-    <li><strong>最大缺口：</strong>Meta 合約的終止與不可抗力條款未公開（完整評級報告付費牆）。沒有這段，無法判斷「Meta 什麼情況下可以停付」。</li>
-    <li>Meta 削減資本支出或延後 AI 基礎設施。</li>
-    <li>GB300 二手價格。</li>
-    <li>CoreWeave 2027 年 109.74 億到期如何再融資（10-Q・A）。</li>
-    <li>母公司債券殖利率與 CDS；後續 DDTL 利差；評級行動。</li>
-  </ul>
-
-  <h3>5. 反方論點（短）</h3>
-  <p>這是標準專案融資，不是把垃圾債重新包裝：單一投資級交易對手（Meta，Moody's 3 月評 Aa3，僅搜尋摘要）、全額攤還、至少 95% 避險（Fitch／DBRS・A）、沒有 2008 年那種把差資產再切層出售的做法，貸款人看得到擔保與合約結構。風險在母公司與無擔保債，不必然等於這筆 SPV 貸款會違約。</p>
-</section>
-
-<section class="chapter" id="ch-4">
-  <div class="ch-num">04</div>
-  <h2>投影片查證表</h2>
-  <p class="small muted">頻道「股市先修班」，標題「CoreWeave融資順利 認購逾2.3倍」。</p>
-  <div class="table-wrap"><table>
-    <thead><tr><th>投影片說法</th><th>判定</th><th>證據</th><th>等級</th></tr></thead>
-    <tbody>
-      <tr><td>43 億、6 年期擔保聯貸</td><td>正確</td><td>財務長：「$4.3 billion delayed draw term loan」；Bloomberg 11/30 20:49、PitchBook 12/1 皆 6 年期；IFR 最終 US$4.347bn；Fitch 表列 USD 4.33bn</td><td>A（金額）／B（年期）</td></tr>
-      <tr><td>原估 45 億</td><td>正確，應為「最高 45 億」</td><td>Bloomberg 11/25（美東）「$4.5 billion loan sale」；Fitch「up to $4.5 billion」</td><td>B</td></tr>
-      <tr><td>以 Meta 合約下的 GPU 擔保</td><td>大致正確</td><td>Fitch 擔保清單：GB300 GPU、運算合約、託管協議、帳戶、借款 SPV 100% 股權——不只 GPU</td><td>B</td></tr>
-      <tr><td>資金用於採購輝達 GPU</td><td>正確</td><td>Fitch：買 59,688 顆 GB300，喬治亞州 Dalton；PitchBook：「partially finance」</td><td>B</td></tr>
-      <tr><td>認購超過 100 億美元</td><td>正確，但是「訂單」</td><td>Bloomberg 12/4 03:23「more than $10 billion in orders」；IFR「more than US$10bn of orders」；皆匿名</td><td>B</td></tr>
-      <tr><td>逾 2.3 倍</td><td>推算，非報導</td><td>Bloomberg、IFR、財務長均無「2.3」；只見 Crypto Briefing、Substack 等評論。10÷4.347＝2.30</td><td>推論</td></tr>
-      <tr><td>提前 5 小時收單</td><td>大致正確，時序被併</td><td>Bloomberg 12/2（美東）：截止改週四中午 ET，「five hours earlier than planned」，當時訂單 &gt;80 億；原截止 5 p.m. ET 來自 PitchBook；IFR 證實「accelerate the deadline」</td><td>「5 小時」C；「提前」B</td></tr>
-      <tr><td>利差由 3.25% 降到 3.00%</td><td>正確</td><td>財務長「SOFR + 3.00%」；IFR：IPT 325bp、OID 98.5–99，最終 300bp、OID 98.75</td><td>300bp A；收窄 B</td></tr>
-      <tr><td>估計年利率約 7%</td><td>大致正確，但只是票息</td><td>NY Fed SOFR 12/2＝3.99% → 6.99%；12/3＝3.93% → 6.93%（A）。計入 98.75 折價約 7.3–7.4%（自算）；Bloomberg 12/2 以初始條件算約 7.6%</td><td>A＋推論</td></tr>
-      <tr><td>2032 無擔保債殖利率約 15.2%</td><td>正確</td><td>債券＝9.625% Senior Notes，2032-07-15 到期，$1.25B，2026-06-11 定價、面額發行（公司新聞稿、8-K・A）；15.2% 出自 Bloomberg 12/3；以 79.25 反算 15.25%</td><td>債 A／殖利率 C</td></tr>
-      <tr><td>圖表：6/11 約 101 → 低點約 74 → 殖利率約 17%</td><td>大致吻合，無法逐點核對</td><td>6/11＝定價日；101 反算 9.4%、71.75 反算 17.75%；低點 71.75 出現在 11/23–27 那週（Bloomberg）。無 TRACE 資料</td><td>推論</td></tr>
-      <tr><td>字幕「GPU 擔保的相關債券」</td><td>有誤</td><td>財務長稱 DDTL；PitchBook 稱 term loan B</td><td>A／B</td></tr>
-      <tr><td>X 上流傳「財務長說訂單 100 億、2.3 倍」</td><td>張冠李戴</td><td>CoreWeave 官方 X（12/6 03:39）財務長聲明只講 43 億、已定價、SOFR+3.00%、第 8 筆 DDTL；沒有 100 億、2.3 倍、提前收單</td><td>A</td></tr>
-    </tbody>
-  </table></div>
-</section>
-
-<section class="chapter" id="ch-5">
-  <div class="ch-num">05</div>
-  <h2>時間線</h2>
-  <div class="table-wrap"><table>
-    <thead><tr><th>時間</th><th>事件</th><th>來源・等級</th></tr></thead>
-    <tbody>
-      <tr><td>6/11（美東）</td><td>發行 9.625% 2032 美元債 $1.25B，面額發行</td><td>公司新聞稿・A</td></tr>
-      <tr><td>11/25（美東）</td><td>Bloomberg：銀行準備賣 $4.5B 貸款，初步收益率 7%–7.5%，「could change」</td><td>C</td></tr>
-      <tr><td>11/30 20:49</td><td>Bloomberg：以 $4.3B 開賣（Morgan Stanley、MUFG）；同日 Fitch 評等委員會；12/1 PitchBook：S+325、OID 98.5–99、12/3 5 p.m. ET 截止</td><td>B</td></tr>
-      <tr><td>12/2（美東）</td><td>Bloomberg：訂單 &gt;80 億，截止提前至週四中午 ET（台北 12/4 01:00），早 5 小時</td><td>C</td></tr>
-      <tr><td>12/4 03:23</td><td>Bloomberg：訂單 &gt;100 億，利差收窄至 S+300、OID 98.75</td><td>B（與 IFR）</td></tr>
-      <tr><td>12/5（期刊日）</td><td>IFR 2662：募得 US$4.347bn，300bp／98.75</td><td>C</td></tr>
-      <tr><td>12/6 03:39</td><td>CoreWeave 官方 X 發出財務長聲明：已定價</td><td>A</td></tr>
-    </tbody>
-  </table></div>
-  <p class="small muted">交割狀態：公司只說「priced」。EDGAR 至 12/3 只有 Form 4／144，無本案 8-K（SPV 結構，推論為可能不需申報）。</p>
-</section>
-
-<section class="chapter" id="ch-6">
-  <div class="ch-num">06</div>
-  <h2>為何訂單超過 100 億</h2>
-  <h3>事實</h3>
-  <ul>
-    <li>投資級：Fitch A-(EXP)、Morningstar DBRS (P)A(low)（A）；IFR 另報 Moody’s Baa1（C）。</li>
-    <li>Meta take-or-pay：付款與使用量無關，Meta 不得因服務表現解約（Fitch・A）。全額攤還、無再融資風險；CoreWeave 破產不連帶違約，Meta 或貸款人可換營運商（DBRS・A）。</li>
-    <li>至少 95% 浮動利率債務須避險（Fitch・DBRS・A）。</li>
-    <li>價格：S+300、OID 98.75，前兩年不可贖回、第 3 年 103、之後 101（PitchBook・C）。IFR 引述：「sold to a different market: the institutional term loan B market」。</li>
-    <li>供給稀缺：美國槓桿貸款 11 月新發行僅 286 億（PitchBook LCD 摘要・C）；美歐 CLO 籌備倉位創紀錄、新增擔保貸款供給受抑（Janus Henderson 11/30・C）。</li>
-  </ul>
-  <h3>推論</h3>
-  <ul>
-    <li><span class="tag infer">推論</span>投資級評級卻給接近 BB 級貸款的利差與贖回保護，加上新貸款稀缺，CLO 與貸款基金搶購。</li>
-    <li><span class="tag infer">推論</span>銀團貸款常超額下單以防被砍配額，100 億不等於 100 億真實資金；本案無來源量化膨脹程度。</li>
+<section class="chapter" id="s-why">
+  <h2>意義：為什麼這樣做</h2>
+  <ul class="tight">
+    <li>沒錢自己買：現金 41.2 億，一年資本支出 370–390 億。<span class="g">A</span></li>
+    <li>自己名義借：2032 年債殖利率約 15.2%。<span class="g">C</span> 這筆約 7%。</li>
+    <li>借的是 Meta 的信用，不是 CoreWeave 的。</li>
+    <li><strong>代價：最好的現金流被圈走，先還貸款人。</strong></li>
   </ul>
 </section>
 
-<section class="chapter" id="ch-7">
-  <div class="ch-num">07</div>
-  <h2>為何是 43 億，為何不是 45 億</h2>
-  <h3>事實</h3>
-  <ul>
-    <li>規則：Fitch「Debt is resized, if necessary, to achieve a projected DSCR of at least 1.20x」（A）；每次提領 90% loan-to-cost（PitchBook・C）；DBRS：「debt and equity, sized to a… DSCR of 1.20x」、一次撥款至 escrow（A）。</li>
-    <li>先例：DDTL 4.0 先借約 75 億，資產穩定後才增至 85 億（公司新聞稿・A）。</li>
-    <li>順序：Bloomberg 11/25「$4.5 billion」→ 11/30 開賣即 $4.3B → Fitch 摘要寫「up to $4.5 billion」但評級表列 USD 4.33bn → DBRS「approximately $4.3 billion」→ 定價 4.347B。</li>
-    <li>縮減發生在開賣前，不是因需求不足；100 億訂單沒有加碼，只換來利差 325→300bp。</li>
-    <li>沒有任何來源提到另有一檔 1.5–2 億分券：PitchBook、IFR、DBRS 都只描述單一 TLB、單次撥款。</li>
-    <li><strong>沒有任何來源直接解釋 45→43 億的原因。</strong></li>
+<section class="chapter" id="s-repay">
+  <h2>怎麼還錢</h2>
+  <ul class="tight">
+    <li>只靠 Meta 付款。一份合約、一批 GPU，自己還自己。<span class="g">A</span></li>
+    <li>備案：賣 GPU。折舊快，殘值不可靠。<span class="tag infer">推論</span></li>
+    <li>母公司不追索：貸款是 nonrecourse，CoreWeave 破產不連帶違約。<span class="g">A</span></li>
+    <li>緩衝很薄：1.20x，Meta 付款少約 17% 就剛好打平。<span class="tag infer">自算</span></li>
   </ul>
-  <h3>差額假說（全是推論，依可能性排序）</h3>
-  <ol>
-    <li><span class="tag infer">推論</span><strong>依 DSCR 重算（最可能）</strong>：45 億只是上限；利率假設升高則可借額下降。粗算（65 個月等額攤還）利率 7.0%→7.6–8.0%，4.5B 降到約 4.39–4.43B，只能解釋約 0.7–1.1 億，其餘無法驗證。</li>
-    <li><span class="tag infer">推論</span><strong>成本較低、90% LTC 上限下降</strong>：4.347B÷59,688＝每顆約 7.28 萬美元債務；若受 90% 約束，總成本至少約 48.3 億、CoreWeave 自出資至少約 4.8 億（自算）。</li>
-    <li><span class="tag infer">推論</span>CoreWeave 多出資、少借債（無證據）。</li>
-    <li><span class="tag infer">推論</span>Fitch 43.3 億與最終 43.47 億差約 1,700 萬：費用、折價或四捨五入（無證據）。</li>
-    <li><span class="tag infer">推論</span>差額由另一分券補足：無來源支持，可能性低。</li>
+  <h3>三個風險</h3>
+  <ol class="tight">
+    <li><strong>Meta 能不能停付？</strong>合約終止與不可抗力條款未公開。Moody's 對 3 月同類貸款寫：不可抗力下 Meta 可終止。<span class="g">C</span></li>
+    <li><strong>時間沒有餘裕。</strong>合約合計約 5.4 年，貸款剛好在合約內攤完（貸款 6 年，含撥款期）。任何延遲或中斷就沒有緩衝。<span class="g">A</span></li>
+    <li><strong>營運成本上升。</strong>Meta 付款固定，電費不固定。<span class="g">A</span></li>
   </ol>
 </section>
 
-<section class="chapter" id="ch-8">
-  <div class="ch-num">08</div>
-  <h2>缺口</h2>
-  <ul>
-    <li>Fitch、DBRS、Moody’s 完整付費報告未取得：Meta Order Form 5 合約金額、GPU 單價、股權出資額、DSCR 模型利率假設皆無法核實。</li>
-    <li>本案 Moody’s 原始新聞稿未取得。</li>
-    <li>無 TRACE 與 CDS 原始數據；債價與殖利率取自 Bloomberg 轉載。</li>
-    <li>PitchBook 全文與 Bloomberg 11/30 原文為付費牆，只取得摘要。</li>
-    <li>未取得 YouTube 投影片原圖，表格與圖表依使用者轉錄判讀。</li>
-    <li>交割日未知；本案無 8-K 或新聞稿。</li>
+<section class="chapter" id="s-poison">
+  <h2>前提：這是毒藥</h2>
+  <div class="note danger">
+    <strong>空方前提，非已查證事實。「故意」無證據。</strong>
+  </div>
+  <p><strong>誰賠：</strong>Meta 不賠。它只付合約款，不是貸款保證人。<span class="g">A</span></p>
+  <h3>毒在哪</h3>
+  <ul class="tight">
+    <li><strong>評級套利。</strong>營業利益只夠付 0.24 倍利息的 BB- 公司，借到 A- 的錢。風險換了地方，沒有消失。</li>
+    <li><strong>結構性後順位。</strong>最好的現金流先給貸款人。無擔保債與股東拿剩的。</li>
+    <li><strong>同一模板用了 8 次，約 340 億。</strong>另有母公司債務 475 億，2027 年到期 110 億。<span class="g">A</span></li>
+    <li><strong>全押同一件事。</strong>GPU 殘值、Meta 的 AI 支出、AI 需求，一起好、一起壞。</li>
+  </ul>
+  <h3>誰先中毒</h3>
+  <ol class="tight">
+    <li>CoreWeave 股東（含 SPV 約一成股權）</li>
+    <li>母公司無擔保債，如 2032 年債（殖利率 15.2%）</li>
+    <li>貸款人最後：機構、CLO、基金，最終是它們的投資人</li>
+  </ol>
+  <h3>發作訊號</h3>
+  <ul class="tight">
+    <li>Meta 砍資本支出，或合約條款曝光</li>
+    <li>GB300 二手價下跌</li>
+    <li>CoreWeave 2027 年到期債再融資不順</li>
+    <li>母公司債殖利率、CDS 續升</li>
+    <li>後續 DDTL 利差再擴大；評級被調降</li>
+  </ul>
+  <p class="counter"><strong>反方：</strong>標準專案融資。單一投資級買方、全額攤還、至少 95% 避險、沒有 2008 年的再切層。風險在母公司，不一定在這筆貸款。</p>
+</section>
+
+<section class="chapter" id="s-size">
+  <h2>100 億／43 億／45 億</h2>
+  <h3>100 億</h3>
+  <ul class="tight">
+    <li>是下單量，不是借到的錢。匿名消息，公司未確認。<span class="g">B</span></li>
+    <li>投資級卻給接近 BB 的利差，加上新貸款缺貨，所以搶。<span class="tag infer">推論</span></li>
+    <li>貸款下單常灌水，多喊一點防被砍。<span class="tag infer">推論</span></li>
+  </ul>
+  <h3>43 億</h3>
+  <ul class="tight">
+    <li>額度被 DSCR 1.20x 與 90% loan-to-cost 鎖死。<span class="g">A</span></li>
+    <li>多出來的需求只拿去壓價：利差 3.25% → 3.00%。<span class="g">B</span></li>
+  </ul>
+  <h3>為什麼不是 45 億</h3>
+  <ul class="tight">
+    <li>45 億是「最高」。開賣當天就已是 43 億，不是需求不足。<span class="g">A</span></li>
+    <li><strong>沒有任何來源說明原因。</strong></li>
+    <li>最可能：利率假設上升，依 DSCR 重算額度。粗算只解釋約 0.7–1.1 億，其餘不明。<span class="tag infer">推論</span></li>
   </ul>
 </section>
 
-<section class="chapter" id="ch-9">
-  <div class="ch-num">09</div>
+<section class="chapter" id="s-check">
+  <h2>圖片查證</h2>
+  <p class="small muted">頻道「股市先修班」投影片。</p>
+  <div class="table-wrap"><table class="slim">
+    <thead><tr><th>說法</th><th>判定</th></tr></thead>
+    <tbody>
+      <tr><td>43 億、6 年期</td><td><span class="v ok">正確</span></td></tr>
+      <tr><td>原估 45 億</td><td><span class="v ok">正確</span>（最高 45 億）</td></tr>
+      <tr><td>認購超過 100 億</td><td><span class="v ok">正確</span>（訂單，匿名）</td></tr>
+      <tr><td>逾 2.3 倍</td><td><span class="v bad">推算，非報導</span>（10÷4.347）</td></tr>
+      <tr><td>提前 5 小時收單</td><td><span class="v mid">時序被併</span>：提前當時是 80 億，不是 100 億</td></tr>
+      <tr><td>年利率約 7%</td><td><span class="v mid">只是票面</span>（SOFR 3.99% + 3.00%）；含折價約 7.3–7.4%</td></tr>
+      <tr><td>2032 債殖利率 15.2%</td><td><span class="v ok">正確</span></td></tr>
+      <tr><td>字幕「…相關債券」</td><td><span class="v bad">錯</span>，是貸款</td></tr>
+      <tr><td>X 上「財務長說 100 億、2.3 倍」</td><td><span class="v bad">錯</span>：財務長聲明沒有這兩個數字</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small">11/30 開賣 → 12/2（美東）80 億、提前收單 → 12/4 03:23 超過 100 億、S+300 → 12/6 03:39 財務長確認已定價。</p>
+</section>
+
+<section class="chapter" id="s-flags">
+  <h2>公司紅旗</h2>
+  <ul class="tight">
+    <li>營業利益 2.07 億，淨利息 8.46 億：只夠付 0.24 倍。<span class="g">A</span></li>
+    <li>債務 475 億，2027 年到期 110 億，現金 41 億。<span class="g">A</span></li>
+    <li>2026 資本支出 370–390 億；前 9 月營運現金流只有 56 億。<span class="g">A</span></li>
+    <li>母公司 Fitch BB-；2032 年債殖利率約 15.2%。<span class="g">A/C</span></li>
+    <li>前兩大客戶占營收 30%、24%；這筆利差比 3 月同類貸款寬 75bp。<span class="g">A</span></li>
+  </ul>
+</section>
+
+<section class="chapter" id="s-src">
   <h2>來源</h2>
-  <ul class="sources">
-    <li><a href="https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm">CoreWeave 10-Q（2026-09-30）</a><span class="site">SEC EDGAR・2026-11-12 申報</span></li>
-    <li><a href="https://www.sec.gov/Archives/edgar/data/1769628/000176962826000461/coreweave3q26earningspress.htm">CoreWeave Q3 2026 財報新聞稿</a><span class="site">SEC EDGAR 8-K・2026-11-10</span></li>
-    <li><a href="https://www.sec.gov/Archives/edgar/data/1769628/000176962826000291/crwv-20260618.htm">9.625% 2032 債 8-K</a><span class="site">SEC EDGAR・2026-06-18</span></li>
-    <li><a href="https://investors.coreweave.com/news/news-details/2026/CoreWeave-Announces-Pricing-of-1-25-Billion-of-Senior-Notes-and-2-Billion-of-Senior-Notes/">債券定價新聞稿</a><span class="site">CoreWeave IR・2026-06-11</span></li>
-    <li><a href="https://investors.coreweave.com/news/news-details/2026/CoreWeave-Closes-Landmark-8-5-Billion-Financing-Facility-Achieving-First-Investment-Grade-Rated-GPU-backed-Financing/default.aspx">DDTL 4.0 新聞稿</a><span class="site">CoreWeave IR・2026-03-31</span></li>
-    <li><a href="https://x.com/CoreWeave/status/2129299698246906187">財務長 Nitin Agrawal 聲明</a><span class="site">CoreWeave 官方 X・2026-12-06 03:39 台北</span></li>
-    <li><a href="https://www.fitchratings.com/research/infrastructure-project-finance/fitch-expects-to-rate-coreweave-financing-ddtl-iv-v-llc-senior-secured-term-loan-at-a-exp-01-12-2026">Fitch：A-(EXP)</a><span class="site">Fitch Ratings・2026-12-01 ET</span></li>
-    <li><a href="https://dbrs.morningstar.com/research/494748/morningstar-dbrs-assigns-provisional-credit-ratings-of-p-a-low-with-stable-trends-to-coreweave-financing-ddtl-iv-v-llc">Morningstar DBRS：(P)A(low)</a><span class="site">Morningstar DBRS・2026-12-01</span></li>
-    <li><a href="https://www.ifre.com/loans/2521897/coreweave-pays-a-premium-to-land-us4.35bn-meta-backed-chip-loan">CoreWeave pays a premium to land US$4.35bn Meta-backed chip loan</a><span class="site">IFR 2662・2026-12-05</span></li>
-    <li><a href="https://finance.yahoo.com/technology/ai/articles/coreweave-cuts-4-3-billion-192309013.html">CoreWeave Cuts $4.3 Billion Loan Cost as Orders Top $10 Billion</a><span class="site">Bloomberg 經 Yahoo Finance・2026-12-03 美東</span></li>
-    <li><a href="https://finance.yahoo.com/markets/stocks/articles/coreweave-banks-sell-4-5-172523161.html">CoreWeave’s Banks to Sell $4.5 Billion Meta-Tied Loan Next Week</a><span class="site">Bloomberg 經 Yahoo Finance・2026-11-25 美東</span></li>
-    <li><a href="https://www.zaobao.com.sg/en/finance/world/coreweave-brings-forward-deadline-oversubscribed-us4-3-billion-loan">CoreWeave brings forward deadline for oversubscribed US$4.3 billion loan</a><span class="site">聯合早報（Bloomberg 轉載）・2026-12-03 11:41 新加坡</span></li>
-    <li><a href="https://qz.com/coreweave-ai-chip-loan-orders-meta-120226">CoreWeave AI chip loan draws more than $8 billion in orders</a><span class="site">Quartz（引 Bloomberg）・2026-12-02</span></li>
-    <li><a href="https://pitchbook.com/news/articles/coreweave-launches-4-3b-leveraged-loan-to-finance-gpus">CoreWeave launches $4.3B leveraged loan to finance GPUs</a><span class="site">PitchBook・2026-12-01</span></li>
-    <li><a href="https://markets.newyorkfed.org/api/rates/secured/sofr/search.json?startDate=2026-11-20&amp;endDate=2026-12-05">SOFR 日資料</a><span class="site">紐約聯準會</span></li>
-  </ul>
-  <div class="note info">
-    <strong>免責聲明。</strong>
-    本頁僅整理公開資料並查證，不構成投資建議。標示「推論」或「自算」的數字由引用來源推得，非來源說法。資料截至 2026-12-06 22:30（台北時間）。
-  </div>
+  <details>
+    <summary>展開來源與等級（A 官方／申報；B 兩家以上獨立報導；C 單一來源）</summary>
+    <ul class="sources">
+      <li><a href="https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm">CoreWeave 10-Q（2026-09-30）</a><span class="site">SEC・A</span></li>
+      <li><a href="https://www.sec.gov/Archives/edgar/data/1769628/000176962826000461/coreweave3q26earningspress.htm">Q3 財報新聞稿（2026-11-10 美東）</a><span class="site">SEC 8-K・A</span></li>
+      <li><a href="https://x.com/CoreWeave/status/2129299698246906187">財務長聲明（2026-12-06 03:39 台北）</a><span class="site">CoreWeave 官方 X・A</span></li>
+      <li><a href="https://www.fitchratings.com/research/infrastructure-project-finance/fitch-expects-to-rate-coreweave-financing-ddtl-iv-v-llc-senior-secured-term-loan-at-a-exp-01-12-2026">Fitch：A-(EXP)（2026-12-01 美東）</a><span class="site">Fitch・A</span></li>
+      <li><a href="https://dbrs.morningstar.com/research/494748/morningstar-dbrs-assigns-provisional-credit-ratings-of-p-a-low-with-stable-trends-to-coreweave-financing-ddtl-iv-v-llc">Morningstar DBRS：(P)A(low)（2026-12-01）</a><span class="site">DBRS・A</span></li>
+      <li><a href="https://www.ifre.com/loans/2521897/coreweave-pays-a-premium-to-land-us4.35bn-meta-backed-chip-loan">IFR：US$4.347bn、300bp／98.75 OID（2026-12-05）</a><span class="site">IFR・C</span></li>
+      <li><a href="https://finance.yahoo.com/technology/ai/articles/coreweave-cuts-4-3-billion-192309013.html">Bloomberg：訂單超過 100 億、15.2%（2026-12-03 美東）</a><span class="site">Yahoo 轉載・B（與 IFR）</span></li>
+      <li><a href="https://finance.yahoo.com/markets/stocks/articles/coreweave-banks-sell-4-5-172523161.html">Bloomberg：45 億（2026-11-25 美東）</a><span class="site">Yahoo 轉載・C</span></li>
+      <li><a href="https://www.zaobao.com.sg/en/finance/world/coreweave-brings-forward-deadline-oversubscribed-us4-3-billion-loan">Bloomberg：提前 5 小時、超過 80 億（2026-12-02 美東）</a><span class="site">聯合早報轉載・C</span></li>
+      <li><a href="https://pitchbook.com/news/articles/coreweave-launches-4-3b-leveraged-loan-to-finance-gpus">PitchBook：條款、90% loan-to-cost（2026-12-01）</a><span class="site">PitchBook・C</span></li>
+      <li><a href="https://investors.coreweave.com/news/news-details/2026/CoreWeave-Announces-Pricing-of-1-25-Billion-of-Senior-Notes-and-2-Billion-of-Senior-Notes/">2032 年債定價（2026-06-11 美東）</a><span class="site">CoreWeave IR・A</span></li>
+      <li><a href="https://ratings.moodys.com/ratings-news/462400">Moody's：3 月 DDTL 4.0（搜尋摘要）</a><span class="site">Moody's・C</span></li>
+      <li><a href="https://markets.newyorkfed.org/api/rates/secured/sofr/search.json?startDate=2026-11-20&amp;endDate=2026-12-05">SOFR 日資料</a><span class="site">紐約聯準會・A</span></li>
+    </ul>
+  </details>
 </section>
 </main>
 </div>
