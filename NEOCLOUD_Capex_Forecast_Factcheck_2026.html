@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>「新型雲端資本支出被砍 40%」：被砍的是彭博行業研究的預估，不是公司</title>
+<meta name="description" content="數字正確、主詞被換掉：40% 是彭博行業研究對新型雲端業者 2027–2030 年資本支出的預估下修（1.27 兆 → 7,548 億美元），不是 CoreWeave、Nebius 自己砍。含 4 張圖表與逐條查核。資料截至 2026-12-07 15:45（台北時間）。">
+<meta property="og:title" content="「新型雲端資本支出被砍 40%」：被砍的是彭博行業研究的預估，不是公司">
+<meta property="og:description" content="數字正確、主詞被換掉：40% 是彭博行業研究對新型雲端業者 2027–2030 年資本支出的預估下修（1.27 兆 → 7,548 億美元），不是 CoreWeave、Nebius 自己砍。含 4 張圖表與逐條查核。資料截至 2026-12-07 15:45（台北時間）。">
+<meta name="theme-color" content="#141413">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0f17'/%3E%3Cpath d='M12 44 L24 32 L33 38 L52 18' stroke='%23e9b35a' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='52' cy='18' r='5' fill='%2347d1bd'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800&family=Noto+Serif+TC:wght@600;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --surface: #ffffff;
+    --surface-2: #f6f6f4;
+    --surface-3: #ecebe7;
+    --border: #dcdbd6;
+    --text: #141413;
+    --text-2: #4a4945;
+    --text-3: #77766f;
+    --blue: #2a78d6;
+    --blue-soft: #b7d3f6;
+    --orange: #eb6834;
+    --red: #d03b3a;
+    --red-soft: #f6c9c8;
+    --green: #1f8a4c;
+    --amber-bg: #fff4dc;
+    --amber-border: #e9b949;
+    --danger-bg: #fdecea;
+    --danger-border: #e3a3a1;
+    --focus: #2a78d6;
+    --radius: 10px;
+    --font: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", "Heiti TC", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --serif: "Noto Serif TC", "Songti TC", serif;
+    --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--surface);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 17px;
+    line-height: 1.75;
+    -webkit-text-size-adjust: 100%;
+  }
+  a { color: var(--blue); text-underline-offset: 2px; }
+  a:hover { text-decoration-thickness: 2px; }
+  .layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); max-width: 1180px; margin: 0 auto; }
+  nav.toc {
+    position: sticky; top: 0; align-self: start; height: 100vh; overflow-y: auto;
+    padding: 28px 16px 28px 20px; border-right: 1px solid var(--border); font-size: 14px;
+  }
+  nav.toc .toc-home { display: inline-block; margin-bottom: 18px; color: var(--text-2); text-decoration: none; font-weight: 700; }
+  nav.toc .toc-home:hover { color: var(--text); }
+  nav.toc .toc-title { font-weight: 700; margin-bottom: 10px; color: var(--text-2); }
+  nav.toc ol { list-style: none; margin: 0; padding: 0; counter-reset: ch; }
+  nav.toc li { margin: 2px 0; }
+  nav.toc a { display: block; padding: 5px 8px; border-radius: 6px; color: var(--text-2); text-decoration: none; line-height: 1.45; }
+  nav.toc a:hover, nav.toc a.active { background: var(--surface-2); color: var(--text); }
+  main { padding: 32px 40px 80px; min-width: 0; }
+  .mobile-nav { display: none; }
+  header.hero { border-bottom: 1px solid var(--border); padding-bottom: 24px; margin-bottom: 8px; }
+  .eyebrow { font-size: 13px; color: var(--text-3); letter-spacing: .04em; }
+  h1 { font-family: var(--serif); font-size: 34px; line-height: 1.3; margin: 6px 0 12px; letter-spacing: -.01em; font-weight: 900; }
+  h2 { font-size: 26px; line-height: 1.35; margin: 0 0 6px; }
+  h3 { font-size: 19px; line-height: 1.45; margin: 28px 0 8px; }
+  .lede { font-size: 18px; color: var(--text-2); max-width: 46em; }
+  section.chapter { padding-top: 48px; scroll-margin-top: 16px; }
+  .ch-num { font-size: 13px; color: var(--blue); font-weight: 700; letter-spacing: .06em; font-family: var(--mono); }
+  .ch-intro { color: var(--text-2); max-width: 46em; margin: 4px 0 20px; }
+  p { margin: 0 0 12px; max-width: 46em; }
+  .muted { color: var(--text-3); }
+  .small { font-size: 14px; }
+  .tag { display: inline-block; font-size: 12px; line-height: 1; padding: 4px 7px; border-radius: 999px; vertical-align: 2px; margin-right: 4px; font-weight: 600; white-space: nowrap; }
+  .tag.fact { background: #e3efff; color: #184f95; }
+  .tag.infer { background: #fdebdc; color: #8f3a12; }
+  .tag.forecast { background: #ece8fb; color: #3d2f99; }
+  .legend-tags { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 14px; color: var(--text-2); margin-top: 14px; }
+  .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 20px 0 8px; }
+  .kpi { background: var(--surface-2); border-radius: var(--radius); padding: 16px 18px; }
+  .kpi .q { font-size: 14px; color: var(--text-2); font-weight: 600; }
+  .kpi .n { font-family: var(--mono); font-size: 28px; font-weight: 800; line-height: 1.2; margin: 6px 0 4px; letter-spacing: -.02em; }
+  .kpi .n.warn { color: var(--red); }
+  .kpi .d { font-size: 13.5px; color: var(--text-2); line-height: 1.6; }
+  .table-wrap { overflow-x: auto; margin: 10px 0 16px; -webkit-overflow-scrolling: touch; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; line-height: 1.55; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { background: var(--surface-2); font-weight: 700; font-size: 14px; color: var(--text-2); white-space: nowrap; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; font-family: var(--mono); font-size: 13.5px; }
+  .warn { color: var(--red); font-weight: 700; }
+  .lvl { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 13px; font-weight: 700; white-space: nowrap; }
+  .lvl.xh { background: #8a1f1e; color: #fff; }
+  .lvl.h { background: var(--red-soft); color: #8a1f1e; }
+  .lvl.mh { background: #fde3c9; color: #8f3a12; }
+  .lvl.m { background: #fff4dc; color: #6b4a00; }
+  .lvl.l { background: #e3efff; color: #184f95; }
+  .note { background: var(--amber-bg); border: 1px solid var(--amber-border); border-radius: var(--radius); padding: 12px 16px; font-size: 15px; margin: 14px 0; max-width: 52em; }
+  .note strong { color: #6b4a00; }
+  .note.danger { background: var(--danger-bg); border-color: var(--danger-border); }
+  .note.danger strong { color: #8a1f1e; }
+  .note.info { background: #e3efff; border-color: var(--blue-soft); }
+  .note.info strong { color: #184f95; }
+  .compare-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 14px 0; }
+  .card { border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; background: var(--surface); }
+  .card h4 { margin: 0 0 6px; font-size: 16px; }
+  .card ul { margin: 0; padding-left: 1.2em; font-size: 15px; }
+  .card li { margin: 3px 0; }
+  .formula { font-family: var(--mono); font-size: 14px; background: var(--surface-2); padding: 10px 14px; border-radius: 8px; display: block; margin: 8px 0 14px; max-width: 52em; overflow-x: auto; }
+  blockquote.quote { margin: 18px 0; padding: 12px 18px; border-left: 3px solid var(--orange); color: var(--text-2); max-width: 46em; }
+  blockquote.quote p { margin: 0 0 6px; font-size: 17px; }
+  blockquote.quote cite { font-size: 13px; color: var(--text-3); font-style: normal; }
+  .sources { list-style: none; margin: 0; padding: 0; max-width: 52em; }
+  .sources li { padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 15px; }
+  .sources .site { color: var(--text-3); font-size: 13px; margin-left: 8px; }
+  figure.fig { margin: 22px 0 30px; padding: 20px 22px 16px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+  .fig-title { font-size: 18px; font-weight: 700; margin: 0 0 2px; line-height: 1.45; }
+  .fig-take { font-size: 15.5px; color: var(--text); margin: 4px 0 12px; padding-left: 10px; border-left: 3px solid var(--orange); }
+  .fig-source { font-size: 12.5px; color: var(--text-3); margin-top: 8px; line-height: 1.6; border-top: 1px solid var(--surface-3); padding-top: 8px; }
+  .chart-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13.5px; color: var(--text-2); margin: 0 0 6px; }
+  .chart-legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .chart-legend i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+  @media (max-width: 900px) {
+    .layout { display: block; }
+    nav.toc { display: none; }
+    .mobile-nav { display: block; position: sticky; top: 0; z-index: 20; background: var(--surface); border-bottom: 1px solid var(--border); padding: 8px 16px; }
+    .mobile-nav .row { display: flex; gap: 10px; align-items: center; }
+    .mobile-nav a { white-space: nowrap; font-size: 14px; font-weight: 700; color: var(--text); text-decoration: none; }
+    .mobile-nav select { width: 100%; font: inherit; font-size: 15px; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text); }
+    main { padding: 20px 16px 60px; }
+    h1 { font-size: 27px; }
+    h2 { font-size: 22px; }
+    .kpis { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .compare-2 { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media print {
+    nav.toc, .mobile-nav, .no-print { display: none !important; }
+    .layout { display: block; }
+    main { padding: 0; }
+    body { font-size: 11.5pt; }
+    a { color: inherit; text-decoration: none; }
+  }
+
+  .verdict { font-size: 21px; line-height: 1.6; font-weight: 700; max-width: 34em; margin: 8px 0 10px; }
+  .flow { display: flex; flex-direction: column; align-items: stretch; max-width: 30em; margin: 14px 0; }
+  .flow .box { border: 2px solid var(--border); border-radius: var(--radius); padding: 10px 14px; line-height: 1.5; font-size: 15.5px; }
+  .flow .box b { display: block; font-size: 16.5px; }
+  .flow .box.parent { background: var(--danger-bg); border-color: var(--danger-border); }
+  .flow .box.spv { background: #e3efff; border-color: var(--blue-soft); }
+  .flow .box.meta { background: #e6f4ea; border-color: #a9d6b8; }
+  .flow .arr { text-align: center; color: var(--text-2); font-size: 14px; padding: 4px 0; }
+  .flow .arr::before { content: "↓ "; font-weight: 800; color: var(--blue); }
+  ul.tight, ol.tight { margin: 6px 0 10px; padding-left: 1.3em; max-width: 40em; }
+  ul.tight li, ol.tight li { margin: 4px 0; }
+  .g { display: inline-block; font-size: 11px; line-height: 1; padding: 2px 5px; margin-left: 4px; border-radius: 4px; background: var(--surface-3); color: var(--text-2); font-family: var(--mono); vertical-align: 1px; }
+  .src { font-size: 13px; color: var(--text-3); }
+  .counter { background: var(--surface-2); border-radius: var(--radius); padding: 10px 14px; max-width: 40em; }
+  table.slim td:first-child { white-space: normal; min-width: 9em; }
+  .v { display: inline-block; font-weight: 700; padding: 1px 7px; border-radius: 6px; font-size: 14px; }
+  .v.ok { background: #e2f3e8; color: #17653a; }
+  .v.mid { background: #fff4dc; color: #6b4a00; }
+  .v.bad { background: var(--red-soft); color: #8a1f1e; }
+  details summary { cursor: pointer; font-weight: 700; padding: 6px 0; }
+  section.chapter { padding-top: 34px; }
+  h3 { margin: 18px 0 4px; font-size: 17px; }
+
+  .cards3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 14px 0; }
+  .cards3 .card h4 { color: #8a1f1e; }
+  .cards3 .say { font-size: 14.5px; color: var(--text-2); margin: 0 0 6px; max-width: none; }
+  .cards3 .real { font-size: 14.5px; margin: 0; max-width: none; }
+  svg.chart { width: 100%; height: auto; display: block; font-family: var(--font); }
+  svg.chart text { fill: var(--text); font-size: 13px; }
+  svg.chart .axis { stroke: var(--border); stroke-width: 1; }
+  svg.chart .lbl2 { fill: var(--text-2); font-size: 12px; }
+  svg.chart .val { font-family: var(--mono); font-weight: 700; font-size: 13px; }
+  .tl { list-style: none; margin: 10px 0; padding: 0 0 0 18px; border-left: 3px solid var(--blue-soft); max-width: 48em; }
+  .tl li { position: relative; margin: 0 0 14px; padding-left: 6px; font-size: 15.5px; }
+  .tl li::before { content: ""; position: absolute; left: -26px; top: 8px; width: 11px; height: 11px; border-radius: 50%; background: var(--blue); }
+  .tl li.hot::before { background: var(--orange); }
+  .tl time { font-family: var(--mono); font-size: 13px; color: var(--text-2); display: block; }
+  @media (max-width: 900px) { .cards3 { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<nav class="mobile-nav no-print" aria-label="手機目錄">
+  <div class="row">
+    <a href="index.html">← 投資研究室</a>
+    <select id="mobile-jump" aria-label="跳到章節"></select>
+  </div>
+</nav>
+<div class="layout">
+<nav class="toc" aria-label="章節導覽">
+  <a class="toc-home" href="index.html">← 投資研究室</a>
+  <div class="toc-title">目錄</div>
+  <ol id="toc-list"></ol>
+</nav>
+<main>
+<header class="hero">
+  <h1>「新型雲端資本支出被砍 40%」：被砍的是彭博行業研究的預估，不是公司</h1>
+  <p class="verdict">數字正確，主詞被換掉。被砍 40% 的是彭博行業研究對新型雲端業者的資本支出「預估」，不是 CoreWeave、Nebius 自己下調；兩家公司最新的官方指引反而是上調。</p>
+  <p class="small muted">資料截至 2026-12-07 15:45 台北｜非投資建議｜<span class="tag fact">事實</span>有來源　<span class="tag infer">推論</span>分析　<span class="tag forecast">推測</span>無法證實</p>
+  <div class="kpis">
+    <div class="kpi"><div class="q">前次預估（2027–2030）</div><div class="n">1.27 兆</div><div class="d">美元；新型雲端業者資本支出<span class="g">B</span></div></div>
+    <div class="kpi"><div class="q">新預估</div><div class="n">7,548 億</div><div class="d">美元；貼文四捨五入成 7,550 億<span class="g">B</span></div></div>
+    <div class="kpi"><div class="q">降幅</div><div class="n warn">−40.6%</div><div class="d">差額約 5,150 億美元<span class="tag infer">計算</span></div></div>
+    <div class="kpi"><div class="q">公司最新指引</div><div class="n">上調</div><div class="d">CoreWeave 11/10、Nebius 11/12<span class="g">A</span></div></div>
+  </div>
+</header>
+
+<section class="chapter" id="s-how">
+  <h2>手法：三個動作</h2>
+  <div class="cards3">
+    <div class="card"><h4>① 偷換主詞</h4>
+      <p class="say">貼文：這些業者「已經把」2027–2030 年支出下調。</p>
+      <p class="real">原文：彭博行業研究把「它對這些業者的預估」下修。動手的是分析師，不是公司。</p></div>
+    <div class="card"><h4>② 放大範圍</h4>
+      <p class="say">貼文：兆美元級 AI 算力基建「突然被砍 40%」。</p>
+      <p class="real">被砍 40% 的只有新型雲端業者這一塊。超大型雲端業者預估只小幅下修：微軟 −11%、亞馬遜 −2%。</p></div>
+    <div class="card"><h4>③ 刪掉原因</h4>
+      <p class="say">貼文：沒有交代原因。</p>
+      <p class="real">原文原因是融資、審批、施工與交付卡關，不是需求下滑。</p></div>
+  </div>
+  <p class="src">來源：彭博新聞（Dina Bass）全文，經 The Edge Singapore 轉載（B）。</p>
+</section>
+
+<section class="chapter" id="s-mean">
+  <h2>意義</h2>
+  <ul class="tight">
+    <li><strong>這是新的、真實的空方訊號。</strong>方向指向新型雲端業者的融資能力與交付能力。<span class="tag fact">事實</span></li>
+    <li><strong>但它是分析師模型的輸出。</strong>不是公司決策，也不是訂單被取消或需求崩盤。<span class="tag fact">事實</span></li>
+    <li>貼文把「預估被下修」寫成「錢被砍了」，讀者會以為資金已經撤出。</li>
+    <li>預估的細節都沒公開：分公司拆分、前次預估日期、方法。<span class="g">缺口</span></li>
+  </ul>
+</section>
+
+<section class="chapter" id="s-num">
+  <h2>數字：預估被砍多少</h2>
+  <figure class="fig">
+    <p class="fig-title">圖 1　新型雲端業者資本支出預估（2027–2030 年合計）</p>
+    <p class="fig-take">1.27 兆 → 7,548 億美元；包含專做 AI 高效能運算的資料中心開發商。</p>
+    <svg class="chart" viewBox="0 0 700 170" role="img" aria-label="長條圖：彭博行業研究對新型雲端業者 2027 至 2030 年資本支出預估，由 1.27 兆美元下修至 7,548 億美元，降幅 40.6%">
+  <line class="axis" x1="150" y1="14" x2="150" y2="150"/>
+  <text x="140" y="50" text-anchor="end">前次預估</text>
+  <rect x="150" y="26" width="440" height="42" rx="4" fill="#b7d3f6"/>
+  <text class="val" x="598" y="52">1.27 兆美元</text>
+  <text x="140" y="112" text-anchor="end">新預估</text>
+  <rect x="150" y="88" width="261.5" height="42" rx="4" fill="#2a78d6"/>
+  <text class="val" x="419.5" y="114">7,548 億美元</text>
+  <text class="lbl2" x="419.5" y="132">差額約 5,150 億美元（−40.6%，計算值）</text>
+</svg>
+    <p class="fig-source">來源：彭博行業研究，經彭博新聞報導（B）；差額與降幅為本站計算：(1,270−754.8)/1,270 = 40.6%。</p>
+  </figure>
+  <figure class="fig">
+    <p class="fig-title">圖 2　彭博行業研究的預估下修幅度</p>
+    <p class="fig-take">新型雲端 −40.6%，微軟 −11%，亞馬遜 −2%。「兆美元基建被砍四成」不成立。</p>
+    <svg class="chart" viewBox="0 0 700 190" role="img" aria-label="長條圖：彭博行業研究預估下修幅度，新型雲端業者 40.6%，微軟 11%，亞馬遜 2%">
+  <line class="axis" x1="190" y1="10" x2="190" y2="172"/>
+  <text x="180" y="46" text-anchor="end">新型雲端業者</text>
+  <rect x="190" y="20" width="360.9" height="36" rx="4" fill="#d03b3a"/>
+  <text class="val" x="558.9" y="44">−40.6%</text>
+  <text x="180" y="98" text-anchor="end">微軟（Microsoft）</text>
+  <rect x="190" y="72" width="97.8" height="36" rx="4" fill="#eb6834"/>
+  <text class="val" x="295.8" y="96">−11%</text>
+  <text x="180" y="150" text-anchor="end">亞馬遜（Amazon）</text>
+  <rect x="190" y="124" width="17.8" height="36" rx="4" fill="#e9b949"/>
+  <text class="val" x="215.8" y="148">−2%</text>
+</svg>
+    <p class="fig-source">來源：彭博新聞轉載（B）；新型雲端 40.6% 為本站計算，彭博寫「約 40%」。超大型雲端業者下修主因，原文寫是民主黨在 11 月期中選舉大勝、部分候選人承諾限制資料中心興建。</p>
+  </figure>
+  <p><span class="tag fact">事實</span>原文另指，超大型雲端與新型雲端業者的資本支出成長率，將由 2027 年約 40% 降到 2028 年「高個位數」。</p>
+</section>
+
+<section class="chapter" id="s-co">
+  <h2>公司自己怎麼說</h2>
+  <figure class="fig">
+    <p class="fig-title">圖 3　貼文說「業者下調」；公司最新指引（2026 年資本支出，單位：十億美元）</p>
+    <p class="fig-take">灰色是前次指引，藍色是最新指引。三筆都是上調或新增，沒有下調。</p>
+    <svg class="chart" viewBox="0 0 700 300" role="img" aria-label="區間圖：CoreWeave 2026 年資本支出指引由 350 至 390 億美元調為 370 至 390 億；Nebius 2026 年由 200 至 250 億調為約 270 億；Nebius 2027 年展望 400 至 450 億美元">
+  <line class="axis" x1="170.0" y1="14" x2="170.0" y2="262"/>
+  <text class="lbl2" x="170.0" y="282" text-anchor="middle">$0B</text>
+  <line class="axis" x1="230.0" y1="14" x2="230.0" y2="262"/>
+  <text class="lbl2" x="230.0" y="282" text-anchor="middle">$10B</text>
+  <line class="axis" x1="290.0" y1="14" x2="290.0" y2="262"/>
+  <text class="lbl2" x="290.0" y="282" text-anchor="middle">$20B</text>
+  <line class="axis" x1="350.0" y1="14" x2="350.0" y2="262"/>
+  <text class="lbl2" x="350.0" y="282" text-anchor="middle">$30B</text>
+  <line class="axis" x1="410.0" y1="14" x2="410.0" y2="262"/>
+  <text class="lbl2" x="410.0" y="282" text-anchor="middle">$40B</text>
+  <line class="axis" x1="470.0" y1="14" x2="470.0" y2="262"/>
+  <text class="lbl2" x="470.0" y="282" text-anchor="middle">$50B</text>
+  <text x="160" y="34" text-anchor="end">CoreWeave 2026</text>
+  <rect x="380.0" y="20" width="24.0" height="22" rx="3" fill="#9a9a94" fill-opacity=".55"/>
+  <text class="val" x="412.0" y="36">前次 $35–39B</text>
+  <rect x="392.0" y="46" width="12.0" height="22" rx="3" fill="#2a78d6"/>
+  <text class="val" x="412.0" y="62">最新 $37–39B（11/10 上調下緣）</text>
+  <text x="160" y="122" text-anchor="end">Nebius 2026</text>
+  <rect x="290.0" y="108" width="30.0" height="22" rx="3" fill="#9a9a94" fill-opacity=".55"/>
+  <text class="val" x="328.0" y="124">前次 $20–25B</text>
+  <rect x="327.0" y="134" width="10" height="22" rx="3" fill="#2a78d6"/>
+  <text class="val" x="344.0" y="150">最新約 $27B（11/12 上調）</text>
+  <text x="160" y="222" text-anchor="end">Nebius 2027</text>
+  <rect x="410.0" y="208" width="30.0" height="22" rx="3" fill="#2a78d6"/>
+  <text class="val" x="448.0" y="224">初次展望 $40–45B</text>
+</svg>
+    <p class="fig-source">來源：CoreWeave 2026-11-10 Q3 新聞稿（A）；Nebius 2026-11-12 股東信（A）。11/10、11/12 為美東日期。</p>
+  </figure>
+  <ul class="tight">
+    <li>CoreWeave：2026 年資本支出 370–390 億美元，下緣由 350 億美元調高，理由是比原訂更早部署與交付。<span class="g">A</span></li>
+    <li>Nebius：2026 年約 270 億美元（原 200–250 億美元）；2027 年首度展望 400–450 億美元，並預期以客戶預付款與資產擔保融資支應 75–85%。<span class="g">A</span></li>
+    <li>兩家 2026 年合計約 640–660 億美元。<span class="tag infer">計算</span></li>
+  </ul>
+  <div class="note info"><strong>部分支持彭博的地方：</strong>Nebius 同時把 2026 年營收預估降到原 30–34 億美元區間的低端（逐字稿為 30–32 億美元），原因是第三方場地（含紐澤西）延遲到 2027 年上半年；公司強調合約仍在、「是時程，不是需求」。這印證「交付受限」，但不是公司砍資本支出。<span class="g">A</span></div>
+</section>
+
+<section class="chapter" id="s-time">
+  <h2>時間線（台北時間）</h2>
+  <p class="small muted">是新消息，不是舊聞重炒。彭博原稿確切發布時間未取得。</p>
+  <ul class="tl">
+    <li><time>2026-11-10（美東）</time>CoreWeave 公布 Q3，2026 年資本支出 370–390 億美元。<span class="g">A</span></li>
+    <li><time>2026-11-12（美東）</time>Nebius 股東信：2026 約 270 億美元、2027 400–450 億美元，營收預估降到區間低端。<span class="g">A</span></li>
+    <li class="hot"><time>2026-12-07 約 13:04</time>目前找到最早的彭博報導轉載（Otterpie 標示 12/7 00:04 美東）。<span class="g">C</span></li>
+    <li><time>2026-12-07 14:18</time>經濟日報編譯報導，數字為 7,548 億美元。<span class="g">線索</span></li>
+    <li><time>2026-12-07 14:36</time>The Edge Singapore 刊出彭博全文。<span class="g">B</span></li>
+    <li class="hot"><time>2026-12-07 15:07</time>@daxiniu1 貼文發出（X 時間戳 07:07 UTC）。</li>
+  </ul>
+</section>
+
+<section class="chapter" id="s-check">
+  <h2>逐條查核</h2>
+  <div class="table-wrap"><table class="slim">
+    <thead><tr><th>說法</th><th>判定</th><th>正確事實（來源等級）</th></tr></thead>
+    <tbody>
+      <tr><td>彭博社發布最新報告</td><td><span class="v mid">不精確</span></td><td>是彭博行業研究（分析師 Mandeep Singh、Vasu Kasibhotla）的分析，由彭博新聞報導，12/7（B）</td></tr>
+      <tr><td>萬億美元級 AI 算力基建突然被砍 40%</td><td><span class="v bad">誤導</span></td><td>只有新型雲端業者的「預估」下修；超大型雲端微軟 −11%、亞馬遜 −2%（B）</td></tr>
+      <tr><td>CoreWeave、Nebius、Nscale、Iren 等</td><td><span class="v ok">正確</span></td><td>原文點名這四家，另含 HPC 資料中心開發商（B）</td></tr>
+      <tr><td>這些業者「已經」把支出下調</td><td><span class="v bad">錯</span></td><td>下調的是預估。公司最新官方指引為上調：CoreWeave 11/10、Nebius 11/12（A）</td></tr>
+      <tr><td>1.27 兆 → 7,550 億美元</td><td><span class="v ok">正確</span></td><td>精確為 $754.8B（7,548 億），為四捨五入（B）</td></tr>
+      <tr><td>40%</td><td><span class="v ok">正確</span></td><td>40.6%，差額約 5,150 億美元（計算）</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="chapter" id="s-author">
+  <h2>作者紅旗</h2>
+  <ul class="tight">
+    <li>@daxiniu1（顯示名稱 TFFHMR）：簡體中文帳號，追蹤者 16,235，發文 17,134 則，藍勾勾；簡介只寫「愿世界和平」。<span class="g">A</span></li>
+    <li>12/7 當天（含回覆）約 25 則，題材跨 AI、法拉第未來、CME 籃球期貨、歷史、生活小技巧；風格像改寫新聞的帳號。<span class="tag infer">推論</span></li>
+    <li>沒有看到持股揭露或業配跡象。紅旗是改寫時失真，不是利益衝突。</li>
+  </ul>
+</section>
+
+<section class="chapter" id="s-impl">
+  <h2>投資含意</h2>
+  <ul class="tight">
+    <li><span class="tag infer">推論</span>與先前 CoreWeave 貸款查核一致：新型雲端的瓶頸在融資與交付，不在需求。</li>
+    <li><span class="tag infer">推論</span>若預估成真，壓力較大的是高槓桿的新型雲端業者（CRWV、NBIS、IREN）及依賴其訂單的伺服器與 GPU 供應鏈；超大型雲端只是小幅下修。</li>
+    <li><span class="tag forecast">推測</span>真正的確認訊號是公司自己的 2027 年資本支出指引是否開始下修，而不是分析師的模型。目前沒有任何一家公司這樣做。</li>
+  </ul>
+</section>
+
+<section class="chapter" id="s-gap">
+  <h2>缺口</h2>
+  <ul class="tight">
+    <li>彭博原文與行業研究報告本身需付費或終端機，沒有直接讀到；靠全文轉載驗證（B）。</li>
+    <li>前次預估是何時做的、分公司拆分、方法論，都沒公開。</li>
+    <li>Nscale、Iren 自己的指引沒有逐一查。</li>
+    <li>彭博原稿的確切發布時間未取得，台北時間以轉載時間推估。</li>
+  </ul>
+</section>
+
+<section class="chapter" id="s-src">
+  <h2>來源</h2>
+  <details>
+    <summary>展開來源與等級（A 官方／申報；B 兩家以上獨立報導；C 單一來源；D 未證實）</summary>
+    <ul class="sources">
+      <li><a href="https://x.com/daxiniu1/status/2129835141069746255">被查核貼文（2026-12-07 15:07 台北）</a><span class="site">X・被查核對象</span></li>
+      <li><a href="https://www.theedgesingapore.com/news/data-centres/data-centre-fears-spur-40-cut-neocloud-spending-outlook">彭博新聞（Dina Bass）全文轉載，2026-12-07 14:36 台北</a><span class="site">The Edge Singapore・B</span></li>
+      <li><a href="https://theedgemalaysia.com/node/828724">同稿轉載</a><span class="site">The Edge Malaysia・B</span></li>
+      <li><a href="https://investors.coreweave.com/news/news-details/2026/CoreWeave-Reports-Strong-Third-Quarter-2026-Results/">CoreWeave Q3 2026 新聞稿（2026-11-10 美東）</a><span class="site">CoreWeave IR・A</span></li>
+      <li><a href="https://assets.nebius.com/assets/5bc733ff-bed7-415c-af10-74ce7881a764/Nebius-SHL-2026-Q3.pdf">Nebius Q3 2026 股東信（2026-11-12）</a><span class="site">Nebius IR・A</span></li>
+      <li><a href="https://www.fool.com/earnings/call-transcripts/2026/11/12/nebius-group-nbis-q3-2026-earnings-call-transcript/">Nebius Q3 法說逐字稿（營收 30–32 億美元）</a><span class="site">Motley Fool・C</span></li>
+      <li><a href="https://www.reuters.com/5f374b32b07b/technology/nebius-beats-quarterly-revenue-estimates-strong-ai-demand-2026-11-12/">Nebius 下調營收預估、第三方場地延遲</a><span class="site">路透・C（搜尋摘要）</span></li>
+      <li><a href="https://money.udn.com/money/story/5599/9925006">經濟日報編譯（2026-12-07 14:18）</a><span class="site">線索</span></li>
+      <li><a href="https://startupfortune.com/bloomberg-intelligence-cuts-its-neocloud-spending-forecast-by-about-40-through-2030/">Startup Fortune：「分析師預測，不是公司指引」</a><span class="site">C</span></li>
+    </ul>
+  </details>
+</section>
+</main>
+</div>
+<script>
+(function () {
+  var toc = document.getElementById("toc-list");
+  var jump = document.getElementById("mobile-jump");
+  var chapters = document.querySelectorAll("section.chapter");
+  chapters.forEach(function (ch, i) {
+    var title = ch.querySelector("h2");
+    if (!title) return;
+    var li = document.createElement("li");
+    var a = document.createElement("a");
+    a.href = "#" + ch.id;
+    a.textContent = title.textContent;
+    li.appendChild(a);
+    toc.appendChild(li);
+    var opt = document.createElement("option");
+    opt.value = ch.id;
+    opt.textContent = (i + 1) + ". " + title.textContent;
+    jump.appendChild(opt);
+  });
+  jump.addEventListener("change", function () {
+    var el = document.getElementById(jump.value);
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  if ("IntersectionObserver" in window) {
+    var links = toc.querySelectorAll("a");
+    var map = {};
+    links.forEach(function (a) { map[a.getAttribute("href").slice(1)] = a; });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          links.forEach(function (a) { a.classList.remove("active"); });
+          var hit = map[en.target.id];
+          if (hit) hit.classList.add("active");
+        }
+      });
+    }, { rootMargin: "0px 0px -70% 0px", threshold: 0.1 });
+    chapters.forEach(function (ch) { io.observe(ch); });
+  }
+})();
+</script>
+</body>
+</html>

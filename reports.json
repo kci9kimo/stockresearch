@@ -1,6 +1,18 @@
 {
-  "lastUpdated": "2026-12-06",
+  "lastUpdated": "2026-12-07",
   "reports": [
+    {
+      "title": "「新型雲端資本支出被砍 40%」：被砍的是彭博行業研究的預估，不是公司",
+      "slug": "NEOCLOUD_Capex_Forecast_Factcheck_2026",
+      "path": "NEOCLOUD_Capex_Forecast_Factcheck_2026.html",
+      "date": "2026-12-07",
+      "ticker": "CRWV / NBIS / IREN",
+      "summary": "手法：偷換主詞、放大範圍、刪掉原因。40% 是彭博行業研究對新型雲端業者 2027–2030 年資本支出的預估下修（1.27 兆 → 7,548 億美元），不是公司自己砍；CoreWeave、Nebius 最新指引反而上調。含 3 張圖表與時間線。資料截至 2026-12-07 15:45（台北時間）。",
+      "tags": [
+        "新型雲端",
+        "事實查核"
+      ]
+    },
     {
       "title": "CoreWeave 43 億美元 Meta 貸款：手法、意義、風險",
       "slug": "CRWV_Meta_Loan_Factcheck_2026",
