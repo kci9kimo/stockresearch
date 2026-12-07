@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 年 AI 資本支出：本站預估 1.47 兆美元、年增 33%，卡住的是電與錢，不是晶片</title>
+<meta name="description" content="本站預估 2027 年全球 AI 資本支出（追蹤到的部分）基準 1.47 兆美元（區間 1.18 兆–1.84 兆），加速器＋AI 網通約 7,786 億美元。「2027 預估多次下修」只對一半：2026 年一路上修，12 月才出現第一波下修。資料截至 2026-12-07 16:30（台北）。">
+<meta property="og:title" content="2027 年 AI 資本支出：本站預估 1.47 兆美元、年增 33%，卡住的是電與錢，不是晶片">
+<meta property="og:description" content="本站預估 2027 年全球 AI 資本支出（追蹤到的部分）基準 1.47 兆美元（區間 1.18 兆–1.84 兆），加速器＋AI 網通約 7,786 億美元。「2027 預估多次下修」只對一半：2026 年一路上修，12 月才出現第一波下修。資料截至 2026-12-07 16:30（台北）。">
+<meta name="theme-color" content="#141413">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0f17'/%3E%3Cpath d='M12 44 L24 32 L33 38 L52 18' stroke='%23e9b35a' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='52' cy='18' r='5' fill='%2347d1bd'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --surface: #ffffff;
+    --surface-2: #f6f6f4;
+    --surface-3: #ecebe7;
+    --border: #dcdbd6;
+    --text: #141413;
+    --text-2: #4a4945;
+    --text-3: #77766f;
+    --blue: #2a78d6;
+    --blue-soft: #b7d3f6;
+    --orange: #eb6834;
+    --red: #d03b3a;
+    --red-soft: #f6c9c8;
+    --green: #1f8a4c;
+    --amber-bg: #fff4dc;
+    --amber-border: #e9b949;
+    --danger-bg: #fdecea;
+    --danger-border: #e3a3a1;
+    --focus: #2a78d6;
+    --radius: 10px;
+    --font: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", "Heiti TC", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --serif: "Noto Serif TC", "Songti TC", serif;
+    --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--surface);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 17px;
+    line-height: 1.75;
+    -webkit-text-size-adjust: 100%;
+  }
+  a { color: var(--blue); text-underline-offset: 2px; }
+  a:hover { text-decoration-thickness: 2px; }
+  .layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); max-width: 1180px; margin: 0 auto; }
+  nav.toc {
+    position: sticky; top: 0; align-self: start; height: 100vh; overflow-y: auto;
+    padding: 28px 16px 28px 20px; border-right: 1px solid var(--border); font-size: 14px;
+  }
+  nav.toc .toc-home { display: inline-block; margin-bottom: 18px; color: var(--text-2); text-decoration: none; font-weight: 700; }
+  nav.toc .toc-home:hover { color: var(--text); }
+  nav.toc .toc-title { font-weight: 700; margin-bottom: 10px; color: var(--text-2); }
+  nav.toc ol { list-style: none; margin: 0; padding: 0; counter-reset: ch; }
+  nav.toc li { margin: 2px 0; }
+  nav.toc a { display: block; padding: 5px 8px; border-radius: 6px; color: var(--text-2); text-decoration: none; line-height: 1.45; }
+  nav.toc a:hover, nav.toc a.active { background: var(--surface-2); color: var(--text); }
+  main { padding: 32px 40px 80px; min-width: 0; }
+  .mobile-nav { display: none; }
+  header.hero { border-bottom: 1px solid var(--border); padding-bottom: 24px; margin-bottom: 8px; }
+  .eyebrow { font-size: 13px; color: var(--text-3); letter-spacing: .04em; }
+  h1 { font-family: var(--serif); font-size: 34px; line-height: 1.3; margin: 6px 0 12px; letter-spacing: -.01em; font-weight: 900; }
+  h2 { font-size: 26px; line-height: 1.35; margin: 0 0 6px; }
+  h3 { font-size: 19px; line-height: 1.45; margin: 28px 0 8px; }
+  .lede { font-size: 18px; color: var(--text-2); max-width: 46em; }
+  section.chapter { padding-top: 48px; scroll-margin-top: 16px; }
+  .ch-num { font-size: 13px; color: var(--blue); font-weight: 700; letter-spacing: .06em; font-family: var(--mono); }
+  .ch-intro { color: var(--text-2); max-width: 46em; margin: 4px 0 20px; }
+  p { margin: 0 0 12px; max-width: 46em; }
+  .muted { color: var(--text-3); }
+  .small { font-size: 14px; }
+  .tag { display: inline-block; font-size: 12px; line-height: 1; padding: 4px 7px; border-radius: 999px; vertical-align: 2px; margin-right: 4px; font-weight: 600; white-space: nowrap; }
+  .tag.fact { background: #e3efff; color: #184f95; }
+  .tag.infer { background: #fdebdc; color: #8f3a12; }
+  .tag.forecast { background: #ece8fb; color: #3d2f99; }
+  .legend-tags { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 14px; color: var(--text-2); margin-top: 14px; }
+  .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 20px 0 8px; }
+  .kpi { background: var(--surface-2); border-radius: var(--radius); padding: 16px 18px; }
+  .kpi .q { font-size: 14px; color: var(--text-2); font-weight: 600; }
+  .kpi .n { font-family: var(--mono); font-size: 28px; font-weight: 800; line-height: 1.2; margin: 6px 0 4px; letter-spacing: -.02em; }
+  .kpi .n.warn { color: var(--red); }
+  .kpi .d { font-size: 13.5px; color: var(--text-2); line-height: 1.6; }
+  .table-wrap { overflow-x: auto; margin: 10px 0 16px; -webkit-overflow-scrolling: touch; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; line-height: 1.55; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { background: var(--surface-2); font-weight: 700; font-size: 14px; color: var(--text-2); white-space: nowrap; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; font-family: var(--mono); font-size: 13.5px; }
+  .warn { color: var(--red); font-weight: 700; }
+  .lvl { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 13px; font-weight: 700; white-space: nowrap; }
+  .lvl.xh { background: #8a1f1e; color: #fff; }
+  .lvl.h { background: var(--red-soft); color: #8a1f1e; }
+  .lvl.mh { background: #fde3c9; color: #8f3a12; }
+  .lvl.m { background: #fff4dc; color: #6b4a00; }
+  .lvl.l { background: #e3efff; color: #184f95; }
+  .note { background: var(--amber-bg); border: 1px solid var(--amber-border); border-radius: var(--radius); padding: 12px 16px; font-size: 15px; margin: 14px 0; max-width: 52em; }
+  .note strong { color: #6b4a00; }
+  .note.danger { background: var(--danger-bg); border-color: var(--danger-border); }
+  .note.danger strong { color: #8a1f1e; }
+  .note.info { background: #e3efff; border-color: var(--blue-soft); }
+  .note.info strong { color: #184f95; }
+  .compare-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 14px 0; }
+  .card { border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; background: var(--surface); }
+  .card h4 { margin: 0 0 6px; font-size: 16px; }
+  .card ul { margin: 0; padding-left: 1.2em; font-size: 15px; }
+  .card li { margin: 3px 0; }
+  .formula { font-family: var(--mono); font-size: 14px; background: var(--surface-2); padding: 10px 14px; border-radius: 8px; display: block; margin: 8px 0 14px; max-width: 52em; overflow-x: auto; }
+  blockquote.quote { margin: 18px 0; padding: 12px 18px; border-left: 3px solid var(--orange); color: var(--text-2); max-width: 46em; }
+  blockquote.quote p { margin: 0 0 6px; font-size: 17px; }
+  blockquote.quote cite { font-size: 13px; color: var(--text-3); font-style: normal; }
+  .sources { list-style: none; margin: 0; padding: 0; max-width: 52em; }
+  .sources li { padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 15px; }
+  .sources .site { color: var(--text-3); font-size: 13px; margin-left: 8px; }
+  figure.fig { margin: 22px 0 30px; padding: 20px 22px 16px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+  .fig-title { font-size: 18px; font-weight: 700; margin: 0 0 2px; line-height: 1.45; }
+  .fig-take { font-size: 15.5px; color: var(--text); margin: 4px 0 12px; padding-left: 10px; border-left: 3px solid var(--orange); }
+  .fig-source { font-size: 12.5px; color: var(--text-3); margin-top: 8px; line-height: 1.6; border-top: 1px solid var(--surface-3); padding-top: 8px; }
+  .chart-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13.5px; color: var(--text-2); margin: 0 0 6px; }
+  .chart-legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .chart-legend i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+  @media (max-width: 900px) {
+    .layout { display: block; }
+    nav.toc { display: none; }
+    .mobile-nav { display: block; position: sticky; top: 0; z-index: 20; background: var(--surface); border-bottom: 1px solid var(--border); padding: 8px 16px; }
+    .mobile-nav .row { display: flex; gap: 10px; align-items: center; }
+    .mobile-nav a { white-space: nowrap; font-size: 14px; font-weight: 700; color: var(--text); text-decoration: none; }
+    .mobile-nav select { width: 100%; font: inherit; font-size: 15px; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text); }
+    main { padding: 20px 16px 60px; }
+    h1 { font-size: 27px; }
+    h2 { font-size: 22px; }
+    .kpis { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .compare-2 { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media print {
+    nav.toc, .mobile-nav, .no-print { display: none !important; }
+    .layout { display: block; }
+    main { padding: 0; }
+    body { font-size: 11.5pt; }
+    a { color: inherit; text-decoration: none; }
+  }
+
+  .verdict { font-size: 21px; line-height: 1.6; font-weight: 700; max-width: 34em; margin: 8px 0 10px; }
+  .flow { display: flex; flex-direction: column; align-items: stretch; max-width: 30em; margin: 14px 0; }
+  .flow .box { border: 2px solid var(--border); border-radius: var(--radius); padding: 10px 14px; line-height: 1.5; font-size: 15.5px; }
+  .flow .box b { display: block; font-size: 16.5px; }
+  .flow .box.parent { background: var(--danger-bg); border-color: var(--danger-border); }
+  .flow .box.spv { background: #e3efff; border-color: var(--blue-soft); }
+  .flow .box.meta { background: #e6f4ea; border-color: #a9d6b8; }
+  .flow .arr { text-align: center; color: var(--text-2); font-size: 14px; padding: 4px 0; }
+  .flow .arr::before { content: "↓ "; font-weight: 800; color: var(--blue); }
+  ul.tight, ol.tight { margin: 6px 0 10px; padding-left: 1.3em; max-width: 40em; }
+  ul.tight li, ol.tight li { margin: 4px 0; }
+  .g { display: inline-block; font-size: 11px; line-height: 1; padding: 2px 5px; margin-left: 4px; border-radius: 4px; background: var(--surface-3); color: var(--text-2); font-family: var(--mono); vertical-align: 1px; }
+  .src { font-size: 13px; color: var(--text-3); }
+  .counter { background: var(--surface-2); border-radius: var(--radius); padding: 10px 14px; max-width: 40em; }
+  table.slim td:first-child { white-space: normal; min-width: 9em; }
+  .v { display: inline-block; font-weight: 700; padding: 1px 7px; border-radius: 6px; font-size: 14px; }
+  .v.ok { background: #e2f3e8; color: #17653a; }
+  .v.mid { background: #fff4dc; color: #6b4a00; }
+  .v.bad { background: var(--red-soft); color: #8a1f1e; }
+  details summary { cursor: pointer; font-weight: 700; padding: 6px 0; }
+  section.chapter { padding-top: 34px; }
+  h3 { margin: 18px 0 4px; font-size: 17px; }
+
+  .cards3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 14px 0; }
+  .cards3 .card h4 { color: #8a1f1e; }
+  .cards3 .say { font-size: 14.5px; color: var(--text-2); margin: 0 0 6px; max-width: none; }
+  .cards3 .real { font-size: 14.5px; margin: 0; max-width: none; }
+  svg.chart { width: 100%; height: auto; display: block; font-family: var(--font); }
+  svg.chart text { fill: var(--text); font-size: 13px; }
+  svg.chart .axis { stroke: var(--border); stroke-width: 1; }
+  svg.chart .lbl2 { fill: var(--text-2); font-size: 12px; }
+  svg.chart .val { font-family: var(--mono); font-weight: 700; font-size: 13px; }
+  .tl { list-style: none; margin: 10px 0; padding: 0 0 0 18px; border-left: 3px solid var(--blue-soft); max-width: 48em; }
+  .tl li { position: relative; margin: 0 0 14px; padding-left: 6px; font-size: 15.5px; }
+  .tl li::before { content: ""; position: absolute; left: -26px; top: 8px; width: 11px; height: 11px; border-radius: 50%; background: var(--blue); }
+  .tl li.hot::before { background: var(--orange); }
+  .tl time { font-family: var(--mono); font-size: 13px; color: var(--text-2); display: block; }
+  @media (max-width: 900px) { .cards3 { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<nav class="mobile-nav no-print" aria-label="手機目錄"><div class="row"><a href="index.html">← 投資研究室</a><select id="mobile-jump" aria-label="跳到章節"></select></div></nav>
+<div class="layout">
+<nav class="toc" aria-label="章節導覽"><a class="toc-home" href="index.html">← 投資研究室</a><div class="toc-title">目錄</div><ol id="toc-list"></ol></nav>
+<main>
+<header class="hero">
+  <div class="eyebrow">本站研究預估｜2026-12-07</div>
+  <h1>2027 年 AI 資本支出：本站預估 1.47 兆美元、年增 33%，卡住的是電與錢，不是晶片</h1>
+  <p class="verdict">本站基準：2027 年追蹤到的 AI 資本支出 1.47 兆美元，比 2026 年多 33%；其中加速器＋AI 網通約 7,786 億美元。上限由電力、機房交付和融資決定；晶片供應商說 2027 年的料已經鎖好。</p>
+  <p class="small muted">資料截至 2026-12-07 16:30 台北｜非投資建議｜<span class="tag fact">事實</span>有來源　<span class="tag infer">分析</span>本站計算與判斷　<span class="tag forecast">推測</span>無法證實｜等級 A 官方一手、B 兩家以上主流媒體、C 單一來源、D 未證實或本站估計</p>
+  <div class="kpis">
+    <div class="kpi"><div class="q">2027 AI 資本支出（基準）</div><div class="n">1.47 兆</div><div class="d">美元，+33%；區間 1.18 兆–1.84 兆<span class="tag infer">分析</span></div></div>
+    <div class="kpi"><div class="q">加速器＋AI 網通</div><div class="n">7,786 億</div><div class="d">美元，+57%；供應商指引隱含 8,440 億<span class="tag infer">分析</span></div></div>
+    <div class="kpi"><div class="q">2026 年對 2027 預估的修正</div><div class="n">上修 7 次</div><div class="d">有前後數字的：研究機構 4、券商 3（另 3 次只說上修）；12 月起才有下修<span class="g">A–C</span></div></div>
+    <div class="kpi"><div class="q">第一波下修</div><div class="n warn">2 次</div><div class="d">TrendForce 約 −4%（12/4）；彭博行業研究新型雲端四年累計 −40.6%（12/7）<span class="g">A／B</span></div></div>
+  </div>
+</header>
+
+<section class="chapter" id="s-mech">
+  <h2>機制：電與錢決定上限</h2>
+  <div class="flow">
+    <div class="box spv"><b>晶片端：料已鎖好</b>輝達 FY28（2027/2–2028/1）營收指引約 +75%；FY28 到期的供應與產能承諾 2,030 億美元（A），本站估計大致等於指引所需成本（分析）；博通也說已鎖定 FY27 供應（A）。</div>
+    <div class="arr">但要裝進通電的機房、要有人出錢</div>
+    <div class="box parent"><b>瓶頸一：電力與機房</b>微軟把 2026 年資本支出從約 1,900 億降到約 1,700 億，原因是第三方算力交付延遲；Nebius、IREN 的機房也延後 1–2 個月。</div>
+    <div class="arr">同時</div>
+    <div class="box parent"><b>瓶頸二：融資</b>近 12 個月亞馬遜、甲骨文的資本支出已超過營業現金流，Alphabet、Meta 第三季自由現金流轉負（A）；本站基準下 2027 年五家有四家超過（分析）。新型雲端只剩資產擔保貸款這條路。</div>
+    <div class="arr">結果</div>
+    <div class="box meta"><b>本站基準：</b>2027 年加速器＋AI 網通 7,786 億美元，比供應商指引加總的 8,440 億低約 8%。這一段就是「出得了貨、但裝不上去或付不出錢」的部分。</div>
+  </div>
+  <ul class="tight">
+    <li>輝達自己的 +75% 有附條件：要看客戶取得資金的能力。<span class="tag fact">事實</span><span class="g">A</span></li>
+    <li>微軟 2026 曆年資本支出：約 1,900 億（4 月）→ 約 1,750 億（7 月，租賃會計改變）→ 約 1,700 億（10 月，第三方交付延遲）。這是交付問題，不是需求問題。<span class="tag fact">事實</span><span class="g">A</span></li>
+    <li>電力：PJM 上一次容量拍賣短缺 6,831 MW<span class="g">B</span>；GE Vernova 燃氣發電設備交機時段已賣到 2032 年<span class="g">A</span>；變壓器短缺約 15%<span class="g">A</span>；6 州有生效中的資料中心許可或稅務優惠暫停（紐約、奧勒岡暫停許可；俄亥俄、伊利諾、麻州、亞利桑那暫停優惠；德州 11 月已解除）<span class="g">C</span>。</li>
+    <li>錢：五大雲端近 12 個月資本支出／營業現金流，亞馬遜 1.25 倍、甲骨文 1.61 倍；Alphabet 前 9 個月停止買回並發股 429 億美元。<span class="tag fact">事實</span><span class="g">A</span></li>
+  </ul>
+</section>
+
+<section class="chapter" id="s-premise">
+  <h2>「2027 預估已多次下修」：只對一半</h2>
+  <p class="verdict">2026 年整年，2027 的預估是一路上修；12 月 4 日起才出現第一波下修。沒有任何一家公司下修自己的 2027 資本支出指引。</p>
+  <figure class="fig">
+    <p class="fig-title">各機構對 2027 年資本支出的預估，2026 年怎麼變</p>
+    <p class="fig-take">TrendForce 10 月先上修到 1.5 兆以上、12/4 才下修約 4% 到約 1.46 兆；券商數字從 1 兆左右一路漲到 1.2–1.6 兆。本站基準低於多數券商。</p>
+    <div class="chart-legend"><span><i style="background:#2a78d6"></i>TrendForce 前九大雲端（L4）（A；11/5 點 C）</span><span><i style="background:#77766f"></i>Gartner AI 基礎設施（口徑較廣）（A）</span><span><i style="background:#eb6834"></i>摩根士丹利 5 家（C）</span><span><i style="background:#1f8a4c"></i>美銀（C）</span><span><i style="background:#8f3a12"></i>其他券商單點（C）</span><span><i style="background:#d03b3a"></i>本站預估：追蹤到的全部支出（悲觀–基準–樂觀）</span><span><i style="background:#3d2f99"></i>本站預估：美國五大雲端</span></div><svg class="chart" viewBox="0 0 840 400" role="img" aria-label="2027 年 AI 資本支出各機構預估的修正路徑"><line class="axis" x1="60" x2="640" y1="320.0" y2="320.0" stroke-dasharray="2 3"/><text class="lbl2" x="54" y="324.0" text-anchor="end">1,000</text><line class="axis" x1="60" x2="640" y1="270.0" y2="270.0" stroke-dasharray="2 3"/><text class="lbl2" x="54" y="274.0" text-anchor="end">1,250</text><line class="axis" x1="60" x2="640" y1="220.0" y2="220.0" stroke-dasharray="2 3"/><text class="lbl2" x="54" y="224.0" text-anchor="end">1,500</text><line class="axis" x1="60" x2="640" y1="170.0" y2="170.0" stroke-dasharray="2 3"/><text class="lbl2" x="54" y="174.0" text-anchor="end">1,750</text><line class="axis" x1="60" x2="640" y1="120.0" y2="120.0" stroke-dasharray="2 3"/><text class="lbl2" x="54" y="124.0" text-anchor="end">2,000</text><line class="axis" x1="60" x2="640" y1="70.0" y2="70.0" stroke-dasharray="2 3"/><text class="lbl2" x="54" y="74.0" text-anchor="end">2,250</text><line class="axis" x1="60" x2="640" y1="20.0" y2="20.0" stroke-dasharray="2 3"/><text class="lbl2" x="54" y="24.0" text-anchor="end">2,500</text><text class="lbl2" x="60.0" y="382" text-anchor="middle">2026/1</text><text class="lbl2" x="183.4" y="382" text-anchor="middle">4 月</text><text class="lbl2" x="308.2" y="382" text-anchor="middle">7 月</text><text class="lbl2" x="434.3" y="382" text-anchor="middle">10 月</text><text class="lbl2" x="579.7" y="382" text-anchor="middle">本站 12/7</text><polyline fill="none" stroke="#2a78d6" stroke-width="2.5" points="353.4,260.0 452.2,213.8 482.3,216.0 522.1,228.0"/><circle cx="353.4" cy="260.0" r="4" fill="#2a78d6"/><circle cx="452.2" cy="213.8" r="4" fill="#2a78d6"/><circle cx="482.3" cy="216.0" r="4" fill="#2a78d6"/><circle cx="522.1" cy="228.0" r="4" fill="#2a78d6"/><text class="val" x="529.1" y="232.0" fill="#2a78d6">1,460</text><polyline fill="none" stroke="#77766f" stroke-width="2.5" stroke-dasharray="6 4" points="79.2,170.4 249.2,141.9 413.8,124.5 491.9,40.6"/><circle cx="79.2" cy="170.4" r="4" fill="#77766f"/><circle cx="249.2" cy="141.9" r="4" fill="#77766f"/><circle cx="413.8" cy="124.5" r="4" fill="#77766f"/><circle cx="491.9" cy="40.6" r="4" fill="#77766f"/><text class="val" x="498.9" y="44.6" fill="#77766f">2,397</text><polyline fill="none" stroke="#eb6834" stroke-width="2.5" points="286.2,296.8 486.4,255.8"/><circle cx="286.2" cy="296.8" r="4" fill="#eb6834"/><circle cx="486.4" cy="255.8" r="4" fill="#eb6834"/><text class="val" x="493.4" y="259.8" fill="#eb6834">1,321</text><polyline fill="none" stroke="#1f8a4c" stroke-width="2.5" points="227.3,320.0 354.8,280.0"/><circle cx="227.3" cy="320.0" r="4" fill="#1f8a4c"/><circle cx="354.8" cy="280.0" r="4" fill="#1f8a4c"/><text class="val" x="361.8" y="284.0" fill="#1f8a4c">1,200</text><circle cx="353.4" cy="320.0" r="4" fill="#8f3a12"/><circle cx="427.5" cy="280.0" r="4" fill="#8f3a12"/><circle cx="486.4" cy="240.0" r="4" fill="#8f3a12"/><circle cx="511.1" cy="240.0" r="4" fill="#8f3a12"/><circle cx="486.4" cy="312.0" r="4" fill="#8f3a12"/><line x1="694.7" x2="694.7" y1="152.2" y2="284.8" stroke="#d03b3a" stroke-width="3"/><rect x="689.7" y="221.2" width="10" height="10" fill="#d03b3a"/><text class="val" x="704.7" y="230.2" fill="#d03b3a" text-anchor="start">本站總額 1,469</text><text class="lbl2" x="704.7" y="156.2" text-anchor="start">1,839</text><text class="lbl2" x="704.7" y="288.8" text-anchor="start">1,176</text><line x1="569.7" x2="569.7" y1="256.0" y2="335.0" stroke="#3d2f99" stroke-width="3"/><rect x="564.7" y="297.0" width="10" height="10" fill="#3d2f99"/><text class="val" x="579.7" y="306.0" fill="#3d2f99" text-anchor="start">本站五大 1,090</text><text class="lbl2" x="579.7" y="260.0" text-anchor="start">1,320</text><text class="lbl2" x="579.7" y="339.0" text-anchor="start">925</text><text class="lbl2" x="60" y="12">十億美元（2027 年）</text></svg>
+    <p class="fig-source">各家口徑不同，只能看方向，不可直接相減：TrendForce＝前九大雲端（含中國四大）；Gartner＝較廣的 AI 基礎設施；券商多為美國大型雲端。彭博行業研究的 1.27 兆→7,548 億是新型雲端 2027–2030 四年累計，口徑不同，不畫在圖上。券商單點（C，轉述）：共識 8/3 超過 1 兆、高盛 9/26 1.2 兆、瑞銀約 11 月 1.4 兆、摩根大通 11/26 約 1.4 兆、四大共識 11/8 1.04 兆（不含甲骨文）。</p>
+  </figure>
+  <div class="table-wrap"><table class="slim">
+    <tr><th>來源類型</th><th class="num">下修</th><th class="num">上修</th><th class="num">持平</th><th>重點</th></tr>
+    <tr><td>研究機構</td><td class="num">2</td><td class="num">4（+1）</td><td class="num">1</td><td>下修：TrendForce 12/4 前九大雲端 1.5 兆以上→約 1.46 兆（約 −4%；前值 1.52 兆只見於台北時報轉述 11/5 研討會，C）<span class="g">A</span>；彭博行業研究 12/7 新型雲端四年累計 1.27 兆→7,548 億（−40.6%）<span class="g">B</span>。Gartner 5/19、9/16、11/12 連續上修（9/16 部分是口徑調整）<span class="g">A</span>；TrendForce 10/14 上修；Gartner 10/21 資料中心系統只說上修、沒公布前值（括號內）。持平：TrendForce 11/5。不計入：Dell'Oro 8/18（針對 2030 年）、彭博行業研究 10/13「到 2027 年 1.7 兆」（單一轉述，看不出是單年還是累計）。</td></tr>
+    <tr><td>券商</td><td class="num">0</td><td class="num">3（+2）</td><td class="num">0</td><td>上修：共識 9,290 億→1 兆以上（8/3）、美銀約 1 兆→1.2 兆（8/4）、摩根士丹利五家 1.116 兆→1.321 兆（6 月→11/8）；Evercore／美銀 4/30、瑞銀只說上修（括號內）。看淡但沒有新數字：Ives 11/5「風險情境 −5–7%」、Jefferies 11/8「可能不到 1.04 兆共識」<span class="g">C</span></td></tr>
+    <tr><td>公司指引</td><td class="num">0</td><td class="num">0</td><td class="num">5</td><td>五大雲端都沒給 2027 數字，措辭都是「增加」；Nebius 11/12 首次給 400–450 億<span class="g">A</span></td></tr>
+    <tr><td>供應商指引</td><td class="num">0</td><td class="num">5</td><td class="num">0</td><td>輝達 70%→75%、博通 1,000 億以上→1,150 億、Marvell 200 億→220 億以上<span class="g">A／B</span></td></tr>
+  </table></div>
+  <ul class="tight">
+    <li><strong>常見誤讀：</strong>彭博行業研究的 −40.6% 是 2027–2030 四年合計，不是「2027 被砍 40%」。本站推算它隱含的 2027 年約 1,680 億美元，仍高於公司指引加總。<span class="tag infer">分析</span><span class="g">D</span></li>
+    <li>成長率下修和金額下修要分開：TrendForce 12/4 的 1.46 兆，仍比它 8/3 首版的約 1.3 兆高 12%。<span class="tag fact">事實</span><span class="g">A</span></li>
+    <li>下修理由都指向供給端和資金：出口管制新規、期中選舉後的施工延遲風險、配套料件短缺、新型雲端融資。<span class="tag fact">事實</span></li>
+    <li>公司層級第一次可能下修的時點：甲骨文 12/15、四大雲端 1 月底到 2 月初的財報。<span class="tag forecast">推測</span></li>
+  </ul>
+</section>
+
+<section class="chapter" id="s-forecast">
+  <h2>本站預估：基準、悲觀、樂觀</h2>
+  <div class="table-wrap"><table>
+    <tr><th>十億美元</th><th class="num">2026（估）</th><th class="num">2027 悲觀</th><th class="num">2027 基準</th><th class="num">2027 樂觀</th></tr>
+    <tr><td>美國五大雲端（G1）</td><td class="num">815</td><td class="num">925</td><td class="num">1,090</td><td class="num">1,320</td></tr><tr><td>新型雲端＋HPC 開發商（G2）</td><td class="num">110</td><td class="num">96</td><td class="num">139</td><td class="num">190</td></tr><tr><td>AI 實驗室自建、主權（G3，不含中國）</td><td class="num">69</td><td class="num">73</td><td class="num">128</td><td class="num">195</td></tr><tr><td>中國四大雲端</td><td class="num">107</td><td class="num">82</td><td class="num">112</td><td class="num">134</td></tr><tr><th>追蹤到的總額（L4）</th><td class="num">1,101</td><td class="num"><b>1,176</b><br><span class="small">+7%</span></td><td class="num"><b>1,469</b><br><span class="small">+33%</span></td><td class="num"><b>1,839</b><br><span class="small">+67%</span></td></tr><tr><th>加速器＋AI 網通（L1）</th><td class="num">495</td><td class="num"><b>588</b><br><span class="small">+19%</span></td><td class="num"><b>779</b><br><span class="small">+57%</span></td><td class="num"><b>978</b><br><span class="small">+98%</span></td></tr><tr><td>主觀機率</td><td></td><td class="num">30%</td><td class="num">50%</td><td class="num">20%</td></tr>
+  </table></div>
+  <p class="small muted">全部為<span class="tag infer">分析</span>。2026 年新型雲端、實驗室、中國為本站估計（D）；五大雲端 2026 為公司指引（A）。企業自建機房沒有一手資料，不列入。機率加權：總額約 1.46 兆、加速器＋網通約 7,613 億美元。</p>
+  <div class="compare-2">
+    <div class="card"><h4>基準（50%）</h4><ul>
+      <li>五大雲端照「增加」措辭打折成長約 34%；甲骨文持平在 900 億（募資上限已用完）。</li>
+      <li>新型雲端靠預付款和資產擔保貸款支應，資產擔保貸款要做到 2026 年的約 1.9 倍。</li>
+      <li>加速器＋網通占資本支出比重從 2026 年約 45% 升到 53%（料件漲價、機房殼先蓋好、表外融資買硬體）。<b>這是本站假設</b>，部分是為了和輝達、博通的上修指引對齊；不是公司揭露。</li></ul></div>
+    <div class="card"><h4>悲觀（30%）／樂觀（20%）</h4><ul>
+      <li><b>悲觀：</b>五大雲端只做已簽約部分；資產擔保市場停在 2026 年水準；2027 下半年施工延遲。</li>
+      <li><b>樂觀：</b>五大雲端達到券商最高的 1.32 兆（摩根士丹利 11/8，C）；加速器端被供給上限 9,780 億卡住。</li>
+      <li>比重每差 1 個百分點，加速器＋網通差約 147 億美元；比重維持 45% 時基準只有 6,611 億（+34%），50% 時 7,345 億。</li></ul></div>
+  </div>
+  <h3>和其他人比</h3>
+  <div class="table-wrap"><table class="slim">
+    <tr><th>對照</th><th class="num">對方</th><th class="num">本站基準</th><th class="num">差距</th></tr>
+    <tr><td>TrendForce 12/4 前九大雲端（＝五大＋中國四大）<span class="g">A</span></td><td class="num">1,460</td><td class="num">1,202</td><td class="num">-18%</td></tr>
+    <tr><td>摩根士丹利 11/8 五家<span class="g">C</span></td><td class="num">1,321</td><td class="num">1,090</td><td class="num">-18%</td></tr>
+    <tr><td>高盛 9/26 美國五大<span class="g">C</span></td><td class="num">1,200</td><td class="num">1,090</td><td class="num">-9%</td></tr>
+    <tr><td>四大共識 11/8（不含甲骨文）<span class="g">C</span></td><td class="num">1,040</td><td class="num">1,000</td><td class="num">-4%</td></tr>
+    <tr><td>彭博行業研究：大型＋新型雲端 2027 成長<span class="g">B</span></td><td class="num">約 40%</td><td class="num">33%</td><td class="num">—</td></tr>
+    <tr><td>本站前版加速器＋網通（12/5）</td><td class="num">774</td><td class="num">779</td><td class="num">+1%</td></tr>
+  </table></div>
+  <p>本站五大雲端基準比個別券商高點低約一到兩成，但和市場共識相近（四大 1.04 兆、年增約 33–35%）；比 TrendForce 低約兩成，主要差在成長率（它估 +55%，本站五大＋中國約 +30%）。理由是交付和資金限制，加上亞馬遜用淨現金口徑、各家口徑不一。<span class="tag infer">分析</span></p>
+  <figure class="fig">
+    <p class="fig-title">加速器＋AI 網通：需求端 vs 供給端（十億美元）</p>
+    <p class="fig-take">晶片供給（基準 8,440 億）比買方付得起、裝得上的需求（7,786 億）多；所以基準由需求端決定。樂觀情境才會撞到供給上限。</p>
+    <svg class="chart" viewBox="0 0 760 234" role="img" aria-label="2027 加速器加 AI 網通：需求端與供給端"><text x="102" y="23" text-anchor="end">2026 基期</text><rect x="110" y="9" width="268.7" height="19" rx="3" fill="#b7d3f6" stroke="#dcdbd6"/><text class="val" x="384.7" y="24">495</text><text x="102" y="51" text-anchor="end">前版基準</text><rect x="110" y="37" width="420.2" height="19" rx="3" fill="#77766f" stroke="#dcdbd6"/><text class="val" x="536.2" y="52">774</text><text x="102" y="79" text-anchor="end">供給端悲觀</text><rect x="110" y="65" width="401.7" height="19" rx="3" fill="#ecebe7" stroke="#dcdbd6"/><text class="val" x="517.7" y="80">740</text><text x="102" y="107" text-anchor="end">本站悲觀</text><rect x="110" y="93" width="319.2" height="19" rx="3" fill="#7fb0ea" stroke="#dcdbd6"/><text class="val" x="435.2" y="108">588</text><text x="102" y="135" text-anchor="end">供給端基準</text><rect x="110" y="121" width="458.2" height="19" rx="3" fill="#ecebe7" stroke="#dcdbd6"/><text class="val" x="574.2" y="136">844</text><text x="102" y="163" text-anchor="end">本站基準</text><rect x="110" y="149" width="422.7" height="19" rx="3" fill="#2a78d6" stroke="#dcdbd6"/><text class="val" x="538.7" y="164">779</text><text x="102" y="191" text-anchor="end">供給端樂觀</text><rect x="110" y="177" width="530.9" height="19" rx="3" fill="#ecebe7" stroke="#dcdbd6"/><text class="val" x="646.9" y="192">978</text><text x="102" y="219" text-anchor="end">本站樂觀</text><rect x="110" y="205" width="530.9" height="19" rx="3" fill="#7fb0ea" stroke="#dcdbd6"/><text class="val" x="646.9" y="220">978</text></svg>
+    <p class="fig-source">供給端：輝達 FY28 +75%、博通 FY27 1,150 億、AMD、Marvell 指引加總再扣非加速器部分（A 輸入、本站計算）。需求端：資本支出 × 加速器占比（本站假設，D）。按輝達每 GW 內容 250–400 億美元換算，本站基準約對應 19.5–31.1 GW 新上線 IT 負載（分析）。</p>
+  </figure>
+</section>
+
+<section class="chapter" id="s-hyper">
+  <h2>五大雲端：錢開始不夠用</h2>
+  <figure class="fig">
+    <p class="fig-title">五大雲端資本支出：2026 指引 vs 2027 本站預估（十億美元）</p>
+    <p class="fig-take">2027 基準合計 1.09 兆美元（+34%）。沒有一家給過 2027 數字；Alphabet、Meta 說會在第四季財報公布。</p>
+    <div class="chart-legend"><span><i style="background:#b7d3f6"></i>2026 指引（A）</span><span><i style="background:#2a78d6"></i>2027 本站基準（分析），黑線為悲觀–樂觀</span></div><svg class="chart" viewBox="0 0 760 300" role="img" aria-label="五大雲端 2026 與 2027 資本支出"><line class="axis" x1="50" x2="740" y1="260.0" y2="260.0"/><text class="lbl2" x="44" y="264.0" text-anchor="end">0</text><line class="axis" x1="50" x2="740" y1="225.7" y2="225.7"/><text class="lbl2" x="44" y="229.7" text-anchor="end">50</text><line class="axis" x1="50" x2="740" y1="191.4" y2="191.4"/><text class="lbl2" x="44" y="195.4" text-anchor="end">100</text><line class="axis" x1="50" x2="740" y1="157.1" y2="157.1"/><text class="lbl2" x="44" y="161.1" text-anchor="end">150</text><line class="axis" x1="50" x2="740" y1="122.9" y2="122.9"/><text class="lbl2" x="44" y="126.9" text-anchor="end">200</text><line class="axis" x1="50" x2="740" y1="88.6" y2="88.6"/><text class="lbl2" x="44" y="92.6" text-anchor="end">250</text><line class="axis" x1="50" x2="740" y1="54.3" y2="54.3"/><text class="lbl2" x="44" y="58.3" text-anchor="end">300</text><line class="axis" x1="50" x2="740" y1="20.0" y2="20.0"/><text class="lbl2" x="44" y="24.0" text-anchor="end">350</text><rect x="74.8" y="143.4" width="38.6" height="116.6" fill="#b7d3f6"/><text class="val" x="94.2" y="138.4" text-anchor="middle">170</text><rect x="119.5" y="102.3" width="38.6" height="157.7" fill="#2a78d6"/><line x1="138.8" x2="138.8" y1="68.1" y2="122.9" stroke="#141413" stroke-width="1.5"/><line x1="132.8" x2="144.8" y1="68.1" y2="68.1" stroke="#141413"/><line x1="132.8" x2="144.8" y1="122.9" y2="122.9" stroke="#141413"/><text class="val" x="162.1" y="106.3">230</text><text x="116.5" y="284" text-anchor="middle">微軟</text><rect x="212.8" y="109.1" width="38.6" height="150.9" fill="#b7d3f6"/><text class="val" x="232.2" y="104.1" text-anchor="middle">220</text><rect x="257.5" y="61.1" width="38.6" height="198.9" fill="#2a78d6"/><line x1="276.8" x2="276.8" y1="21.0" y2="88.6" stroke="#141413" stroke-width="1.5"/><line x1="270.8" x2="282.8" y1="21.0" y2="21.0" stroke="#141413"/><line x1="270.8" x2="282.8" y1="88.6" y2="88.6" stroke="#141413"/><text class="val" x="300.1" y="65.1">290</text><text x="254.5" y="284" text-anchor="middle">亞馬遜</text><rect x="350.8" y="122.9" width="38.6" height="137.1" fill="#b7d3f6"/><text class="val" x="370.2" y="117.9" text-anchor="middle">200</text><rect x="395.5" y="68.0" width="38.6" height="192.0" fill="#2a78d6"/><line x1="414.8" x2="414.8" y1="35.5" y2="95.4" stroke="#141413" stroke-width="1.5"/><line x1="408.8" x2="420.8" y1="35.5" y2="35.5" stroke="#141413"/><line x1="408.8" x2="420.8" y1="95.4" y2="95.4" stroke="#141413"/><text class="val" x="438.1" y="72.0">280</text><text x="392.5" y="284" text-anchor="middle">Alphabet</text><rect x="488.8" y="164.0" width="38.6" height="96.0" fill="#b7d3f6"/><text class="val" x="508.2" y="159.0" text-anchor="middle">140</text><rect x="533.5" y="122.9" width="38.6" height="137.1" fill="#2a78d6"/><line x1="552.8" x2="552.8" y1="86.2" y2="146.9" stroke="#141413" stroke-width="1.5"/><line x1="546.8" x2="558.8" y1="86.2" y2="86.2" stroke="#141413"/><line x1="546.8" x2="558.8" y1="146.9" y2="146.9" stroke="#141413"/><text class="val" x="576.1" y="126.9">200</text><text x="530.5" y="284" text-anchor="middle">Meta</text><rect x="626.8" y="201.7" width="38.6" height="58.3" fill="#b7d3f6"/><text class="val" x="646.2" y="196.7" text-anchor="middle">85</text><rect x="671.5" y="198.3" width="38.6" height="61.7" fill="#2a78d6"/><line x1="690.8" x2="690.8" y1="184.0" y2="212.0" stroke="#141413" stroke-width="1.5"/><line x1="684.8" x2="696.8" y1="184.0" y2="184.0" stroke="#141413"/><line x1="684.8" x2="696.8" y1="212.0" y2="212.0" stroke="#141413"/><text class="val" x="714.1" y="202.3">90</text><text x="668.5" y="284" text-anchor="middle">甲骨文</text></svg>
+    <p class="fig-source">2026：公司指引中位數（A）；甲骨文為財年換算曆年近似。微軟含融資租賃、Meta 含融資租賃本金、亞馬遜為淨現金資本支出：口徑不同。</p>
+  </figure>
+  <figure class="fig">
+    <p class="fig-title">資本支出 ÷ 營業現金流</p>
+    <p class="fig-take">基準情境下，微軟以外四家都要靠外部資金，合計約 1,650 億美元，約是 2026 年已募資金的 40%。若營業現金流成長只有外推的一半，缺口升到約 2,497 億（61%）；完全不成長則約 3,662 億。<span class="tag infer">分析</span></p>
+    <div class="chart-legend"><span><i style="background:#b7d3f6"></i>近 12 個月實際（A，XBRL 計算）</span><span><i style="background:#eb6834"></i>2027 本站基準（分析）</span></div><svg class="chart" viewBox="0 0 760 260" role="img" aria-label="資本支出除以營業現金流"><line class="axis" x1="50" x2="740" y1="220.0" y2="220.0"/><text class="lbl2" x="44" y="224.0" text-anchor="end">0.0x</text><line class="axis" x1="50" x2="740" y1="157.5" y2="157.5"/><text class="lbl2" x="44" y="161.5" text-anchor="end">0.5x</text><line class="axis" x1="50" x2="740" y1="95.0" y2="95.0"/><text class="lbl2" x="44" y="99.0" text-anchor="end">1.0x</text><line class="axis" x1="50" x2="740" y1="32.5" y2="32.5"/><text class="lbl2" x="44" y="36.5" text-anchor="end">1.5x</text><line x1="50" x2="740" y1="95.0" y2="95.0" stroke="#d03b3a" stroke-width="2" stroke-dasharray="6 4"/><text x="56" y="89.0" fill="#d03b3a" font-size="12">1.0x：超過就要靠外部資金</text><rect x="74.8" y="121.2" width="38.6" height="98.8" fill="#b7d3f6"/><text class="val" x="94.2" y="116.2" text-anchor="middle">0.79</text><rect x="119.5" y="117.5" width="38.6" height="102.5" fill="#eb6834"/><text class="val" x="138.8" y="112.5" text-anchor="middle">0.82</text><text x="116.5" y="244" text-anchor="middle">微軟</text><rect x="212.8" y="63.8" width="38.6" height="156.2" fill="#b7d3f6"/><text class="val" x="232.2" y="58.8" text-anchor="middle">1.25</text><rect x="257.5" y="62.5" width="38.6" height="157.5" fill="#eb6834"/><text class="val" x="276.8" y="57.5" text-anchor="middle">1.26</text><text x="254.5" y="244" text-anchor="middle">亞馬遜</text><rect x="350.8" y="108.8" width="38.6" height="111.2" fill="#b7d3f6"/><text class="val" x="370.2" y="103.8" text-anchor="middle">0.89</text><rect x="395.5" y="62.5" width="38.6" height="157.5" fill="#eb6834"/><text class="val" x="414.8" y="57.5" text-anchor="middle">1.26</text><text x="392.5" y="244" text-anchor="middle">Alphabet</text><rect x="488.8" y="118.8" width="38.6" height="101.2" fill="#b7d3f6"/><text class="val" x="508.2" y="113.8" text-anchor="middle">0.81</text><rect x="533.5" y="76.3" width="38.6" height="143.7" fill="#eb6834"/><text class="val" x="552.8" y="71.3" text-anchor="middle">1.15</text><text x="530.5" y="244" text-anchor="middle">Meta</text><rect x="626.8" y="18.7" width="38.6" height="201.3" fill="#b7d3f6"/><text class="val" x="646.2" y="13.7" text-anchor="middle">1.61</text><rect x="671.5" y="55.0" width="38.6" height="165.0" fill="#eb6834"/><text class="val" x="690.8" y="50.0" text-anchor="middle">1.32</text><text x="668.5" y="244" text-anchor="middle">甲骨文</text></svg>
+    <p class="fig-source">近 12 個月：SEC XBRL（A）。2027 營業現金流為本站外推（成長上限 35%，分析）。</p>
+  </figure>
+  <ul class="tight">
+    <li><strong>甲骨文最緊：</strong>2027–2030 財年額外募資上限 200 億美元，11 月一筆 200 億（股、債各半）看來已用完<span class="tag infer">分析</span>；5 年期信用違約交換（CDS）12/4 約 385–396 bp，創新高<span class="g">B</span>；評等 S&amp;P BBB-<span class="g">C</span>。</li>
+    <li>2026 年已大舉外部融資：亞馬遜前 9 個月借款 1,151 億＋12 月可轉債 130 億；Alphabet 美元債 450 億＋外幣債 358 億＋普通股 429 億；Meta 發債 400 億美元＋90 億歐元並停止買回。<span class="tag fact">事實</span><span class="g">A</span></li>
+    <li>表外承諾：尚未起租的租約，微軟 3,646 億、Meta 3,557 億、甲骨文 2,880 億美元。<span class="tag fact">事實</span><span class="g">A</span></li>
+    <li>需求高度集中：五大雲端的積壓訂單有很大一塊來自 OpenAI 和 Anthropic，各家數字不能相加當獨立需求。<span class="tag infer">分析</span></li>
+  </ul>
+</section>
+
+<section class="chapter" id="s-neo">
+  <h2>新型雲端、實驗室、主權：靠擔保貸款撐</h2>
+  <ul class="tight">
+    <li>新型雲端＋HPC 開發商 2027 基準 1,390 億美元（悲觀 960 億、樂觀 1,900 億）。CoreWeave 說只做既有積壓訂單的話，2027 年與 2026 年（370–390 億）持平<span class="g">A</span>；Nebius 指引 400–450 億，本站打折到 380 億（新澤西機房延到 2027 年第二季）。<span class="tag infer">分析</span></li>
+    <li>資金來源剛好等於用途、沒有緩衝：預付款 350 億、資產擔保貸款 490 億（2026 年可見約 253 億的 1.9 倍）、開發商專案債 200 億、股權 150 億、內部現金流 150 億、其他 50 億。<span class="tag infer">分析</span></li>
+    <li>母公司無擔保債市場等於關閉：CoreWeave 說以目前殖利率不會用無擔保債市場融資，到 2027 年只在母公司層級少量募資<span class="g">A</span>；無擔保債殖利率約 17.5%<span class="g">C</span>。12/3 那筆 Meta 擔保貸款 43.47 億美元訂價 SOFR+300，比 3 月同結構寬 75 bp<span class="g">B</span>。</li>
+    <li>付款人集中：Anthropic 承諾支出 9,009 億美元（2031 年前 4,516 億）<span class="g">A</span>，同時是 Google、微軟、Lambda、TeraWulf、博通晶片特殊目的公司（SPV）的客戶。</li>
+    <li>中國四大 2027 基準約 1,120 億美元，含非 AI 支出；受出口管制，加速器改用國產。<span class="tag infer">分析</span><span class="g">C／D</span></li>
+  </ul>
+  <p class="note"><strong>重複計算原則：</strong>同一筆錢只算在「擁有資產、列資本支出」的那一方。微軟、Meta 向新型雲端租算力，是它們的營運費用，只算進新型雲端；Anthropic 付給 Google 的雲端費用，只算進 Google。</p>
+</section>
+
+<section class="chapter" id="s-tw">
+  <h2>台灣供應鏈：2027 年第一季仍是高峰</h2>
+  <figure class="fig">
+    <p class="fig-title">10 月營收年增率（%）</p>
+    <p class="fig-take">伺服器組裝廠年增一倍以上；11 月已公布的鴻海 +49.3%、智邦 +106.6%、奇鋐 +38.8%，動能未斷。</p>
+    <svg class="chart" viewBox="0 0 760 220" role="img"><text x="82" y="23" text-anchor="end">技嘉</text><rect x="90" y="9" width="537.7" height="20" rx="3" fill="#1f8a4c"/><text class="val" x="633.7" y="24">136.7%</text><text x="82" y="53" text-anchor="end">緯創</text><rect x="90" y="39" width="462.6" height="20" rx="3" fill="#1f8a4c"/><text class="val" x="558.6" y="54">117.6%</text><text x="82" y="83" text-anchor="end">廣達</text><rect x="90" y="69" width="409.1" height="20" rx="3" fill="#1f8a4c"/><text class="val" x="505.1" y="84">104.0%</text><text x="82" y="113" text-anchor="end">智邦</text><rect x="90" y="99" width="358.7" height="20" rx="3" fill="#1f8a4c"/><text class="val" x="454.7" y="114">91.2%</text><text x="82" y="143" text-anchor="end">緯穎</text><rect x="90" y="129" width="318.2" height="20" rx="3" fill="#1f8a4c"/><text class="val" x="414.2" y="144">80.9%</text><text x="82" y="173" text-anchor="end">台積電</text><rect x="90" y="159" width="234.8" height="20" rx="3" fill="#1f8a4c"/><text class="val" x="330.8" y="174">59.7%</text><text x="82" y="203" text-anchor="end">鴻海</text><rect x="90" y="189" width="179.8" height="20" rx="3" fill="#1f8a4c"/><text class="val" x="275.8" y="204">45.7%</text></svg>
+    <p class="fig-source">公開資訊觀測站（MOPS）公司申報（A）。11 月其餘公司申報期限 12/10。</p>
+  </figure>
+  <ul class="tight">
+    <li>廣達財務長 11/11：雲端客戶沒有下修資本支出，AI 訂單沒有變化<span class="g">B</span>；2027 年 AI 伺服器營收高雙位數成長、明年第一季是出貨高峰<span class="g">B</span>。鴻海：明年需求仍大於供給<span class="g">A</span>。</li>
+    <li>TrendForce 12/4：組裝廠接單暫時大致不變，但 GPU、CPU、載板缺料造成配套不齊<span class="g">A</span>。</li>
+    <li><strong>曝險排序（分析）：</strong>新型雲端客戶比重高的伺服器組裝與機櫃 &gt; 網通 &gt; 散熱電源 &gt; 台積電。悲觀情境下，加速器＋網通只比 2026 年多 19%，對手上滿載的組裝廠是成長急降。</li>
+  </ul>
+</section>
+
+<section class="chapter" id="s-red">
+  <h2>紅旗</h2>
+  <ul class="tight">
+    <li><b>循環融資：</b>輝達對客戶的擔保最高 1,180 億美元（其中 OpenAI 相關 1,050 億）、新型雲端回購算力協議 320 億。<span class="g">A</span></li>
+    <li><b>輝達延遲交 10-Q：</b>除了重新評估台灣出貨，還有董事會調查、內控重大缺失、上年度內控結論不再可依賴。<span class="g">A</span></li>
+    <li><b>新型雲端信用：</b>CoreWeave 無擔保債殖利率約 17.5%；資料中心資產擔保證券四週以上沒有新案，12/3 一案縮量、一案撤案。<span class="g">C</span></li>
+    <li><b>2028 年斷層：</b>彭博行業研究說 2028 年成長降到高個位數<span class="g">B</span>；摩根大通說「2027 年的錢其實是為 2028 年」<span class="g">C</span>。</li>
+    <li><b>租價與折舊：</b>H100 租價指數一年從 2.00 美元漲到 3.09 美元<span class="g">C</span>；一旦反轉，用 5–6 年折舊的新型雲端最先受傷。<span class="tag forecast">推測</span></li>
+  </ul>
+</section>
+
+<section class="chapter" id="s-watch">
+  <h2>觀察清單（台北時間）</h2>
+  <ul class="tl">
+    <li class="hot"><time>12/9 13:01 開標 → 12/16 06:00 截止；結果最早 12/23 05:00</time>PJM 2029/30 容量拍賣：短缺是否擴大<span class="g">B</span></li>
+    <li class="hot"><time>12/10 03:00</time>FOMC 利率決議與 2027 年利率路徑：影響資金成本<span class="g">A</span></li>
+    <li><time>12/10 清晨</time>博通 FY26 第四季：FY27 AI 營收 1,150 億是否維持</li>
+    <li><time>12/10 前後</time>輝達延遲的 10-Q（依規則推算美東 12/9 截止）<span class="tag infer">分析</span></li>
+    <li><time>12/10 前</time>廣達、緯創、緯穎、台積電 11 月營收（MOPS）</li>
+    <li class="hot"><time>12/15 約 05:00</time>甲骨文 FY27 第二季：第一個可能下修 2027 資本支出的公司<span class="g">B</span></li>
+    <li><time>12/18 05:30</time>美光 FY27 第一季：HBM 價格與 2027 合約</li>
+    <li class="hot"><time>2027 年 1 月底–2 月初</time>四大雲端第四季財報：首次給 2027 資本支出數字</li>
+    <li><time>2027/2/17</time>美國商務部遠端存取新規既有用戶寬限期結束<span class="g">A</span></li>
+  </ul>
+</section>
+
+<section class="chapter" id="s-limit">
+  <h2>侷限與更正</h2>
+  <ul class="tight">
+    <li>彭博行業研究原稿要付費，只能讀轉載全文；年度拆分、前一版日期都沒公開。</li>
+    <li>券商數字多為媒體轉述（C）；企業自建、主權 AI 的一手資料很少；中國數字含非 AI 支出。</li>
+    <li>加速器占資本支出比重（45%→53%）是本站假設，是基準最大的誤差來源。</li>
+    <li>五大雲端 2027 營業現金流是本站外推（近 12 個月成長率、上限 35%）；外部資金缺口 1,650 億對這個假設很敏感。</li>
+    <li>摩根士丹利 11/8 圖表把 SpaceX 2027 列為 2,360 億美元（C，從 X 上的圖片讀出），本站 SpaceX／xAI 基準只有 600 億（依 10-Q 年化支出與 Saturn 專案）。差距未解決；若它對，G3 會大幅上修。</li>
+    <li>可能重複計算：微軟資本支出含融資租賃。若 HPC 開發商蓋的機房以融資租賃租給大型雲端，最多約 250 億美元（基準總額 1.7%）被算兩次；未能逐案核實。</li>
+    <li>IREN 法說轉錄稿稱 FY27 剩餘資本支出 150 億美元「低於前次估計」，但新聞稿原文只寫 150 億、沒有這句，本站不把它算成公司下修。</li>
+    <li>台積電不公布先進封裝（CoWoS）產能；外部估計 2027 年每月 17 萬到 22.75 萬片，彼此衝突（C）。</li>
+    <li><b>更正本站 12/5《AI 硬體》報告：</b>博通「每 GW 內容 200–300 億美元」在逐字稿找不到，改為依博通說法推算約 117 億；博通 FY28 2,300 億有直接引語，等級由 D 升為 A（公司說法）；Nebius 數字改用股東信（A）；五大雲端 2027 基準由 1.15 兆改為 1.09 兆；加速器＋網通樂觀情境由 8,820 億改為 9,780 億。</li>
+  </ul>
+</section>
+
+<section class="chapter" id="s-src">
+  <h2>來源</h2>
+  <details><summary>展開一手來源（等級）</summary>
+  <ul class="sources">
+    <li><a href="https://www.trendforce.com/presscenter/news/20261204-13338.html">TrendForce 12/4：前九大雲端 2027 資本支出下修</a><span class="site">A</span></li>
+    <li><a href="https://www.trendforce.com/presscenter/news/20261014-13269.html">TrendForce 10/14：上修至 +60%</a><span class="site">A</span></li>
+    <li><a href="https://www.trendforce.com/presscenter/news/20260803-13161.html">TrendForce 8/3：首版約 1.3 兆</a><span class="site">A</span></li>
+    <li><a href="https://www.gartner.com/en/newsroom/press-releases/2026-11-12-gartner-forecasts-artificial-intelligence-infrastructure-spending-to-represent-59-percen">Gartner 11/12 AI 支出預測</a><span class="site">A</span></li>
+    <li><a href="https://www.theedgesingapore.com/news/data-centres/data-centre-fears-spur-40-cut-neocloud-spending-outlook">彭博行業研究下修（The Edge Singapore 轉載彭博）</a><span class="site">B</span></li>
+    <li><a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27cfocommentary.htm">輝達 Q3 FY27 財務長評論（供應承諾、擔保）</a><span class="site">A</span></li>
+    <li><a href="https://www.fool.com/earnings/call-transcripts/2026/11/18/nvidia-nvda-q3-2027-earnings-call-transcript/">輝達 Q3 FY27 法說逐字稿（FY28 +75%）</a><span class="site">A（轉錄）</span></li>
+    <li><a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm">輝達延遲申報通知 NT 10-Q</a><span class="site">A</span></li>
+    <li><a href="https://www.fool.com/earnings/call-transcripts/2026/09/09/broadcom-avgo-q3-2026-earnings-call-transcript/">博通 Q3 FY26 法說逐字稿</a><span class="site">A（轉錄）</span></li>
+    <li><a href="https://investors.coreweave.com/news/news-details/2026/CoreWeave-Reports-Strong-Third-Quarter-2026-Results/">CoreWeave 第三季新聞稿</a><span class="site">A</span></li>
+    <li><a href="https://stockanalysis.com/stocks/crwv/transcripts/730325-q3-2026/">CoreWeave 第三季法說逐字稿</a><span class="site">A（轉錄）</span></li>
+    <li><a href="https://assets.nebius.com/assets/5bc733ff-bed7-415c-af10-74ce7881a764/Nebius-SHL-2026-Q3.pdf">Nebius 第三季股東信</a><span class="site">A</span></li>
+    <li><a href="https://iren.gcs-web.com/news-releases/news-release-details/iren-reports-q1-fy27-results">IREN Q1 FY27</a><span class="site">A</span></li>
+    <li><a href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm">Anthropic 公開說明書 424B4</a><span class="site">A</span></li>
+    <li>五大雲端 10-Q、8-K 與 SEC XBRL（微軟、亞馬遜、Alphabet、Meta、甲骨文；明細見研究底稿 B/hyperscaler_capex.csv、B/funding.csv）<span class="site">A</span></li>
+    <li><a href="https://www.pjm.com/-/media/DotCom/about-pjm/newsroom/2026-releases/20260714-pjm-capacity-auction-procures-138">PJM 容量拍賣結果</a><span class="site">B</span></li>
+    <li><a href="https://www.gevernova.com/sites/default/files/gev_webcast_pressrelease_10282026.pdf">GE Vernova 10/28</a><span class="site">A</span></li>
+    <li><a href="https://news.ballotpedia.org/2026/12/03/five-states-have-active-moratoriums-on-data-center-permitting-or-tax-i">Ballotpedia 12/3：資料中心暫停措施</a><span class="site">B</span></li>
+    <li><a href="https://www.govinfo.gov/content/pkg/FR-2026-11-19/html/2026-23529.htm">聯邦公報：遠端存取新規 11/19</a><span class="site">A</span></li>
+    <li><a href="https://www.investing.com/news/stock-market-news/analysisai-debtselloff-exposes-growing-divide-in-financing-its-growth-5060354">路透分析：AI 債券利差分化</a><span class="site">C</span></li>
+    <li><a href="https://mops.twse.com.tw">公開資訊觀測站月營收</a><span class="site">A</span></li>
+  </ul></details>
+</section>
+</main>
+</div>
+<script>
+(function () {
+  var toc = document.getElementById("toc-list");
+  var jump = document.getElementById("mobile-jump");
+  var chapters = document.querySelectorAll("section.chapter");
+  chapters.forEach(function (ch, i) {
+    var title = ch.querySelector("h2");
+    if (!title) return;
+    var li = document.createElement("li");
+    var a = document.createElement("a");
+    a.href = "#" + ch.id;
+    a.textContent = title.textContent;
+    li.appendChild(a);
+    toc.appendChild(li);
+    var opt = document.createElement("option");
+    opt.value = ch.id;
+    opt.textContent = (i + 1) + ". " + title.textContent;
+    jump.appendChild(opt);
+  });
+  jump.addEventListener("change", function () {
+    var el = document.getElementById(jump.value);
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  if ("IntersectionObserver" in window) {
+    var links = toc.querySelectorAll("a");
+    var map = {};
+    links.forEach(function (a) { map[a.getAttribute("href").slice(1)] = a; });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          links.forEach(function (a) { a.classList.remove("active"); });
+          var hit = map[en.target.id];
+          if (hit) hit.classList.add("active");
+        }
+      });
+    }, { rootMargin: "0px 0px -70% 0px", threshold: 0.1 });
+    chapters.forEach(function (ch) { io.observe(ch); });
+  }
+})();
+</script>
+</body>
+</html>
