@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OpenAI 影響力報告的用戶規模：12 億週活，九成以上免費，成長重心移向美國以外</title>
-<meta name="description" content="拆解 OpenAI〈2026 PBC Impact Report〉的用戶規模：12 億週活、90% 以上免費、地區與語言、用途、付費對照、競品比較與投資推論。資料截至 2026-12-19（台北時間）。">
-<meta property="og:title" content="OpenAI 影響力報告的用戶規模：12 億週活，九成以上免費，成長重心移向美國以外">
-<meta property="og:description" content="拆解 OpenAI〈2026 PBC Impact Report〉的用戶規模：12 億週活、90% 以上免費、地區與語言、用途、付費對照、競品比較與投資推論。資料截至 2026-12-19（台北時間）。">
+<title>OpenAI 用戶規模：12 億週活，90% 以上免費</title>
+<meta name="description" content="OpenAI〈2026 PBC Impact Report〉用戶規模重點：12 億週活、90% 以上免費、近九成在美國以外、付費訂閱超過 1 億。">
+<meta property="og:title" content="OpenAI 用戶規模：12 億週活，90% 以上免費">
+<meta property="og:description" content="OpenAI〈2026 PBC Impact Report〉用戶規模重點：12 億週活、90% 以上免費、近九成在美國以外、付費訂閱超過 1 億。">
 <meta name="theme-color" content="#141413">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0f17'/%3E%3Cpath d='M12 44 L24 32 L33 38 L52 18' stroke='%23e9b35a' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='52' cy='18' r='5' fill='%2347d1bd'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -169,600 +169,193 @@
   h3 { margin: 18px 0 4px; font-size: 17px; }
 </style>
 <style>
-  .dl-card { display:flex; flex-wrap:wrap; align-items:center; gap:14px 20px; margin:0 0 22px; padding:16px 20px; border:1px solid var(--border); border-radius:14px; background:linear-gradient(135deg,#f4f7fc 0%,#fff7ef 100%); }
+  main.simple { max-width: 980px; margin: 0 auto; padding: 28px 24px 70px; }
+  .dl-card { display:flex; flex-wrap:wrap; align-items:center; gap:14px 20px; margin:0 0 26px; padding:16px 20px; border:1px solid var(--border); border-radius:14px; background:linear-gradient(135deg,#f4f7fc 0%,#fff7ef 100%); }
   .dl-icon { width:52px; height:64px; flex:0 0 auto; border-radius:6px; background:#d03b3a; color:#fff; display:flex; align-items:center; justify-content:center; font-family:var(--mono); font-weight:800; font-size:15px; box-shadow:0 4px 12px rgba(0,0,0,.12); position:relative; }
   .dl-icon::after { content:""; position:absolute; top:0; right:0; border-width:0 12px 12px 0; border-style:solid; border-color:#fff #fff rgba(255,255,255,.55) rgba(255,255,255,.55); }
-  .dl-text { flex:1 1 260px; min-width:0; }
+  .dl-text { flex:1 1 240px; min-width:0; }
   .dl-text b { display:block; font-size:17px; }
   .dl-text span { font-size:13.5px; color:var(--text-2); }
-  .dl-actions { display:flex; flex-wrap:wrap; gap:10px; }
-  .btn { display:inline-flex; align-items:center; gap:8px; padding:10px 18px; border-radius:999px; font-weight:700; font-size:15px; text-decoration:none; border:1px solid #141413; }
-  .btn.primary { background:#141413; color:#fff; }
-  .btn.primary:hover { background:#2c2c2a; }
-  .btn.ghost { background:#fff; color:#141413; }
-  .glance { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin:18px 0; }
-  .g-tile { border-radius:12px; padding:14px 14px 12px; border:1px solid var(--border); background:var(--surface-2); }
-  .g-tile .n { font-family:var(--mono); font-size:30px; font-weight:800; line-height:1.1; letter-spacing:-.02em; }
-  .g-tile .l { font-size:14px; color:var(--text-2); margin-top:6px; line-height:1.5; }
-  .g-tile .t { display:inline-block; margin-top:8px; font-size:12px; font-family:var(--mono); color:var(--text-3); background:#fff; border:1px solid var(--border); border-radius:999px; padding:2px 8px; }
-  .g-tile.c1 { background:#eef4fd; } .g-tile.c2 { background:#fdf1ea; } .g-tile.c3 { background:#eef8f1; } .g-tile.c4 { background:#fbf5e6; }
-  .flags { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin:14px 0; }
-  .flag { border:1px solid var(--danger-border); background:var(--danger-bg); border-radius:12px; padding:12px 14px; }
-  .flag b { display:block; color:#8a1f1e; margin-bottom:4px; }
-  .flag p { margin:0; font-size:15px; line-height:1.6; }
-  .flag.amber { border-color:var(--amber-border); background:var(--amber-bg); }
-  .flag.amber b { color:#6b4a00; }
-  .method { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:14px 0; counter-reset:m; }
-  .method .card { position:relative; padding-top:40px; }
-  .method .card::before { counter-increment:m; content:counter(m); position:absolute; top:12px; left:16px; width:22px; height:22px; border-radius:50%; background:var(--blue); color:#fff; font-size:12px; font-weight:800; display:flex; align-items:center; justify-content:center; font-family:var(--mono); }
+  .btn { display:inline-flex; align-items:center; gap:8px; padding:10px 18px; border-radius:999px; font-weight:700; font-size:15px; text-decoration:none; background:#141413; color:#fff; border:1px solid #141413; }
+  .btn:hover { background:#2c2c2a; }
+  .back { display:inline-block; margin-bottom:16px; color:var(--text-2); text-decoration:none; font-weight:700; font-size:14px; }
+  header.hero { border-bottom: none; padding-bottom: 0; }
+  h1 { font-size: 32px; }
+  .big { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:12px; margin:22px 0 8px; }
+  .big .c { border-radius:14px; padding:16px 14px 14px; border:1px solid var(--border); }
+  .big .n { font-family:var(--mono); font-size:30px; font-weight:800; line-height:1.1; letter-spacing:-.02em; }
+  .big .l { font-size:14px; color:var(--text-2); margin-top:8px; line-height:1.5; font-weight:600; }
+  .big .t { display:inline-block; margin-top:8px; font-size:12px; font-family:var(--mono); color:var(--text-3); }
+  .c1{background:#eef4fd}.c2{background:#fdf1ea}.c3{background:#eef8f1}.c4{background:#fbf5e6}.c5{background:#f3f0fb}
+  section.block { margin-top: 40px; }
+  section.block h2 { font-size: 23px; margin-bottom: 12px; }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  figure.fig { margin: 0; }
   .svg-wrap { width:100%; overflow-x:auto; }
-  .svg-wrap svg { display:block; width:100%; height:auto; min-width:560px; }
-  .svg-wrap.narrow svg { min-width:480px; }
-  .swipe-hint { display:none; font-size:12.5px; color:var(--text-3); margin:0 0 4px; }
-  @media (max-width: 700px) { .swipe-hint { display:block; } }
-  .wa { display:flex; height:46px; border-radius:10px; overflow:hidden; font-weight:700; font-size:15px; margin:10px 0 6px; max-width:52em; }
-  .wa div { display:flex; align-items:center; justify-content:center; color:#fff; }
-  .tl { list-style:none; padding:0; margin:14px 0; border-left:3px solid var(--surface-3); }
-  .tl li { position:relative; padding:0 0 14px 22px; }
-  .tl li::before { content:""; position:absolute; left:-9px; top:7px; width:14px; height:14px; border-radius:50%; background:#fff; border:3px solid var(--blue); }
-  .tl li.hot::before { border-color:var(--orange); }
-  .tl .when { font-family:var(--mono); font-size:13px; color:var(--text-3); }
-  .tl .what { font-weight:600; }
-  .region { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:14px 0; }
-  .region .card { text-align:left; }
-  .region .big { font-family:var(--mono); font-size:26px; font-weight:800; color:var(--blue); }
-  .infer-box { border-left:4px solid var(--orange); background:#fdf6f0; padding:12px 16px; border-radius:0 10px 10px 0; margin:12px 0; max-width:52em; }
-  .calc { font-family:var(--mono); font-size:13.5px; background:var(--surface-2); padding:8px 12px; border-radius:8px; display:inline-block; margin:2px 0 8px; }
-  @media (max-width: 900px) {
-    .glance { grid-template-columns:repeat(2,minmax(0,1fr)); }
-    .flags, .method, .region { grid-template-columns:minmax(0,1fr); }
-    .g-tile .n { font-size:25px; }
+  .svg-wrap svg { display:block; width:100%; height:auto; min-width:520px; }
+  .svg-wrap.sm svg { min-width: 300px; }
+  ul.take { list-style:none; padding:0; margin:0; display:grid; gap:10px; }
+  ul.take li { padding:12px 16px 12px 44px; border-radius:12px; background:var(--surface-2); position:relative; font-weight:600; }
+  ul.take li::before { content:""; position:absolute; left:18px; top:20px; width:12px; height:12px; border-radius:50%; background:var(--orange); }
+  ol.srcs { padding-left: 1.3em; margin: 0; font-size: 14.5px; color: var(--text-2); }
+  ol.srcs li { margin: 4px 0; }
+  @media (max-width: 860px) {
+    .big { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .two { grid-template-columns: 1fr; }
+    h1 { font-size: 26px; }
+    main.simple { padding: 20px 16px 60px; }
   }
 </style>
 </head>
 <body>
 
-<nav class="mobile-nav no-print" aria-label="手機目錄">
-  <div class="row">
-    <a href="index.html">← 投資研究室</a>
-    <select id="mobile-jump" aria-label="跳到章節"></select>
-  </div>
-</nav>
-<div class="layout">
-<nav class="toc" aria-label="章節導覽">
-  <a class="toc-home" href="index.html">← 投資研究室</a>
-  <div class="toc-title">目錄</div>
-  <ol id="toc-list"></ol>
-</nav>
-<main>
+<main class="simple">
+<a class="back" href="index.html">← 投資研究室</a>
 
-<div class="dl-card" id="download">
+<div class="dl-card">
   <div class="dl-icon" aria-hidden="true">PDF</div>
-  <div class="dl-text">
-    <b>原始文件：OpenAI〈2026 PBC Impact Report〉</b>
-    <span>34 頁，約 31 MB，2026 年 12 月發布。官方 PDF 與本頁依據的檔案 SHA-256 相同，已確認是同一份。</span>
-  </div>
-  <div class="dl-actions">
-    <a class="btn primary" href="https://cdn.openai.com/pdf/c233b87f-8936-438a-b7c9-62cabb0e02f5/openai-public-benefit-corporation-impact-report.pdf" target="_blank" rel="noopener">⬇ 下載 PDF（OpenAI 官方）</a>
-    <a class="btn ghost" href="https://openai.com/index/pbc-impact-report-2026/" target="_blank" rel="noopener">OpenAI 報告介紹頁</a>
-  </div>
+  <div class="dl-text"><b>OpenAI〈2026 PBC Impact Report〉</b><span>原始報告 PDF・34 頁</span></div>
+  <a class="btn" href="https://cdn.openai.com/pdf/c233b87f-8936-438a-b7c9-62cabb0e02f5/openai-public-benefit-corporation-impact-report.pdf" target="_blank" rel="noopener">⬇ 下載 PDF</a>
 </div>
 
 <header class="hero">
-  <div class="eyebrow">OpenAI・用戶規模・AI 平台</div>
-  <h1>OpenAI 影響力報告的用戶規模：12 億週活，九成以上免費，成長重心移向美國以外</h1>
-  <p class="verdict">用戶很多，但報告沒有給任何付費、營收或產品拆分數字。要判斷變現，得把報告外的 OpenAI 揭露拿來對照。</p>
-  <p class="small muted">資料截至 2026-12-19 13:40 台北時間｜非投資建議｜標「推論」者為本頁分析，非來源說法</p>
-  <div class="legend-tags">
-    <span><span class="tag fact">事實</span>來源寫明的內容</span>
-    <span><span class="tag infer">推論</span>本頁推算或解讀</span>
-    <span><span class="g">A</span>官方／申報 <span class="g">B</span>兩家以上主流媒體 <span class="g">C</span>單一來源 <span class="g">D</span>未查證</span>
-  </div>
+  <div class="eyebrow">OpenAI・用戶規模</div>
+  <h1>OpenAI 用戶規模：12 億週活，90% 以上免費</h1>
 </header>
 
-<section class="chapter" id="s-method">
-  <h2>方法：資料來源、如何查證、口徑差異</h2>
-  <p class="ch-intro">先說怎麼做，再看結論。報告裡的用戶數字全部是 OpenAI 自己統計、自己挑選後公布的，沒有第三方稽核。</p>
-  <div class="method">
-    <div class="card"><h4>讀 PDF 原文</h4><p class="small">逐頁用 <code>pdftotext -layout</code> 讀取，並把「OpenAI at a glance」資訊圖（印刷頁 05）轉成圖片，確認每個數字對應的日期。頁碼一律用報告上印的頁碼。</p></div>
-    <div class="card"><h4>對照官方網頁</h4><p class="small">在 openai.com 找到報告介紹頁與 PDF，下載後比對 SHA-256，與使用者提供的檔案完全一致。歷史週活與付費數字優先找 OpenAI 官網原文。</p></div>
-    <div class="card"><h4>補外部資料</h4><p class="small">歷史里程碑、付費訂閱、競品、印度資料，來自 Reuters、CNBC、TechCrunch、The Verge、Bloomberg 轉載、Alphabet 官方、Sensor Tower 經媒體轉述等。中文媒體只當線索。</p></div>
+<div class="big">
+  <div class="c c1"><div class="n">12 億</div><div class="l">每週活躍用戶</div><div class="t">2026 年 10 月</div></div>
+  <div class="c c2"><div class="n">90%+</div><div class="l">週活用戶免費使用</div><div class="t">2026 年 9 月</div></div>
+  <div class="c c3"><div class="n">近 90%</div><div class="l">週活在美國以外<br>印度是最大市場</div><div class="t">2026 年 9 月</div></div>
+  <div class="c c4"><div class="n">1 億+</div><div class="l">付費訂閱</div><div class="t">2026 年 12 月</div></div>
+  <div class="c c5"><div class="n">3 億+</div><div class="l">每週問健康問題</div><div class="t">2026 年 7 月</div></div>
+</div>
+
+<section class="block">
+  <h2>每週用戶成長</h2>
+  <figure class="fig"><div class="svg-wrap"><svg viewBox="0 0 900 440" role="img" aria-label="ChatGPT 每週用戶成長" font-family="Noto Sans TC, sans-serif">
+<line x1="70" y1="380.0" x2="870" y2="380.0" stroke="#e6e5e0"/>
+<text x="60" y="384.0" text-anchor="end" font-size="13" fill="#77766f">0</text>
+<line x1="70" y1="327.7" x2="870" y2="327.7" stroke="#e6e5e0"/>
+<text x="60" y="331.7" text-anchor="end" font-size="13" fill="#77766f">2 億</text>
+<line x1="70" y1="275.4" x2="870" y2="275.4" stroke="#e6e5e0"/>
+<text x="60" y="279.4" text-anchor="end" font-size="13" fill="#77766f">4 億</text>
+<line x1="70" y1="223.1" x2="870" y2="223.1" stroke="#e6e5e0"/>
+<text x="60" y="227.1" text-anchor="end" font-size="13" fill="#77766f">6 億</text>
+<line x1="70" y1="170.8" x2="870" y2="170.8" stroke="#e6e5e0"/>
+<text x="60" y="174.8" text-anchor="end" font-size="13" fill="#77766f">8 億</text>
+<line x1="70" y1="118.5" x2="870" y2="118.5" stroke="#e6e5e0"/>
+<text x="60" y="122.5" text-anchor="end" font-size="13" fill="#77766f">10 億</text>
+<line x1="70" y1="66.2" x2="870" y2="66.2" stroke="#e6e5e0"/>
+<text x="60" y="70.2" text-anchor="end" font-size="13" fill="#77766f">12 億</text>
+<text x="91.4" y="406" font-size="13" fill="#77766f">2023</text>
+<text x="133.6" y="406" font-size="13" fill="#77766f">2024</text>
+<text x="386.7" y="406" font-size="13" fill="#77766f">2025</text>
+<text x="639.1" y="406" font-size="13" fill="#77766f">2026</text>
+<path d="M 94.9 380.0 L 94.9 353.8 L 300.3 327.7 L 367.3 301.5 L 421.3 275.4 L 448.2 249.2 L 578.9 170.8 L 678.5 144.6 L 785.0 118.5 L 837.5 66.2 L 837.5 380.0 Z" fill="#2a78d6" opacity="0.10"/>
+<path d="M 94.9 353.8 L 300.3 327.7 L 367.3 301.5 L 421.3 275.4 L 448.2 249.2 L 578.9 170.8 L 678.5 144.6 L 785.0 118.5 L 837.5 66.2" fill="none" stroke="#2a78d6" stroke-width="3.5" stroke-linejoin="round"/>
+<circle cx="94.9" cy="353.8" r="6.5" fill="#2a78d6" stroke="#fff" stroke-width="2"/>
+<text x="94.9" y="339.8" text-anchor="middle" font-size="15" font-weight="800" fill="#141413">1 億</text>
+<text x="94.9" y="354.8" text-anchor="middle" font-size="11.5" fill="#77766f">23/11</text>
+<circle cx="300.3" cy="327.7" r="6.5" fill="#2a78d6" stroke="#fff" stroke-width="2"/>
+<text x="300.3" y="313.7" text-anchor="middle" font-size="15" font-weight="800" fill="#141413">2 億</text>
+<text x="300.3" y="328.7" text-anchor="middle" font-size="11.5" fill="#77766f">24/08</text>
+<circle cx="367.3" cy="301.5" r="6.5" fill="#2a78d6" stroke="#fff" stroke-width="2"/>
+<text x="367.3" y="287.5" text-anchor="middle" font-size="15" font-weight="800" fill="#141413">3 億</text>
+<text x="367.3" y="302.5" text-anchor="middle" font-size="11.5" fill="#77766f">24/12</text>
+<circle cx="421.3" cy="275.4" r="6.5" fill="#2a78d6" stroke="#fff" stroke-width="2"/>
+<text x="405.3" y="261.4" text-anchor="middle" font-size="15" font-weight="800" fill="#141413">4 億</text>
+<text x="405.3" y="276.4" text-anchor="middle" font-size="11.5" fill="#77766f">25/02</text>
+<circle cx="448.2" cy="249.2" r="6.5" fill="#2a78d6" stroke="#fff" stroke-width="2"/>
+<text x="464.2" y="273.2" text-anchor="middle" font-size="15" font-weight="800" fill="#141413">5 億</text>
+<text x="464.2" y="288.2" text-anchor="middle" font-size="11.5" fill="#77766f">25/03</text>
+<circle cx="578.9" cy="170.8" r="6.5" fill="#2a78d6" stroke="#fff" stroke-width="2"/>
+<text x="578.9" y="156.8" text-anchor="middle" font-size="15" font-weight="800" fill="#141413">8 億</text>
+<text x="578.9" y="171.8" text-anchor="middle" font-size="11.5" fill="#77766f">25/10</text>
+<circle cx="678.5" cy="144.6" r="6.5" fill="#2a78d6" stroke="#fff" stroke-width="2"/>
+<text x="678.5" y="130.6" text-anchor="middle" font-size="15" font-weight="800" fill="#141413">9 億</text>
+<text x="678.5" y="145.6" text-anchor="middle" font-size="11.5" fill="#77766f">26/02</text>
+<circle cx="785.0" cy="118.5" r="6.5" fill="#2a78d6" stroke="#fff" stroke-width="2"/>
+<text x="785.0" y="104.5" text-anchor="middle" font-size="15" font-weight="800" fill="#141413">10 億</text>
+<text x="785.0" y="119.5" text-anchor="middle" font-size="11.5" fill="#77766f">26/07</text>
+<circle cx="837.5" cy="66.2" r="6.5" fill="#eb6834" stroke="#fff" stroke-width="2"/>
+<text x="837.5" y="52.2" text-anchor="middle" font-size="15" font-weight="800" fill="#141413">12 億</text>
+<text x="837.5" y="67.2" text-anchor="middle" font-size="11.5" fill="#77766f">26/10</text>
+</svg></div></figure>
+</section>
+
+<section class="block">
+  <div class="two">
+    <div>
+      <h2>用途</h2>
+      <figure class="fig"><div class="svg-wrap sm"><svg viewBox="0 0 520 184" role="img" aria-label="用途別用戶數" font-family="Noto Sans TC, sans-serif">
+<text x="108" y="34" text-anchor="end" font-size="15" font-weight="700" fill="#141413">健康</text>
+<text x="108" y="53" text-anchor="end" font-size="12" fill="#77766f">每週・2026/07</text>
+<rect x="120" y="20" width="254.5" height="30" rx="6" fill="#d03b3a" opacity="0.88"/>
+<text x="382.5" y="41" font-size="14.5" font-weight="800" fill="#141413">3 億+</text>
+<text x="108" y="90" text-anchor="end" font-size="15" font-weight="700" fill="#141413">理財</text>
+<text x="108" y="109" text-anchor="end" font-size="12" fill="#77766f">每月・2026/05</text>
+<rect x="120" y="76" width="169.7" height="30" rx="6" fill="#eb6834" opacity="0.88"/>
+<text x="297.7" y="97" font-size="14.5" font-weight="800" fill="#141413">2 億+</text>
+<text x="108" y="146" text-anchor="end" font-size="15" font-weight="700" fill="#141413">數學與科學</text>
+<text x="108" y="165" text-anchor="end" font-size="12" fill="#77766f">每週・2026/03</text>
+<rect x="120" y="132" width="118.8" height="30" rx="6" fill="#2a78d6" opacity="0.88"/>
+<text x="246.8" y="153" font-size="14.5" font-weight="800" fill="#141413">1.4 億</text>
+</svg></div></figure>
+    </div>
+    <div>
+      <h2>競品比較</h2>
+      <figure class="fig"><div class="svg-wrap sm"><svg viewBox="0 0 520 240" role="img" aria-label="主要 AI 助理用戶規模" font-family="Noto Sans TC, sans-serif">
+<text x="108" y="34" text-anchor="end" font-size="15" font-weight="700" fill="#141413">ChatGPT</text>
+<text x="108" y="53" text-anchor="end" font-size="12" fill="#77766f">每週・2026/10</text>
+<rect x="120" y="20" width="258.5" height="30" rx="6" fill="#eb6834" opacity="0.88"/>
+<text x="386.5" y="41" font-size="14.5" font-weight="800" fill="#141413">12 億</text>
+<text x="108" y="90" text-anchor="end" font-size="15" font-weight="700" fill="#141413">Gemini App</text>
+<text x="108" y="109" text-anchor="end" font-size="12" fill="#77766f">每月・2026/10</text>
+<rect x="120" y="76" width="215.4" height="30" rx="6" fill="#2a78d6" opacity="0.88"/>
+<text x="343.4" y="97" font-size="14.5" font-weight="800" fill="#141413">10 億</text>
+<text x="108" y="146" text-anchor="end" font-size="15" font-weight="700" fill="#141413">Meta AI</text>
+<text x="108" y="165" text-anchor="end" font-size="12" fill="#77766f">每月・2025/05</text>
+<rect x="120" y="132" width="215.4" height="30" rx="6" fill="#2a78d6" opacity="0.88"/>
+<text x="343.4" y="153" font-size="14.5" font-weight="800" fill="#141413">10 億</text>
+<text x="108" y="202" text-anchor="end" font-size="15" font-weight="700" fill="#141413">Grok</text>
+<text x="108" y="221" text-anchor="end" font-size="12" fill="#77766f">每月・2026/03</text>
+<rect x="120" y="188" width="25.2" height="30" rx="6" fill="#7a6fd6" opacity="0.88"/>
+<text x="153.2" y="209" font-size="14.5" font-weight="800" fill="#141413">1.17 億</text>
+</svg></div></figure>
+    </div>
   </div>
-  <h3>為什麼重要</h3>
-  <ul class="tight">
-    <li>用戶規模決定推論（inference）算力需求的底盤：九成以上免費用戶也要耗用 GPU、資料中心與電力。</li>
-    <li>但用戶數不等於營收。免費比例、地區組成與付費轉換，決定這些用戶能不能支撐 OpenAI 的資本支出承諾，進而影響上游供應鏈。</li>
-    <li>OpenAI 是私人公司，沒有財報可查。這份影響力報告是少數由公司自己發布的規模數據。</li>
-  </ul>
-  <h3>口徑差異（讀數字前先看）</h3>
-  <div class="table-wrap"><table class="slim">
-    <thead><tr><th>差異</th><th>報告怎麼寫</th><th>影響</th></tr></thead>
-    <tbody>
-      <tr><td>產品範圍</td><td>12 億是「our products」（我們的產品）每週活躍用戶<span class="g">A</span></td><td>不等於只有 ChatGPT。不過 OpenAI 2026-10-07 官網寫「more than 1.2 billion people who use ChatGPT each week」<span class="g">A</span>，兩者數量級相同。</td></tr>
-      <tr><td>時間點</td><td>各指標時間點從 2026 年 3 月到 11 月都有</td><td>不能當成同一時點的橫切面。</td></tr>
-      <tr><td>週期</td><td>有「每週」「每月」「每天」</td><td>健康（每週）與理財（每月）不能相加或直接比較。</td></tr>
-      <tr><td>對象</td><td>有的限美國、有的限個人方案成人用戶、有的限 ChatGPT</td><td>分母不同。</td></tr>
-      <tr><td>定義</td><td>報告沒有定義「活躍」、「免費使用」如何計算</td><td>未取得定義。</td></tr>
-    </tbody>
-  </table></div>
 </section>
 
-<section class="chapter" id="s-flags">
-  <h2>紅旗與注意事項</h2>
-  <div class="flags">
-    <div class="flag"><b>🚩 沒有任何付費、營收數字</b><p>報告只說 90% 以上週活用戶免費使用，沒有付費訂閱數、企業席次、營收、日活或月活，也沒有 ChatGPT／API／Codex 的拆分。</p></div>
-    <div class="flag"><b>🚩 全部是 OpenAI 自述</b><p>用戶數由公司自行統計與挑選公布時點，未經稽核。報告本身也說衡量方式「可能會演變」（印刷頁 04）。</p></div>
-    <div class="flag amber"><b>⚠ 時間點與週期不一致</b><p>健康 3 億是 7 月每週、理財 2 億是 5 月每月、數學 1.4 億是 3 月每週、美國經商 400 萬是 3 月。不能相加。</p></div>
-    <div class="flag amber"><b>⚠ 12 億是「我們的產品」</b><p>報告用「our products」，不是只算 ChatGPT。歷史里程碑多半寫 ChatGPT，前後比較要留意。</p></div>
-    <div class="flag amber"><b>⚠ 成長重心在人均付費較低的地區</b><p>2026 年 9 月近九成週活在美國以外；前九個月成長率最快是拉丁美洲，新增人數最多是亞太；印度是最大市場。</p></div>
-    <div class="flag amber"><b>⚠ 成長速度放慢</b><p><span class="tag infer">推論</span>以公布的里程碑自算，每個月平均新增週活從 2025 年上半年高峰往下，2026 年 2 月到 7 月約每月 2,000 萬。</p></div>
-  </div>
-</section>
-
-<section class="chapter" id="s-key">
-  <h2>重點結論</h2>
-  <ol class="tight">
-    <li><strong>12 億週活</strong>（2026 年 10 月），是 2023 年 11 月 1 億的 12 倍。<span class="tag infer">推論・自算</span><span class="g">A</span></li>
-    <li><strong>90% 以上週活免費使用</strong>（2026 年 9 月）。<span class="g">A</span> OpenAI 2026-12-02 說付費訂閱超過 1 億（TechCrunch 報導），約為 12 億週活的 8.3%。<span class="tag infer">推論・自算</span></li>
-    <li><strong>付費用戶成長比總用戶快</strong>：2026-02-27 消費訂閱超過 5,000 萬、付費企業用戶超過 900 萬；12-02 付費訂閱超過 1 億。<span class="g">A</span><span class="g">C</span></li>
-    <li><strong>國際化</strong>：180 個國家和地區、近 150 種語言；近九成週活在美國以外；印度是週活最大市場（皆 2026 年 9 月）。<span class="g">A</span></li>
-    <li><strong>用途集中在生活剛需</strong>：每週 3 億人問健康、每月 2 億人找理財協助。<span class="g">A</span></li>
-    <li><strong>競爭在追近</strong>：Gemini App 於 2026-10-28 達 10 億用戶（每月口徑）。<span class="g">A</span></li>
-  </ol>
-</section>
-
-<section class="chapter" id="s-scale">
-  <h2>整體規模</h2>
-  <p class="ch-intro">報告印刷頁 05「OpenAI at a glance」的八個格子，其中七個與用戶或使用有關（另一個是 10 億美元資安承諾）。</p>
-  <div class="glance">
-    <div class="g-tile c1"><div class="n">12 億</div><div class="l">每週活躍用戶（our products）</div><div class="t">2026 年 10 月</div></div>
-    <div class="g-tile c2"><div class="n">90%+</div><div class="l">週活用戶免費使用</div><div class="t">2026 年 9 月</div></div>
-    <div class="g-tile c3"><div class="n">180</div><div class="l">有人使用 ChatGPT 的國家和地區</div><div class="t">2026 年 9 月</div></div>
-    <div class="g-tile c4"><div class="n">3 億+</div><div class="l">每週向 ChatGPT 問健康問題的人</div><div class="t">2026 年 7 月</div></div>
-    <div class="g-tile c4"><div class="n">2 億+</div><div class="l">每月在 ChatGPT 找理財協助的人</div><div class="t">2026 年 5 月</div></div>
-    <div class="g-tile c1"><div class="n">1.4 億</div><div class="l">每週用 ChatGPT 理解數學與科學概念的人</div><div class="t">2026 年 3 月</div></div>
-    <div class="g-tile c2"><div class="n">400 萬+</div><div class="l">美國人用 ChatGPT 規劃、創立、經營或擴展事業</div><div class="t">2026 年 3 月</div></div>
-    <div class="g-tile c3"><div class="n">近 150</div><div class="l">每週使用的語言（印刷頁 02、17）</div><div class="t">未標日期</div></div>
-  </div>
-  <p class="src">來源：〈2026 PBC Impact Report〉印刷頁 02、05、17<span class="g">A</span>。</p>
-  <div class="table-wrap"><table>
-    <thead><tr><th>指標</th><th>數字</th><th>對象</th><th>時間點</th><th>頁碼</th></tr></thead>
-    <tbody>
-      <tr><td>每週活躍用戶</td><td class="num">12 億</td><td>我們的產品</td><td>2026 年 10 月</td><td>02、05</td></tr>
-      <tr><td>免費使用比例</td><td class="num">90%+</td><td>週活用戶</td><td>2026 年 9 月</td><td>05</td></tr>
-      <tr><td>國家和地區</td><td class="num">180</td><td>ChatGPT</td><td>2026 年 9 月</td><td>05</td></tr>
-      <tr><td>語言</td><td class="num">近 150 種</td><td>ChatGPT，每週</td><td>未標日期</td><td>02、17</td></tr>
-      <tr><td>健康</td><td class="num">3 億+</td><td>每週，ChatGPT</td><td>2026 年 7 月</td><td>05、09</td></tr>
-      <tr><td>理財</td><td class="num">2 億+</td><td>每月，ChatGPT</td><td>2026 年 5 月</td><td>05</td></tr>
-      <tr><td>數學與科學</td><td class="num">1.4 億</td><td>每週，ChatGPT</td><td>2026 年 3 月</td><td>05</td></tr>
-      <tr><td>美國經商用途</td><td class="num">400 萬+（估計）</td><td>美國，ChatGPT</td><td>2026 年 3 月</td><td>05、20</td></tr>
-      <tr><td>美國薪資相關訊息</td><td class="num">近 300 萬則／日</td><td>美國人</td><td>未標日期</td><td>19</td></tr>
-    </tbody>
-  </table></div>
-  <p>報告正文（印刷頁 02）寫「more than 1.2 billion people use our products each week」，「more than nine in 10 use our products for free」。<span class="g">A</span></p>
-  <div class="note info"><strong>報告沒有的：</strong>付費訂閱數、企業客戶或席次、營收、日活、月活、ChatGPT／API／Codex 拆分、各地區用戶數或占比。</div>
-</section>
-
-<section class="chapter" id="s-growth">
-  <h2>成長軌跡</h2>
-  <p class="ch-intro">把 OpenAI 歷次公布的每週用戶里程碑排在一起。早期里程碑多由媒體轉述 OpenAI 說法；2026 年的 9 億、10 億、12 億可以在 OpenAI 官網或官方說法中找到。</p>
-  <figure class="fig">
-    <div class="fig-title">ChatGPT 每週用戶：2023 年 11 月 1 億 → 2026 年 10 月 12 億</div>
-    <div class="fig-take">三年內成長 12 倍，但 2026 年的斜率比 2025 年上半年平。</div>
-    <p class="swipe-hint">← 左右滑動看完整圖 →</p><div class="svg-wrap"><svg viewBox="0 0 900 470" role="img" aria-label="ChatGPT 每週用戶數成長軌跡，2023 年 11 月至 2026 年 10 月" font-family="Noto Sans TC, sans-serif">
-<line x1="70" y1="400.0" x2="870" y2="400.0" stroke="#e6e5e0"/>
-<text x="60" y="404.0" text-anchor="end" font-size="12" fill="#77766f">0</text>
-<line x1="70" y1="344.6" x2="870" y2="344.6" stroke="#e6e5e0"/>
-<text x="60" y="348.6" text-anchor="end" font-size="12" fill="#77766f">2 億</text>
-<line x1="70" y1="289.2" x2="870" y2="289.2" stroke="#e6e5e0"/>
-<text x="60" y="293.2" text-anchor="end" font-size="12" fill="#77766f">4 億</text>
-<line x1="70" y1="233.8" x2="870" y2="233.8" stroke="#e6e5e0"/>
-<text x="60" y="237.8" text-anchor="end" font-size="12" fill="#77766f">6 億</text>
-<line x1="70" y1="178.5" x2="870" y2="178.5" stroke="#e6e5e0"/>
-<text x="60" y="182.5" text-anchor="end" font-size="12" fill="#77766f">8 億</text>
-<line x1="70" y1="123.1" x2="870" y2="123.1" stroke="#e6e5e0"/>
-<text x="60" y="127.1" text-anchor="end" font-size="12" fill="#77766f">10 億</text>
-<line x1="70" y1="67.7" x2="870" y2="67.7" stroke="#e6e5e0"/>
-<text x="60" y="71.7" text-anchor="end" font-size="12" fill="#77766f">12 億</text>
-<line x1="133.6" y1="40" x2="133.6" y2="400" stroke="#eeede9" stroke-dasharray="3 4"/>
-<text x="138.6" y="420" font-size="12" fill="#77766f">2024</text>
-<line x1="386.7" y1="40" x2="386.7" y2="400" stroke="#eeede9" stroke-dasharray="3 4"/>
-<text x="391.7" y="420" font-size="12" fill="#77766f">2025</text>
-<line x1="639.1" y1="40" x2="639.1" y2="400" stroke="#eeede9" stroke-dasharray="3 4"/>
-<text x="644.1" y="420" font-size="12" fill="#77766f">2026</text>
-<text x="101.1" y="420" font-size="12" fill="#77766f">2023</text>
-<path d="M 94.9 400.0 L 94.9 372.3 L 300.3 344.6 L 367.3 316.9 L 421.3 289.2 L 448.2 261.5 L 532.6 206.2 L 578.9 178.5 L 678.5 150.8 L 785.0 123.1 L 826.4 67.7 L 848.6 67.7 L 848.6 400.0 Z" fill="#2a78d6" opacity="0.10"/>
-<path d="M 94.9 372.3 L 300.3 344.6 L 367.3 316.9 L 421.3 289.2 L 448.2 261.5 L 532.6 206.2 L 578.9 178.5 L 678.5 150.8 L 785.0 123.1 L 826.4 67.7 L 848.6 67.7" fill="none" stroke="#2a78d6" stroke-width="3" stroke-linejoin="round"/>
-<circle cx="94.9" cy="372.3" r="6" fill="#2a78d6" stroke="#fff" stroke-width="2"/>
-<text x="94.9" y="358.3" text-anchor="middle" font-size="13" font-weight="700" fill="#141413">1 億</text>
-<text x="94.9" y="372.3" text-anchor="middle" font-size="10.5" fill="#77766f">23/11</text>
-<circle cx="300.3" cy="344.6" r="6" fill="#2a78d6" stroke="#fff" stroke-width="2"/>
-<text x="300.3" y="330.6" text-anchor="middle" font-size="13" font-weight="700" fill="#141413">2 億</text>
-<text x="300.3" y="344.6" text-anchor="middle" font-size="10.5" fill="#77766f">24/08</text>
-<circle cx="367.3" cy="316.9" r="6" fill="#2a78d6" stroke="#fff" stroke-width="2"/>
-<text x="363.3" y="302.9" text-anchor="middle" font-size="13" font-weight="700" fill="#141413">3 億</text>
-<text x="363.3" y="316.9" text-anchor="middle" font-size="10.5" fill="#77766f">24/12</text>
-<circle cx="421.3" cy="289.2" r="6" fill="#2a78d6" stroke="#fff" stroke-width="2"/>
-<text x="405.3" y="275.2" text-anchor="middle" font-size="13" font-weight="700" fill="#141413">4 億</text>
-<text x="405.3" y="289.2" text-anchor="middle" font-size="10.5" fill="#77766f">25/02</text>
-<circle cx="448.2" cy="261.5" r="6" fill="#2a78d6" stroke="#fff" stroke-width="2"/>
-<text x="464.2" y="283.5" text-anchor="middle" font-size="13" font-weight="700" fill="#141413">5 億</text>
-<text x="464.2" y="297.5" text-anchor="middle" font-size="10.5" fill="#77766f">25/03</text>
-<circle cx="532.6" cy="206.2" r="6" fill="#fff" stroke="#2a78d6" stroke-width="2.5" stroke-dasharray="3 2"/>
-<text x="532.6" y="192.2" text-anchor="middle" font-size="13" font-weight="700" fill="#141413">7 億*</text>
-<text x="532.6" y="206.2" text-anchor="middle" font-size="10.5" fill="#77766f">25/07</text>
-<circle cx="578.9" cy="178.5" r="6" fill="#2a78d6" stroke="#fff" stroke-width="2"/>
-<text x="578.9" y="164.5" text-anchor="middle" font-size="13" font-weight="700" fill="#141413">8 億</text>
-<text x="578.9" y="178.5" text-anchor="middle" font-size="10.5" fill="#77766f">25/10</text>
-<circle cx="678.5" cy="150.8" r="6" fill="#2a78d6" stroke="#fff" stroke-width="2"/>
-<text x="678.5" y="136.8" text-anchor="middle" font-size="13" font-weight="700" fill="#141413">9 億</text>
-<text x="678.5" y="150.8" text-anchor="middle" font-size="10.5" fill="#77766f">26/02</text>
-<circle cx="785.0" cy="123.1" r="6" fill="#2a78d6" stroke="#fff" stroke-width="2"/>
-<text x="781.0" y="109.1" text-anchor="middle" font-size="13" font-weight="700" fill="#141413">10 億</text>
-<text x="781.0" y="123.1" text-anchor="middle" font-size="10.5" fill="#77766f">26/07</text>
-<circle cx="826.4" cy="67.7" r="6" fill="#eb6834" stroke="#fff" stroke-width="2"/>
-<text x="812.4" y="51.7" text-anchor="middle" font-size="13" font-weight="700" fill="#141413">12 億</text>
-<text x="812.4" y="65.7" text-anchor="middle" font-size="10.5" fill="#77766f">26/09</text>
-<circle cx="848.6" cy="67.7" r="6" fill="#eb6834" stroke="#fff" stroke-width="2"/>
-<text x="872.6" y="89.7" text-anchor="middle" font-size="13" font-weight="700" fill="#141413">12 億</text>
-<text x="872.6" y="103.7" text-anchor="middle" font-size="10.5" fill="#77766f">26/10</text>
-<text x="70" y="456" font-size="11.5" fill="#77766f">* 7 億：NBER 工作論文（2025-09）稱 2025 年 7 月底超過 7 億，本頁經第三方轉述，未直接取得原文。橫軸為公布或資料時點。</text>
-</svg></div>
-    <div class="fig-source">來源：TechCrunch（2023-11-06、2025-08-04、2025-10-06）、The Verge（2024-08-29、2024-12-04、2026-08-11）、Reuters／CNBC（2025-02-20）、OpenAI〈Scaling AI for everyone〉（2026-02-27）、OpenAI〈From asking to doing〉（2026-08-06）、The Verge DevDay（2026-09-29）、OpenAI〈GPT-6〉（2026-10-07）、影響力報告（2026 年 10 月）。</div>
-  </figure>
-  <div class="table-wrap"><table>
-    <thead><tr><th>公布／資料時點</th><th>每週用戶</th><th>誰說的、在哪裡</th><th>等級</th></tr></thead>
-    <tbody>
-      <tr><td>2023-11-06</td><td class="num">1 億</td><td>Altman 在首次開發者大會宣布（TechCrunch）</td><td>C</td></tr>
-      <tr><td>2024-08-29</td><td class="num">2 億+</td><td>OpenAI 發言人向 The Verge 確認</td><td>C</td></tr>
-      <tr><td>2024-12-04</td><td class="num">3 億+</td><td>Altman 在 NYT DealBook Summit（The Verge）</td><td>C</td></tr>
-      <tr><td>2025-02-20</td><td class="num">4 億</td><td>營運長 Lightcap 告訴 CNBC；Reuters 同日報導</td><td>B</td></tr>
-      <tr><td>2025-03-31</td><td class="num">5 億</td><td>ChatGPT 負責人 Turley 在 X 說「3 月底」（TechCrunch 轉述）</td><td>C</td></tr>
-      <tr><td>2025-07-31</td><td class="num">7 億+</td><td>NBER 工作論文 w34255（2025-09）稱 7 月底超過 7 億；本頁經第三方轉述，原文未取得。8 月初 OpenAI 說「本週可望達到 7 億」</td><td>C</td></tr>
-      <tr><td>2025-10-06</td><td class="num">8 億</td><td>Altman 於 DevDay 2025（TechCrunch）</td><td>C</td></tr>
-      <tr><td>2026-02-27</td><td class="num">9 億+</td><td>OpenAI 官網〈Scaling AI for everyone〉</td><td>A</td></tr>
-      <tr><td>2026-07</td><td class="num">10 億（每週）</td><td>OpenAI 發言人對 The Verge 說 7 月達到每週 10 億；官網 8/6 文章寫「more than 1 billion people are putting ChatGPT to work」</td><td>C／A</td></tr>
-      <tr><td>2026-09-29</td><td class="num">12 億</td><td>DevDay 2026（The Verge）；官網 10/7 寫「more than 1.2 billion people who use ChatGPT each week」</td><td>C／A</td></tr>
-      <tr><td>2026 年 10 月</td><td class="num">12 億</td><td>影響力報告：我們的產品每週活躍用戶</td><td>A</td></tr>
-    </tbody>
-  </table></div>
-
-  <figure class="fig">
-    <div class="fig-title">每個階段平均每月新增多少週活用戶 <span class="tag infer">推論・自算</span></div>
-    <div class="fig-take">2025 年 2–3 月最快，之後逐步放慢；2026 年 2–7 月每月約 2,000 萬，7–9 月回升到約 1 億。</div>
-    <p class="swipe-hint">← 左右滑動看完整圖 →</p><div class="svg-wrap"><svg viewBox="0 0 900 420" role="img" aria-label="各階段每個月平均新增的每週用戶數" font-family="Noto Sans TC, sans-serif">
-<text x="140" y="44" text-anchor="end" font-size="13.5" fill="#141413">1 億 → 2 億</text>
-<rect x="150" y="28" width="60.6" height="24" rx="5" fill="#eb6834" opacity="0.88"/>
-<text x="218.6" y="45" font-size="13" font-weight="700" fill="#141413">1,025 萬／月</text>
-<text x="894" y="45" text-anchor="end" font-size="11.5" fill="#77766f">9.8 個月</text>
-<text x="140" y="84" text-anchor="end" font-size="13.5" fill="#141413">2 億 → 3 億</text>
-<rect x="150" y="68" width="185.6" height="24" rx="5" fill="#2a78d6" opacity="0.88"/>
-<text x="343.6" y="85" font-size="13" font-weight="700" fill="#141413">3,138 萬／月</text>
-<text x="894" y="85" text-anchor="end" font-size="11.5" fill="#77766f">3.2 個月</text>
-<text x="140" y="124" text-anchor="end" font-size="13.5" fill="#141413">3 億 → 4 億</text>
-<rect x="150" y="108" width="230.8" height="24" rx="5" fill="#2a78d6" opacity="0.88"/>
-<text x="388.8" y="125" font-size="13" font-weight="700" fill="#141413">3,902 萬／月</text>
-<text x="894" y="125" text-anchor="end" font-size="11.5" fill="#77766f">2.6 個月</text>
-<text x="140" y="164" text-anchor="end" font-size="13.5" fill="#141413">4 億 → 5 億</text>
-<rect x="150" y="148" width="461.5" height="24" rx="5" fill="#2a78d6" opacity="0.88"/>
-<text x="619.5" y="165" font-size="13" font-weight="700" fill="#141413">7,804 萬／月</text>
-<text x="894" y="165" text-anchor="end" font-size="11.5" fill="#77766f">1.3 個月</text>
-<text x="140" y="204" text-anchor="end" font-size="13.5" fill="#141413">5 億 → 7 億*</text>
-<rect x="150" y="188" width="295.1" height="24" rx="5" fill="#2a78d6" opacity="0.88"/>
-<text x="453.1" y="205" font-size="13" font-weight="700" fill="#141413">4,990 萬／月</text>
-<text x="894" y="205" text-anchor="end" font-size="11.5" fill="#77766f">4.0 個月</text>
-<text x="140" y="244" text-anchor="end" font-size="13.5" fill="#141413">7 億 → 8 億</text>
-<rect x="150" y="228" width="268.7" height="24" rx="5" fill="#2a78d6" opacity="0.88"/>
-<text x="426.7" y="245" font-size="13" font-weight="700" fill="#141413">4,543 萬／月</text>
-<text x="894" y="245" text-anchor="end" font-size="11.5" fill="#77766f">2.2 個月</text>
-<text x="140" y="284" text-anchor="end" font-size="13.5" fill="#141413">8 億 → 9 億</text>
-<rect x="150" y="268" width="125.0" height="24" rx="5" fill="#eb6834" opacity="0.88"/>
-<text x="283.0" y="285" font-size="13" font-weight="700" fill="#141413">2,114 萬／月</text>
-<text x="894" y="285" text-anchor="end" font-size="11.5" fill="#77766f">4.7 個月</text>
-<text x="140" y="324" text-anchor="end" font-size="13.5" fill="#141413">9 億 → 10 億</text>
-<rect x="150" y="308" width="116.9" height="24" rx="5" fill="#eb6834" opacity="0.88"/>
-<text x="274.9" y="325" font-size="13" font-weight="700" fill="#141413">1,976 萬／月</text>
-<text x="894" y="325" text-anchor="end" font-size="11.5" fill="#77766f">5.1 個月</text>
-<text x="140" y="364" text-anchor="end" font-size="13.5" fill="#141413">10 億 → 12 億</text>
-<rect x="150" y="348" width="600.0" height="24" rx="5" fill="#2a78d6" opacity="0.88"/>
-<text x="758.0" y="365" font-size="13" font-weight="700" fill="#141413">10,146 萬／月</text>
-<text x="894" y="365" text-anchor="end" font-size="11.5" fill="#77766f">2.0 個月</text>
-<text x="150" y="410" font-size="11.5" fill="#77766f">本頁自算：兩次公布之間新增的每週用戶數 ÷ 相隔月數。7 億那一段用 2025-07-31 當資料時點。橙色＝每月新增低於 3,000 萬。</text>
-</svg></div>
-    <div class="fig-source">本頁依上表里程碑計算。里程碑是四捨五入的公開數字，且公布時點不等於實際跨越時點，只能看大致趨勢。</div>
-  </figure>
-  <p><span class="tag infer">推論</span>The Verge 在 2026-08-11 也指出，從 2 月的 9 億到 7 月的 10 億，「代表 ChatGPT 成長明顯放慢」。12 億在 9 月底 DevDay 公布，代表 7 月之後又加速，但報告沒有提供月度數據可以驗證。</p>
-</section>
-
-<section class="chapter" id="s-region">
-  <h2>地區分布</h2>
-  <div class="region">
-    <div class="card"><div class="big">近 90%</div><h4>週活在美國以外</h4><p class="small">2026 年 9 月。印刷頁 17。<span class="g">A</span></p></div>
-    <div class="card"><div class="big">拉丁美洲</div><h4>週活成長率最快</h4><p class="small">2026 年 9 月之前的九個月。印刷頁 17。<span class="g">A</span></p></div>
-    <div class="card"><div class="big">亞太</div><h4>新增週活人數最多</h4><p class="small">同一期間。印刷頁 17。<span class="g">A</span></p></div>
-  </div>
-  <p>OpenAI for Countries 截至 2026 年 11 月已和 25 個國家建立合作（印刷頁 17）。<span class="g">A</span></p>
-  <p>OpenAI 2026-08-06 發布各國使用資料：2026 年第二季，拉丁美洲、大洋洲與非洲部分國家的人均使用排名上升較快，秘魯、烏拉圭、哥斯大黎加上升最多；巴西、哥倫比亞等國超過十分之一的訊息屬於多媒體用途。<span class="g">A</span></p>
-
-  <h3>印度：最大市場</h3>
-  <ul class="tight">
-    <li>截至 2026 年 9 月，<strong>印度是 ChatGPT 週活用戶最多的市場</strong>（印刷頁 18）。<span class="g">A</span></li>
-    <li>OpenAI 2026-02-18 推出 OpenAI for India 時說，印度有<strong>超過 1 億</strong> ChatGPT 每週用戶。<span class="g">A</span></li>
-    <li>與 Tata Group 合作在當地建 AI 基礎設施。OpenAI 將成為 TCS 旗下 HyperVault 資料中心的首個客戶，從 <strong>100 MW</strong> 開始，未來可能擴到 1 GW。<span class="g">A</span></li>
-    <li>2026 年宣布的教育合作提供超過 <strong>10 萬份</strong> ChatGPT Edu 授權，包括 IIM Ahmedabad、AIIMS New Delhi、Manipal Academy of Higher Education。<span class="g">A</span></li>
-    <li>OpenAI Certifications 擴展到印度，TCS 是美國以外第一家參與機構。<span class="g">A</span></li>
-  </ul>
-  <h3>印度的外部數據</h3>
-  <div class="table-wrap"><table>
-    <thead><tr><th>資料</th><th>內容</th><th>來源／日期</th><th>等級</th></tr></thead>
-    <tbody>
-      <tr><td>ChatGPT Go 印度價格</td><td>每月 ₹399。2025-11-04 起印度用戶可免費使用 12 個月，免費期結束後自動以 ₹399 續訂（除非取消）。</td><td>Business Today，2026-12-01</td><td>C</td></tr>
-      <tr><td>印度 App 下載</td><td>2026 年 7–9 月，ChatGPT 在印度的下載量年減 21%，但仍是印度下載最多的 App，營收年增 70%；Claude 下載量為一年前的 15 倍以上。</td><td>Sensor Tower，經 The Economic Times 轉述，2026-11-16</td><td>C</td></tr>
-      <tr><td>印度使用成長</td><td>OpenAI「2026 in ChatGPT」印度報告：印度是全球週活最大市場，用戶數自 2026 年初以來接近翻倍；印度用戶花在 ChatGPT Voice 的時間年增近 7 倍。</td><td>The Hindu BusinessLine，2026-12-10</td><td>C</td></tr>
-    </tbody>
-  </table></div>
-  <p><span class="tag infer">推論</span>下載量下滑但營收成長，代表印度的重點可能從拉新轉向提高使用深度與付費。免費一年的 Go 方案從 2026 年 11 月起陸續到期，續訂率會是觀察印度變現的指標，但目前沒有公開數字。</p>
-  <p class="src">印度週活的絕對人數（2026 年 9 月）：報告未揭露，外部也未取得可靠數字。</p>
-</section>
-
-<section class="chapter" id="s-lang">
-  <h2>語言</h2>
-  <ul class="tight">
-    <li>人們每週以<strong>近 150 種語言</strong>使用 ChatGPT（印刷頁 02、17，未標日期）。<span class="g">A</span></li>
-    <li>2026 年 6 月的分析：個人 ChatGPT 方案的活躍成人用戶中，<strong>超過一半主要使用英文以外的語言</strong>（印刷頁 02、17）。<span class="g">A</span></li>
-    <li>報告說 OpenAI 支援在地語言與口音、遵守在地法律、反映文化脈絡（印刷頁 17）。<span class="g">A</span></li>
-  </ul>
-  <p><span class="tag infer">推論</span>非英語用戶占多數，與「近九成週活在美國以外」一致。語言在地化有助擴大用戶，但這些市場的付費能力與訂價通常較低，例如印度 Go 方案 ₹399／月。</p>
-</section>
-
-<section class="chapter" id="s-use">
-  <h2>用途：健康、理財、數學、經商</h2>
-  <figure class="fig">
-    <div class="fig-title">各用途的用戶數（依報告原文）</div>
-    <div class="fig-take">健康是最大宗，但每一列的時間點與週期不同，只能看量級。</div>
-    <p class="swipe-hint">← 左右滑動看完整圖 →</p><div class="svg-wrap"><svg viewBox="0 0 900 312" role="img" aria-label="用途別用戶數，口徑與時間點不同" font-family="Noto Sans TC, sans-serif">
-<line x1="250.0" y1="38" x2="250.0" y2="278" stroke="#e6e5e0"/>
-<text x="250.0" y="30" text-anchor="middle" font-size="12" fill="#77766f">0 百萬</text>
-<line x1="413.6" y1="38" x2="413.6" y2="278" stroke="#e6e5e0"/>
-<text x="413.6" y="30" text-anchor="middle" font-size="12" fill="#77766f">100 百萬</text>
-<line x1="577.3" y1="38" x2="577.3" y2="278" stroke="#e6e5e0"/>
-<text x="577.3" y="30" text-anchor="middle" font-size="12" fill="#77766f">200 百萬</text>
-<line x1="740.9" y1="38" x2="740.9" y2="278" stroke="#e6e5e0"/>
-<text x="740.9" y="30" text-anchor="middle" font-size="12" fill="#77766f">300 百萬</text>
-<text x="238" y="68" text-anchor="end" font-size="14" font-weight="600" fill="#141413">問健康相關問題</text>
-<text x="238" y="86" text-anchor="end" font-size="11.5" fill="#77766f">ChatGPT</text>
-<rect x="250" y="54" width="490.9" height="30" rx="5" fill="#d03b3a" opacity="0.85"/>
-<text x="748.9" y="74" font-size="13.5" font-weight="700" fill="#141413">300 百萬+｜每週</text>
-<text x="495.5" y="98" text-anchor="middle" font-size="11" fill="#77766f"></text>
-<text x="238" y="126" text-anchor="end" font-size="14" font-weight="600" fill="#141413">找理財相關協助</text>
-<text x="238" y="144" text-anchor="end" font-size="11.5" fill="#77766f">ChatGPT</text>
-<rect x="250" y="112" width="327.3" height="30" rx="5" fill="#eb6834" opacity="0.85" stroke="#8f3a12" stroke-width="1.5" stroke-dasharray="5 3"/>
-<text x="585.3" y="132" font-size="13.5" font-weight="700" fill="#141413">200 百萬+｜每月</text>
-<text x="413.6" y="156" text-anchor="middle" font-size="11" fill="#77766f"></text>
-<text x="238" y="184" text-anchor="end" font-size="14" font-weight="600" fill="#141413">理解數學與科學概念</text>
-<text x="238" y="202" text-anchor="end" font-size="11.5" fill="#77766f">ChatGPT</text>
-<rect x="250" y="170" width="229.1" height="30" rx="5" fill="#2a78d6" opacity="0.85"/>
-<text x="487.1" y="190" font-size="13.5" font-weight="700" fill="#141413">140 百萬+｜每週</text>
-<text x="364.5" y="214" text-anchor="middle" font-size="11" fill="#77766f"></text>
-<text x="238" y="242" text-anchor="end" font-size="14" font-weight="600" fill="#141413">美國：規劃／創立／經營事業</text>
-<text x="238" y="260" text-anchor="end" font-size="11.5" fill="#77766f">ChatGPT（美國）</text>
-<rect x="250" y="228" width="6.5" height="30" rx="5" fill="#1f8a4c" opacity="0.85"/>
-<text x="264.5" y="248" font-size="13.5" font-weight="700" fill="#141413">4 百萬+｜未註明週期</text>
-<text x="250.0" y="272" text-anchor="start" font-size="11" fill="#77766f"></text>
-<text x="250" y="302" font-size="11.5" fill="#77766f">各列時間點與週期不同（每週／每月），不能相加或直接比較。虛線框＝以「每月」計算的唯一一列。</text>
-</svg></div>
-    <div class="fig-source">來源：影響力報告印刷頁 05、09、20<span class="g">A</span>。另有「美國人平均每天傳送近 300 萬則關於薪資、報酬或收入的訊息」（印刷頁 19），單位是訊息數，不是人數，所以沒有放進圖中。</div>
-  </figure>
-  <div class="table-wrap"><table>
-    <thead><tr><th>用途</th><th>數字</th><th>週期</th><th>時間點</th><th>頁碼</th></tr></thead>
-    <tbody>
-      <tr><td>健康相關問題</td><td class="num">3 億+ 人</td><td>每週</td><td>2026 年 7 月</td><td>05、09</td></tr>
-      <tr><td>理財相關協助</td><td class="num">2 億+ 人</td><td>每月</td><td>2026 年 5 月</td><td>05</td></tr>
-      <tr><td>理解數學與科學概念</td><td class="num">1.4 億 人</td><td>每週</td><td>2026 年 3 月</td><td>05</td></tr>
-      <tr><td>美國：規劃、創立、經營或擴展事業</td><td class="num">400 萬+ 人（估計）</td><td>未註明</td><td>2026 年 3 月</td><td>05、20</td></tr>
-      <tr><td>美國：薪資、報酬或收入相關</td><td class="num">近 300 萬則訊息</td><td>每天（平均）</td><td>未標日期</td><td>19</td></tr>
-    </tbody>
-  </table></div>
-  <h3>免費提供的族群</h3>
-  <ul class="tight">
-    <li>自 2026 年 7 月起，透過 ChatGPT for Academic Researchers 讓 33 國至少 <strong>2 萬名</strong>研究人員免費使用，接下來擴大到 <strong>20 萬名</strong>（印刷頁 02、11）。<span class="g">A</span></li>
-    <li>通過驗證的美國臨床醫師可免費使用 ChatGPT for Clinicians（印刷頁 02）。<span class="g">A</span></li>
-    <li>與 30 州、超過 100 個 K–12 機構合作，為超過 <strong>60 萬名</strong>教育人員與職員提供免費工具與訓練（印刷頁 02、21）。<span class="g">A</span></li>
-    <li>OpenAI Academy 截至 2026 年 9 月累計超過 <strong>400 萬</strong>次影片觀看與活動報名，舉辦超過 250 場活動（印刷頁 18）。<span class="g">A</span></li>
+<section class="block">
+  <h2>重點</h2>
+  <ul class="take">
+    <li>OpenAI 每週用戶三年從 1 億成長到 12 億。</li>
+    <li>用戶以美國以外為主，印度是最大市場。</li>
+    <li>付費訂閱超過 1 億。</li>
   </ul>
 </section>
 
-<section class="chapter" id="s-paid">
-  <h2>免費 vs 付費：知道什麼、不知道什麼</h2>
-  <figure class="fig">
-    <div class="fig-title">免費比例：報告數字 vs 用付費訂閱推算</div>
-    <div class="fig-take">兩個角度都指向：大約九成以上的週活用戶不付費。</div>
-    <p class="swipe-hint">← 左右滑動看完整圖 →</p><div class="svg-wrap narrow"><svg viewBox="0 0 900 250" role="img" aria-label="免費與付費比例示意" font-family="Noto Sans TC, sans-serif">
-<text x="216" y="50" text-anchor="end" font-size="14" font-weight="700" fill="#141413">報告：週活用戶（2026-09）</text>
-<rect x="230" y="20" width="558.0" height="46" rx="6" fill="#c9dcf5"/>
-<rect x="788.0" y="20" width="62.0" height="46" rx="6" fill="#eb6834"/>
-<text x="244" y="49" font-size="14" font-weight="700" fill="#184f95">免費 90% 以上</text>
-<text x="850" y="86" text-anchor="end" font-size="12.5" fill="#8f3a12">付費 ≤ 10%</text>
-<text x="230" y="86" font-size="12" fill="#77766f">報告原文：90%+ of weekly active users access for free</text>
-<text x="216" y="160" text-anchor="end" font-size="14" font-weight="700" fill="#141413">推論：付費訂閱 ÷ 週活（2026-12）</text>
-<rect x="230" y="130" width="568.4" height="46" rx="6" fill="#c9dcf5"/>
-<rect x="798.4" y="130" width="51.6" height="46" rx="6" fill="#eb6834"/>
-<text x="244" y="159" font-size="14" font-weight="700" fill="#184f95">約 91.7%</text>
-<text x="850" y="196" text-anchor="end" font-size="12.5" fill="#8f3a12">約 8.3%</text>
-<text x="230" y="196" font-size="12" fill="#77766f">>1 億付費訂閱（12/2）÷ 12 億週活；口徑不同，僅供對照</text>
-</svg></div>
-    <div class="fig-source">報告印刷頁 05<span class="g">A</span>；付費訂閱超過 1 億為 OpenAI 2026-12-02 說法，TechCrunch 報導<span class="g">C</span>。付費訂閱包含個人與企業，且訂閱者不一定每週使用，所以比例只是粗略對照。</div>
-  </figure>
-  <div class="compare-2">
-    <div class="card"><h4>報告有說的</h4><ul>
-      <li>90% 以上週活用戶免費使用（2026 年 9 月）。<span class="g">A</span></li>
-      <li>「可負擔」是普及的一部分；以免費方案服務研究人員、教師、臨床醫師。<span class="g">A</span></li>
-    </ul></div>
-    <div class="card"><h4>報告沒說的</h4><ul>
-      <li>付費訂閱數、各方案（Go／Plus／Pro）拆分。</li>
-      <li>企業客戶數、席次、API 客戶。</li>
-      <li>營收、ARPU、各地區付費率。</li>
-    </ul></div>
-  </div>
-  <h3>報告以外，OpenAI 曾經揭露的付費數字</h3>
-  <div class="table-wrap"><table>
-    <thead><tr><th>日期</th><th>數字</th><th>來源</th><th>等級</th></tr></thead>
-    <tbody>
-      <tr><td>2026-02-27</td><td>消費訂閱超過 5,000 萬；付費企業用戶超過 900 萬；Codex 每週用戶 160 萬</td><td>OpenAI 官網〈Scaling AI for everyone〉</td><td>A</td></tr>
-      <tr><td>2026-12-02</td><td>ChatGPT 付費訂閱超過 1 億；週活 12 億</td><td>OpenAI 說法，TechCrunch 報導；未拆分個人與企業</td><td>C</td></tr>
-      <tr><td>2025-11-25</td><td>據報 OpenAI 預估 2030 年至少 2.2 億人付費使用 ChatGPT（內部預測，非實際數字）</td><td>The Information，Reuters 轉述</td><td>C</td></tr>
-      <tr><td>2026-09 底</td><td>年化營收約 500 億美元；預期年底達到或超過 700 億美元（消息人士）</td><td>Bloomberg，2026-10-08（Moneyweb 轉載）</td><td>C</td></tr>
-    </tbody>
-  </table></div>
-  <h3>推算 <span class="tag infer">推論</span></h3>
-  <div class="infer-box">
-    <div class="calc">2026-02：5,000 萬消費訂閱 ÷ 9 億週活 ≈ 5.6%</div><br>
-    <div class="calc">2026-02：若把 900 萬付費企業用戶全部加上 ≈ 6.6%（兩者可能重疊）</div><br>
-    <div class="calc">2026-12：1 億+ 付費訂閱 ÷ 12 億週活 ≈ 8.3%</div>
-    <p style="margin-top:8px">付費占比看起來在上升，但仍低於一成，和報告「90% 以上免費」一致。不過 12 月的「付費訂閱」是否包含企業席次、Go 這類低價方案占多少，OpenAI 沒有說明，因此不能直接換算成營收。</p>
-  </div>
-</section>
-
-<section class="chapter" id="s-comp">
-  <h2>與競品比較</h2>
-  <figure class="fig">
-    <div class="fig-title">主要 AI 助理的用戶規模（各公司最近一次揭露）</div>
-    <div class="fig-take">ChatGPT 仍是最大，但 Gemini 已到 10 億（每月）。週與月口徑不同，不能直接比大小。</div>
-    <p class="swipe-hint">← 左右滑動看完整圖 →</p><div class="svg-wrap"><svg viewBox="0 0 900 262" role="img" aria-label="主要 AI 助理用戶規模，口徑不同" font-family="Noto Sans TC, sans-serif">
-<text x="218" y="40" text-anchor="end" font-size="14" font-weight="600" fill="#141413">ChatGPT（OpenAI）</text>
-<text x="218" y="58" text-anchor="end" font-size="11.5" fill="#77766f">公司自述・2026-10</text>
-<rect x="230" y="26" width="443.1" height="28" rx="5" fill="#eb6834" opacity="0.88"/>
-<text x="681.1" y="45" font-size="13.5" font-weight="700" fill="#141413">12.00 億｜每週</text>
-<text x="218" y="94" text-anchor="end" font-size="14" font-weight="600" fill="#141413">Gemini App（Google）</text>
-<text x="218" y="112" text-anchor="end" font-size="11.5" fill="#77766f">公司自述・2026-10-28</text>
-<rect x="230" y="80" width="369.2" height="28" rx="5" fill="#2a78d6" opacity="0.88"/>
-<text x="607.2" y="99" font-size="13.5" font-weight="700" fill="#141413">10.00 億｜每月</text>
-<text x="218" y="148" text-anchor="end" font-size="14" font-weight="600" fill="#141413">Meta AI（Meta）</text>
-<text x="218" y="166" text-anchor="end" font-size="11.5" fill="#77766f">公司自述・2025-05（舊）</text>
-<rect x="230" y="134" width="369.2" height="28" rx="5" fill="#2a78d6" opacity="0.88"/>
-<text x="607.2" y="153" font-size="13.5" font-weight="700" fill="#141413">10.00 億｜每月</text>
-<text x="218" y="202" text-anchor="end" font-size="14" font-weight="600" fill="#141413">Grok（xAI／SpaceX）</text>
-<text x="218" y="220" text-anchor="end" font-size="11.5" fill="#77766f">IPO 申報・2026-03-31</text>
-<rect x="230" y="188" width="43.2" height="28" rx="5" fill="#7a6fd6" opacity="0.88"/>
-<text x="281.2" y="207" font-size="13.5" font-weight="700" fill="#141413">1.17 億｜每月</text>
-<text x="230" y="254" font-size="11.5" fill="#77766f">每週與每月口徑不同，不能直接比大小。Claude、Copilot、DeepSeek 沒有可比較的公司揭露用戶數，見下表。</text>
-</svg></div>
-    <div class="fig-source">影響力報告；Alphabet Q3 2026 CEO 談話（2026-10-28）；CNBC（2025-05-28）；SpaceX IPO 申報（2026 年 5 月，經 Forbes 等轉述）。</div>
-  </figure>
-  <div class="table-wrap"><table>
-    <thead><tr><th>產品</th><th>最近揭露</th><th>口徑</th><th>時間點</th><th>來源</th><th>等級</th></tr></thead>
-    <tbody>
-      <tr><td>ChatGPT／OpenAI 產品</td><td>12 億</td><td>每週</td><td>2026 年 10 月</td><td>影響力報告</td><td>A</td></tr>
-      <tr><td>Gemini App</td><td>10 億</td><td>每月（The Verge 稱 monthly）</td><td>2026-10-28 Q3 財報</td><td>Alphabet CEO 談話</td><td>A</td></tr>
-      <tr><td>Meta AI</td><td>10 億</td><td>每月，跨 Meta 各 App</td><td>2025-05-28（之後未見更新）</td><td>Zuckerberg，CNBC</td><td>C</td></tr>
-      <tr><td>Grok</td><td>約 1.17 億</td><td>每月，使用 Grok AI 功能的 MAU</td><td>2026-03-31</td><td>SpaceX IPO 申報（Forbes 等轉述）</td><td>C</td></tr>
-      <tr><td>Microsoft 365 Copilot</td><td>約 3,800 萬付費席次</td><td>付費席次，不是用戶數</td><td>2026 年 9 月底</td><td>The Information，經多家轉述，2026-12-17</td><td>C</td></tr>
-      <tr><td>Claude（Anthropic）</td><td>未取得</td><td>—</td><td>—</td><td>The Verge 2026-08-11：Anthropic 不揭露用戶數</td><td>—</td></tr>
-      <tr><td>DeepSeek</td><td>未取得全球數字</td><td>只有中國市場第三方估算</td><td>—</td><td>—</td><td>—</td></tr>
-    </tbody>
-  </table></div>
-  <p><span class="tag infer">推論</span>The Verge 在 2026-08-11 的結論是：ChatGPT 仍較大，但 Gemini 可能成長較快。對 OpenAI 而言，用戶規模領先不等於定價權，尤其在大量用戶免費、且集中在低價市場的情況下。</p>
-</section>
-
-<section class="chapter" id="s-invest">
-  <h2>投資角度 <span class="tag infer">推論</span></h2>
-  <p class="ch-intro">以下全部是本頁推論，不是報告或來源的說法。</p>
-  <div class="compare-2">
-    <div class="card"><h4>推論算力需求</h4><ul>
-      <li>12 億週活、九成以上免費，代表大量推論請求不直接帶來收入，但一樣消耗 GPU、記憶體、電力。</li>
-      <li>這解釋了報告為何強調效率：GPT‑6 Luna 每個任務成本低 58%（印刷頁 17）；自研推論晶片 Jalapeño（印刷頁 27）。</li>
-      <li>健康、理財、語音等日常用途頻率高，使用量成長可能快於用戶數成長。</li>
-    </ul></div>
-    <div class="card"><h4>變現</h4><ul>
-      <li>付費訂閱超過 1 億，約占週活 8.3%，比 2 月高，但仍是少數。</li>
-      <li>Bloomberg 報導年化營收 9 月底約 500 億美元，企業業務是主要成長來源；廣告或其他變現方式報告未提。</li>
-      <li>成長集中在印度、拉美、亞太，若這些市場以低價方案或免費為主，用戶成長不會等比例轉成營收。</li>
-    </ul></div>
-  </div>
-  <h3>供應鏈含義（GPU／資料中心／電力）</h3>
-  <ul class="tight">
-    <li><strong>需求面：</strong>用戶規模與使用深度支撐推論容量擴建；印度在地資料中心（Tata／HyperVault 100 MW 起）是區域化的例子。</li>
-    <li><strong>風險面：</strong>如果營收成長跟不上用戶與算力成本，資本支出可能被迫調整。報告沒有財務數字，無法判斷。</li>
-    <li><strong>效率面：</strong>單位成本下降對每單位運算的硬體需求是反向力量，但總量是否因此減少，報告沒有回答。</li>
-    <li><strong>觀察指標：</strong>OpenAI 下一次揭露的付費訂閱與營收、印度 Go 免費期結束後的續訂、Gemini 月活、GPU 租金走勢。</li>
-  </ul>
-  <div class="note"><strong>限制：</strong>本頁沒有 OpenAI 的財務報表，營收數字都是媒體引述消息人士；競品口徑不一。本頁是研究草稿，不構成投資建議。</div>
-</section>
-
-<section class="chapter" id="s-src">
+<section class="block">
   <h2>來源</h2>
-  <p class="small muted">資料截至 2026-12-19 13:40（台北時間）。等級：A 官方／申報；B 兩家以上主流媒體；C 單一來源；D 未查證。</p>
-  <ul class="sources">
-    <li><a href="https://cdn.openai.com/pdf/c233b87f-8936-438a-b7c9-62cabb0e02f5/openai-public-benefit-corporation-impact-report.pdf">OpenAI〈2026 PBC Impact Report〉PDF</a><span class="site">OpenAI・A・2026 年 12 月</span></li>
-    <li><a href="https://openai.com/index/pbc-impact-report-2026/">OpenAI Public Benefit Impact Report 2026 介紹頁</a><span class="site">OpenAI・A</span></li>
-    <li><a href="https://openai.com/index/scaling-ai-for-everyone/">Scaling AI for everyone：9 億週活、5,000 萬消費訂閱、900 萬付費企業用戶</a><span class="site">OpenAI・A・2026-02-27</span></li>
-    <li><a href="https://openai.com/index/how-the-world-is-putting-chatgpt-to-work/">From asking to doing：超過 10 億人使用 ChatGPT、各國資料</a><span class="site">OpenAI・A・2026-08-06</span></li>
-    <li><a href="https://openai.com/index/gpt-6-for-everyone/">GPT-6 for everyone：超過 12 億人每週使用 ChatGPT</a><span class="site">OpenAI・A・2026-10-07</span></li>
-    <li><a href="https://openai.com/index/openai-for-india/">Introducing OpenAI for India：印度超過 1 億週活用戶、Tata 100 MW</a><span class="site">OpenAI・A・2026-02-18</span></li>
-    <li><a href="https://techcrunch.com/2026/12/02/openai-rolls-out-dots-agent-to-chatgpt-plus/">TechCrunch：12 億週活、付費訂閱超過 1 億</a><span class="site">TechCrunch・C・2026-12-02</span></li>
-    <li><a href="https://techcrunch.com/2023/11/06/openais-chatgpt-now-has-100-million-weekly-active-users/">TechCrunch：1 億週活</a><span class="site">TechCrunch・C・2023-11-06</span></li>
-    <li><a href="https://www.theverge.com/2024/8/29/24231685/openai-chatgpt-200-million-weekly-users">The Verge：2 億週活</a><span class="site">The Verge・C・2024-08-29</span></li>
-    <li><a href="https://www.theverge.com/2024/12/4/24313097/chatgpt-300-million-weekly-users">The Verge：3 億週活</a><span class="site">The Verge・C・2024-12-04</span></li>
-    <li><a href="https://www.cnbc.com/2025/02/20/openai-tops-400-million-users-despite-deepseeks-emergence.html">CNBC：4 億週活</a><span class="site">CNBC・B（與 Reuters 同日）・2025-02-20</span></li>
-    <li><a href="https://www.reuters.com/technology/artificial-intelligence/openais-weekly-active-users-surpass-400-million-2025-02-20/">Reuters：4 億週活</a><span class="site">Reuters・B・2025-02-20</span></li>
-    <li><a href="https://techcrunch.com/2025/08/04/openai-says-chatgpt-is-on-track-to-reach-700m-weekly-users/">TechCrunch：3 月底 5 億、可望達 7 億</a><span class="site">TechCrunch・C・2025-08-04</span></li>
-    <li><a href="https://techcrunch.com/2025/10/06/sam-altman-says-chatgpt-has-hit-800m-weekly-active-users/">TechCrunch：8 億週活</a><span class="site">TechCrunch・C・2025-10-06</span></li>
-    <li><a href="https://www.theverge.com/ai-artificial-intelligence/978113/chatgpt-gemini-1-billion-users">The Verge：ChatGPT 7 月達每週 10 億；Gemini 10 億（每月）</a><span class="site">The Verge・C・2026-08-11</span></li>
-    <li><a href="https://www.theverge.com/ai-artificial-intelligence/1002265/chatgpt-now-has-1-2-billion-weekly-users-openai-says">The Verge：DevDay 公布 12 億週活</a><span class="site">The Verge・C・2026-09-29</span></li>
-    <li><a href="https://factsfigs.com/projects/ai-tools/how-many-weekly-users-does-chatgpt-have">FactsFigs：整理 OpenAI 歷次週活說法，含 NBER 7 億</a><span class="site">FactsFigs・C・2026-12-10</span></li>
-    <li><a href="https://www.reuters.com/technology/openai-projected-least-220-million-people-will-pay-chatgpt-by-2030-information-2025-11-26/">Reuters：OpenAI 預估 2030 年 2.2 億付費用戶</a><span class="site">Reuters 轉述 The Information・C・2025-11-26（搜尋摘要）</span></li>
-    <li><a href="https://www.moneyweb.co.za/news/ai/openai-expects-70bn-in-annualised-revenue-by-end-of-2026/">Bloomberg 經 Moneyweb 轉載：年化營收 9 月底約 500 億美元</a><span class="site">Bloomberg・C・2026-10-09</span></li>
-    <li><a href="https://blog.google/company-news/inside-google/message-ceo/alphabet-earnings-q3-2026/">Alphabet Q3 2026 CEO 談話：Gemini App 10 億用戶</a><span class="site">Google・A・2026-10-28</span></li>
-    <li><a href="https://www.cnbc.com/2025/05/28/zuckerberg-meta-ai-one-billion-monthly-users.html">CNBC：Meta AI 10 億月活</a><span class="site">CNBC・C・2025-05-28</span></li>
-    <li><a href="https://www.forbes.com/sites/siladityaray/2026/05/21/x-has-550-million-active-users-groks-spicy-mode-may-cause-reputational-harm-spacex-ipo-filing/">Forbes：SpaceX IPO 申報中的 X 與 Grok 用戶</a><span class="site">Forbes・C・2026-05-21</span></li>
-    <li><a href="https://fourweekmba.com/ai-microsoft-withheld-its-38m-copilot-seat-count-report-says/">FourWeekMBA：Microsoft 365 Copilot 約 3,800 萬付費席次（引 The Information）</a><span class="site">FourWeekMBA・C・2026-12</span></li>
-    <li><a href="https://www.businesstoday.in/technology/photo/chatgpt-go-gemini-pro-perplexity-pro-when-indias-free-ai-offers-end-and-what-they-cost-after-570545-2026-12-01">Business Today：印度 ChatGPT Go ₹399 與免費一年</a><span class="site">Business Today・C・2026-12-01</span></li>
-    <li><a href="https://m.economictimes.com/tech/artificial-intelligence/chatgpt-downloads-declining-in-india-amid-surge-in-claude-installations-sensor-tower/articleshow/135879293.cms">The Economic Times：Sensor Tower 印度下載量</a><span class="site">ET・C・2026-11-16</span></li>
-    <li><a href="https://www.thehindubusinessline.com/info-tech/indias-chatgpt-usage-nearly-doubles-in-2026-cricket-and-mahjong-among-popular-mentions/article71799920.ece">The Hindu BusinessLine：印度 ChatGPT 使用</a><span class="site">BusinessLine・C・2026-12-10</span></li>
-  </ul>
-  <p class="small muted" style="margin-top:14px">本頁為研究草稿，供本人複核，不構成投資建議。</p>
+  <ol class="srcs">
+    <li><a href="https://cdn.openai.com/pdf/c233b87f-8936-438a-b7c9-62cabb0e02f5/openai-public-benefit-corporation-impact-report.pdf">OpenAI〈2026 PBC Impact Report〉</a>（2026 年 12 月）</li>
+    <li><a href="https://openai.com/index/scaling-ai-for-everyone/">OpenAI：Scaling AI for everyone</a>（2026-02-27）</li>
+    <li><a href="https://openai.com/index/gpt-6-for-everyone/">OpenAI：GPT-6 for everyone</a>（2026-10-07）</li>
+    <li><a href="https://techcrunch.com/2026/12/02/openai-rolls-out-dots-agent-to-chatgpt-plus/">TechCrunch：付費訂閱超過 1 億</a>（2026-12-02）</li>
+    <li><a href="https://techcrunch.com/2023/11/06/openais-chatgpt-now-has-100-million-weekly-active-users/">TechCrunch：1 億週活</a>（2023-11-06）</li>
+    <li><a href="https://www.theverge.com/2024/8/29/24231685/openai-chatgpt-200-million-weekly-users">The Verge：2 億週活</a>（2024-08-29）</li>
+    <li><a href="https://www.theverge.com/2024/12/4/24313097/chatgpt-300-million-weekly-users">The Verge：3 億週活</a>（2024-12-04）</li>
+    <li><a href="https://www.cnbc.com/2025/02/20/openai-tops-400-million-users-despite-deepseeks-emergence.html">CNBC：4 億週活</a>（2025-02-20）</li>
+    <li><a href="https://techcrunch.com/2025/08/04/openai-says-chatgpt-is-on-track-to-reach-700m-weekly-users/">TechCrunch：5 億週活</a>（2025-08-04）</li>
+    <li><a href="https://techcrunch.com/2025/10/06/sam-altman-says-chatgpt-has-hit-800m-weekly-active-users/">TechCrunch：8 億週活</a>（2025-10-06）</li>
+    <li><a href="https://www.theverge.com/ai-artificial-intelligence/978113/chatgpt-gemini-1-billion-users">The Verge：ChatGPT 每週 10 億</a>（2026-08-11）</li>
+    <li><a href="https://blog.google/company-news/inside-google/message-ceo/alphabet-earnings-q3-2026/">Alphabet：Gemini App 10 億用戶</a>（2026-10-28）</li>
+    <li><a href="https://www.cnbc.com/2025/05/28/zuckerberg-meta-ai-one-billion-monthly-users.html">CNBC：Meta AI 10 億月活</a>（2025-05-28）</li>
+    <li><a href="https://www.forbes.com/sites/siladityaray/2026/05/21/x-has-550-million-active-users-groks-spicy-mode-may-cause-reputational-harm-spacex-ipo-filing/">Forbes：SpaceX 申報 Grok 約 1.17 億月活</a>（2026-05-21）</li>
+  </ol>
+  <p class="small muted" style="margin-top:14px">資料截至 2026-12-19（台北時間）｜非投資建議</p>
 </section>
 </main>
-</div>
-<script>
-(function () {
-  var toc = document.getElementById("toc-list");
-  var jump = document.getElementById("mobile-jump");
-  var chapters = document.querySelectorAll("section.chapter");
-  chapters.forEach(function (ch, i) {
-    var title = ch.querySelector("h2");
-    if (!title) return;
-    var li = document.createElement("li");
-    var a = document.createElement("a");
-    a.href = "#" + ch.id;
-    a.textContent = title.textContent;
-    li.appendChild(a);
-    toc.appendChild(li);
-    var opt = document.createElement("option");
-    opt.value = ch.id;
-    opt.textContent = (i + 1) + ". " + title.textContent;
-    jump.appendChild(opt);
-  });
-  jump.addEventListener("change", function () {
-    var el = document.getElementById(jump.value);
-    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-  });
-  if ("IntersectionObserver" in window) {
-    var links = toc.querySelectorAll("a");
-    var map = {};
-    links.forEach(function (a) { map[a.getAttribute("href").slice(1)] = a; });
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (en.isIntersecting) {
-          links.forEach(function (a) { a.classList.remove("active"); });
-          var hit = map[en.target.id];
-          if (hit) hit.classList.add("active");
-        }
-      });
-    }, { rootMargin: "0px 0px -70% 0px", threshold: 0.1 });
-    chapters.forEach(function (ch) { io.observe(ch); });
-  }
-})();
-<\/script>
 </body>
 </html>
