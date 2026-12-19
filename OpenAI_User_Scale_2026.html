@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OpenAI 用戶規模：12 億週活，90% 以上免費</title>
-<meta name="description" content="OpenAI〈2026 PBC Impact Report〉用戶規模重點：12 億週活、90% 以上免費、近九成在美國以外、付費訂閱超過 1 億。">
+<meta name="description" content="OpenAI〈2026 PBC Impact Report〉用戶規模：12 億週活、90% 以上免費、近九成在美國以外、付費訂閱超過 1 億。">
 <meta property="og:title" content="OpenAI 用戶規模：12 億週活，90% 以上免費">
-<meta property="og:description" content="OpenAI〈2026 PBC Impact Report〉用戶規模重點：12 億週活、90% 以上免費、近九成在美國以外、付費訂閱超過 1 億。">
+<meta property="og:description" content="OpenAI〈2026 PBC Impact Report〉用戶規模：12 億週活、90% 以上免費、近九成在美國以外、付費訂閱超過 1 億。">
 <meta name="theme-color" content="#141413">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0f17'/%3E%3Cpath d='M12 44 L24 32 L33 38 L52 18' stroke='%23e9b35a' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='52' cy='18' r='5' fill='%2347d1bd'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -169,7 +169,7 @@
   h3 { margin: 18px 0 4px; font-size: 17px; }
 </style>
 <style>
-  main.simple { max-width: 980px; margin: 0 auto; padding: 28px 24px 70px; }
+  main.simple { max-width: 1000px; margin: 0 auto; padding: 28px 24px 70px; }
   .dl-card { display:flex; flex-wrap:wrap; align-items:center; gap:14px 20px; margin:0 0 26px; padding:16px 20px; border:1px solid var(--border); border-radius:14px; background:linear-gradient(135deg,#f4f7fc 0%,#fff7ef 100%); }
   .dl-icon { width:52px; height:64px; flex:0 0 auto; border-radius:6px; background:#d03b3a; color:#fff; display:flex; align-items:center; justify-content:center; font-family:var(--mono); font-weight:800; font-size:15px; box-shadow:0 4px 12px rgba(0,0,0,.12); position:relative; }
   .dl-icon::after { content:""; position:absolute; top:0; right:0; border-width:0 12px 12px 0; border-style:solid; border-color:#fff #fff rgba(255,255,255,.55) rgba(255,255,255,.55); }
@@ -187,21 +187,19 @@
   .big .l { font-size:14px; color:var(--text-2); margin-top:8px; line-height:1.5; font-weight:600; }
   .big .t { display:inline-block; margin-top:8px; font-size:12px; font-family:var(--mono); color:var(--text-3); }
   .c1{background:#eef4fd}.c2{background:#fdf1ea}.c3{background:#eef8f1}.c4{background:#fbf5e6}.c5{background:#f3f0fb}
-  section.block { margin-top: 40px; }
-  section.block h2 { font-size: 23px; margin-bottom: 12px; }
+  section.block { margin-top: 38px; }
+  section.block h2 { font-size: 22px; margin-bottom: 10px; }
+  figure.fig { margin: 0; padding: 16px 18px 12px; }
   .two { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
-  figure.fig { margin: 0; }
   .svg-wrap { width:100%; overflow-x:auto; }
-  .svg-wrap svg { display:block; width:100%; height:auto; min-width:520px; }
-  .svg-wrap.sm svg { min-width: 300px; }
-  ul.take { list-style:none; padding:0; margin:0; display:grid; gap:10px; }
-  ul.take li { padding:12px 16px 12px 44px; border-radius:12px; background:var(--surface-2); position:relative; font-weight:600; }
-  ul.take li::before { content:""; position:absolute; left:18px; top:20px; width:12px; height:12px; border-radius:50%; background:var(--orange); }
-  ol.srcs { padding-left: 1.3em; margin: 0; font-size: 14.5px; color: var(--text-2); }
-  ol.srcs li { margin: 4px 0; }
+  .svg-wrap svg { display:block; width:100%; height:auto; min-width:560px; }
+  .two .svg-wrap svg { min-width: 520px; }
+  ol.srcs { padding-left: 1.3em; margin: 0; font-size: 14.5px; color: var(--text-2); columns: 2; column-gap: 32px; }
+  ol.srcs li { margin: 4px 0; break-inside: avoid; }
   @media (max-width: 860px) {
     .big { grid-template-columns: repeat(2, minmax(0,1fr)); }
     .two { grid-template-columns: 1fr; }
+    ol.srcs { columns: 1; }
     h1 { font-size: 26px; }
     main.simple { padding: 20px 16px 60px; }
   }
@@ -233,107 +231,181 @@
 
 <section class="block">
   <h2>每週用戶成長</h2>
-  <figure class="fig"><div class="svg-wrap"><svg viewBox="0 0 900 440" role="img" aria-label="ChatGPT 每週用戶成長" font-family="Noto Sans TC, sans-serif">
-<line x1="70" y1="380.0" x2="870" y2="380.0" stroke="#e6e5e0"/>
-<text x="60" y="384.0" text-anchor="end" font-size="13" fill="#77766f">0</text>
-<line x1="70" y1="327.7" x2="870" y2="327.7" stroke="#e6e5e0"/>
-<text x="60" y="331.7" text-anchor="end" font-size="13" fill="#77766f">2 億</text>
-<line x1="70" y1="275.4" x2="870" y2="275.4" stroke="#e6e5e0"/>
-<text x="60" y="279.4" text-anchor="end" font-size="13" fill="#77766f">4 億</text>
-<line x1="70" y1="223.1" x2="870" y2="223.1" stroke="#e6e5e0"/>
-<text x="60" y="227.1" text-anchor="end" font-size="13" fill="#77766f">6 億</text>
-<line x1="70" y1="170.8" x2="870" y2="170.8" stroke="#e6e5e0"/>
-<text x="60" y="174.8" text-anchor="end" font-size="13" fill="#77766f">8 億</text>
-<line x1="70" y1="118.5" x2="870" y2="118.5" stroke="#e6e5e0"/>
-<text x="60" y="122.5" text-anchor="end" font-size="13" fill="#77766f">10 億</text>
-<line x1="70" y1="66.2" x2="870" y2="66.2" stroke="#e6e5e0"/>
-<text x="60" y="70.2" text-anchor="end" font-size="13" fill="#77766f">12 億</text>
-<text x="91.4" y="406" font-size="13" fill="#77766f">2023</text>
-<text x="133.6" y="406" font-size="13" fill="#77766f">2024</text>
-<text x="386.7" y="406" font-size="13" fill="#77766f">2025</text>
-<text x="639.1" y="406" font-size="13" fill="#77766f">2026</text>
-<path d="M 94.9 380.0 L 94.9 353.8 L 300.3 327.7 L 367.3 301.5 L 421.3 275.4 L 448.2 249.2 L 578.9 170.8 L 678.5 144.6 L 785.0 118.5 L 837.5 66.2 L 837.5 380.0 Z" fill="#2a78d6" opacity="0.10"/>
-<path d="M 94.9 353.8 L 300.3 327.7 L 367.3 301.5 L 421.3 275.4 L 448.2 249.2 L 578.9 170.8 L 678.5 144.6 L 785.0 118.5 L 837.5 66.2" fill="none" stroke="#2a78d6" stroke-width="3.5" stroke-linejoin="round"/>
-<circle cx="94.9" cy="353.8" r="6.5" fill="#2a78d6" stroke="#fff" stroke-width="2"/>
-<text x="94.9" y="339.8" text-anchor="middle" font-size="15" font-weight="800" fill="#141413">1 億</text>
-<text x="94.9" y="354.8" text-anchor="middle" font-size="11.5" fill="#77766f">23/11</text>
-<circle cx="300.3" cy="327.7" r="6.5" fill="#2a78d6" stroke="#fff" stroke-width="2"/>
-<text x="300.3" y="313.7" text-anchor="middle" font-size="15" font-weight="800" fill="#141413">2 億</text>
-<text x="300.3" y="328.7" text-anchor="middle" font-size="11.5" fill="#77766f">24/08</text>
-<circle cx="367.3" cy="301.5" r="6.5" fill="#2a78d6" stroke="#fff" stroke-width="2"/>
-<text x="367.3" y="287.5" text-anchor="middle" font-size="15" font-weight="800" fill="#141413">3 億</text>
-<text x="367.3" y="302.5" text-anchor="middle" font-size="11.5" fill="#77766f">24/12</text>
-<circle cx="421.3" cy="275.4" r="6.5" fill="#2a78d6" stroke="#fff" stroke-width="2"/>
-<text x="405.3" y="261.4" text-anchor="middle" font-size="15" font-weight="800" fill="#141413">4 億</text>
-<text x="405.3" y="276.4" text-anchor="middle" font-size="11.5" fill="#77766f">25/02</text>
-<circle cx="448.2" cy="249.2" r="6.5" fill="#2a78d6" stroke="#fff" stroke-width="2"/>
-<text x="464.2" y="273.2" text-anchor="middle" font-size="15" font-weight="800" fill="#141413">5 億</text>
-<text x="464.2" y="288.2" text-anchor="middle" font-size="11.5" fill="#77766f">25/03</text>
-<circle cx="578.9" cy="170.8" r="6.5" fill="#2a78d6" stroke="#fff" stroke-width="2"/>
-<text x="578.9" y="156.8" text-anchor="middle" font-size="15" font-weight="800" fill="#141413">8 億</text>
-<text x="578.9" y="171.8" text-anchor="middle" font-size="11.5" fill="#77766f">25/10</text>
-<circle cx="678.5" cy="144.6" r="6.5" fill="#2a78d6" stroke="#fff" stroke-width="2"/>
-<text x="678.5" y="130.6" text-anchor="middle" font-size="15" font-weight="800" fill="#141413">9 億</text>
-<text x="678.5" y="145.6" text-anchor="middle" font-size="11.5" fill="#77766f">26/02</text>
-<circle cx="785.0" cy="118.5" r="6.5" fill="#2a78d6" stroke="#fff" stroke-width="2"/>
-<text x="785.0" y="104.5" text-anchor="middle" font-size="15" font-weight="800" fill="#141413">10 億</text>
-<text x="785.0" y="119.5" text-anchor="middle" font-size="11.5" fill="#77766f">26/07</text>
-<circle cx="837.5" cy="66.2" r="6.5" fill="#eb6834" stroke="#fff" stroke-width="2"/>
-<text x="837.5" y="52.2" text-anchor="middle" font-size="15" font-weight="800" fill="#141413">12 億</text>
-<text x="837.5" y="67.2" text-anchor="middle" font-size="11.5" fill="#77766f">26/10</text>
+  <figure class="fig"><div class="svg-wrap"><svg viewBox="0 0 900 440" role="img" aria-label="ChatGPT 每週用戶數成長軌跡，2023 年 11 月至 2026 年 10 月" font-family="Noto Sans TC, sans-serif">
+<line x1="70" y1="400.0" x2="870" y2="400.0" stroke="#e6e5e0"/>
+<text x="60" y="404.0" text-anchor="end" font-size="12" fill="#77766f">0</text>
+<line x1="70" y1="344.6" x2="870" y2="344.6" stroke="#e6e5e0"/>
+<text x="60" y="348.6" text-anchor="end" font-size="12" fill="#77766f">2 億</text>
+<line x1="70" y1="289.2" x2="870" y2="289.2" stroke="#e6e5e0"/>
+<text x="60" y="293.2" text-anchor="end" font-size="12" fill="#77766f">4 億</text>
+<line x1="70" y1="233.8" x2="870" y2="233.8" stroke="#e6e5e0"/>
+<text x="60" y="237.8" text-anchor="end" font-size="12" fill="#77766f">6 億</text>
+<line x1="70" y1="178.5" x2="870" y2="178.5" stroke="#e6e5e0"/>
+<text x="60" y="182.5" text-anchor="end" font-size="12" fill="#77766f">8 億</text>
+<line x1="70" y1="123.1" x2="870" y2="123.1" stroke="#e6e5e0"/>
+<text x="60" y="127.1" text-anchor="end" font-size="12" fill="#77766f">10 億</text>
+<line x1="70" y1="67.7" x2="870" y2="67.7" stroke="#e6e5e0"/>
+<text x="60" y="71.7" text-anchor="end" font-size="12" fill="#77766f">12 億</text>
+<line x1="133.6" y1="40" x2="133.6" y2="400" stroke="#eeede9" stroke-dasharray="3 4"/>
+<text x="138.6" y="420" font-size="12" fill="#77766f">2024</text>
+<line x1="386.7" y1="40" x2="386.7" y2="400" stroke="#eeede9" stroke-dasharray="3 4"/>
+<text x="391.7" y="420" font-size="12" fill="#77766f">2025</text>
+<line x1="639.1" y1="40" x2="639.1" y2="400" stroke="#eeede9" stroke-dasharray="3 4"/>
+<text x="644.1" y="420" font-size="12" fill="#77766f">2026</text>
+<text x="101.1" y="420" font-size="12" fill="#77766f">2023</text>
+<path d="M 94.9 400.0 L 94.9 372.3 L 300.3 344.6 L 367.3 316.9 L 421.3 289.2 L 448.2 261.5 L 532.6 206.2 L 578.9 178.5 L 678.5 150.8 L 785.0 123.1 L 826.4 67.7 L 848.6 67.7 L 848.6 400.0 Z" fill="#2a78d6" opacity="0.10"/>
+<path d="M 94.9 372.3 L 300.3 344.6 L 367.3 316.9 L 421.3 289.2 L 448.2 261.5 L 532.6 206.2 L 578.9 178.5 L 678.5 150.8 L 785.0 123.1 L 826.4 67.7 L 848.6 67.7" fill="none" stroke="#2a78d6" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="94.9" cy="372.3" r="6" fill="#2a78d6" stroke="#fff" stroke-width="2"/>
+<text x="94.9" y="358.3" text-anchor="middle" font-size="13" font-weight="700" fill="#141413">1 億</text>
+<text x="94.9" y="372.3" text-anchor="middle" font-size="10.5" fill="#77766f">23/11</text>
+<circle cx="300.3" cy="344.6" r="6" fill="#2a78d6" stroke="#fff" stroke-width="2"/>
+<text x="300.3" y="330.6" text-anchor="middle" font-size="13" font-weight="700" fill="#141413">2 億</text>
+<text x="300.3" y="344.6" text-anchor="middle" font-size="10.5" fill="#77766f">24/08</text>
+<circle cx="367.3" cy="316.9" r="6" fill="#2a78d6" stroke="#fff" stroke-width="2"/>
+<text x="363.3" y="302.9" text-anchor="middle" font-size="13" font-weight="700" fill="#141413">3 億</text>
+<text x="363.3" y="316.9" text-anchor="middle" font-size="10.5" fill="#77766f">24/12</text>
+<circle cx="421.3" cy="289.2" r="6" fill="#2a78d6" stroke="#fff" stroke-width="2"/>
+<text x="405.3" y="275.2" text-anchor="middle" font-size="13" font-weight="700" fill="#141413">4 億</text>
+<text x="405.3" y="289.2" text-anchor="middle" font-size="10.5" fill="#77766f">25/02</text>
+<circle cx="448.2" cy="261.5" r="6" fill="#2a78d6" stroke="#fff" stroke-width="2"/>
+<text x="464.2" y="283.5" text-anchor="middle" font-size="13" font-weight="700" fill="#141413">5 億</text>
+<text x="464.2" y="297.5" text-anchor="middle" font-size="10.5" fill="#77766f">25/03</text>
+<circle cx="532.6" cy="206.2" r="6" fill="#fff" stroke="#2a78d6" stroke-width="2.5" stroke-dasharray="3 2"/>
+<text x="532.6" y="192.2" text-anchor="middle" font-size="13" font-weight="700" fill="#141413">7 億</text>
+<text x="532.6" y="206.2" text-anchor="middle" font-size="10.5" fill="#77766f">25/07</text>
+<circle cx="578.9" cy="178.5" r="6" fill="#2a78d6" stroke="#fff" stroke-width="2"/>
+<text x="578.9" y="164.5" text-anchor="middle" font-size="13" font-weight="700" fill="#141413">8 億</text>
+<text x="578.9" y="178.5" text-anchor="middle" font-size="10.5" fill="#77766f">25/10</text>
+<circle cx="678.5" cy="150.8" r="6" fill="#2a78d6" stroke="#fff" stroke-width="2"/>
+<text x="678.5" y="136.8" text-anchor="middle" font-size="13" font-weight="700" fill="#141413">9 億</text>
+<text x="678.5" y="150.8" text-anchor="middle" font-size="10.5" fill="#77766f">26/02</text>
+<circle cx="785.0" cy="123.1" r="6" fill="#2a78d6" stroke="#fff" stroke-width="2"/>
+<text x="781.0" y="109.1" text-anchor="middle" font-size="13" font-weight="700" fill="#141413">10 億</text>
+<text x="781.0" y="123.1" text-anchor="middle" font-size="10.5" fill="#77766f">26/07</text>
+<circle cx="826.4" cy="67.7" r="6" fill="#eb6834" stroke="#fff" stroke-width="2"/>
+<text x="812.4" y="51.7" text-anchor="middle" font-size="13" font-weight="700" fill="#141413">12 億</text>
+<text x="812.4" y="65.7" text-anchor="middle" font-size="10.5" fill="#77766f">26/09</text>
+<circle cx="848.6" cy="67.7" r="6" fill="#eb6834" stroke="#fff" stroke-width="2"/>
+<text x="872.6" y="89.7" text-anchor="middle" font-size="13" font-weight="700" fill="#141413">12 億</text>
+<text x="872.6" y="103.7" text-anchor="middle" font-size="10.5" fill="#77766f">26/10</text>
 </svg></div></figure>
 </section>
 
 <section class="block">
-  <div class="two">
+  <h2>各階段每月新增週活用戶</h2>
+  <figure class="fig"><div class="svg-wrap"><svg viewBox="0 0 900 392" role="img" aria-label="各階段每個月平均新增的每週用戶數" font-family="Noto Sans TC, sans-serif">
+<text x="140" y="44" text-anchor="end" font-size="13.5" fill="#141413">1 億 → 2 億</text>
+<rect x="150" y="28" width="60.6" height="24" rx="5" fill="#eb6834" opacity="0.88"/>
+<text x="218.6" y="45" font-size="13" font-weight="700" fill="#141413">1,025 萬／月</text>
+<text x="894" y="45" text-anchor="end" font-size="11.5" fill="#77766f">9.8 個月</text>
+<text x="140" y="84" text-anchor="end" font-size="13.5" fill="#141413">2 億 → 3 億</text>
+<rect x="150" y="68" width="185.6" height="24" rx="5" fill="#2a78d6" opacity="0.88"/>
+<text x="343.6" y="85" font-size="13" font-weight="700" fill="#141413">3,138 萬／月</text>
+<text x="894" y="85" text-anchor="end" font-size="11.5" fill="#77766f">3.2 個月</text>
+<text x="140" y="124" text-anchor="end" font-size="13.5" fill="#141413">3 億 → 4 億</text>
+<rect x="150" y="108" width="230.8" height="24" rx="5" fill="#2a78d6" opacity="0.88"/>
+<text x="388.8" y="125" font-size="13" font-weight="700" fill="#141413">3,902 萬／月</text>
+<text x="894" y="125" text-anchor="end" font-size="11.5" fill="#77766f">2.6 個月</text>
+<text x="140" y="164" text-anchor="end" font-size="13.5" fill="#141413">4 億 → 5 億</text>
+<rect x="150" y="148" width="461.5" height="24" rx="5" fill="#2a78d6" opacity="0.88"/>
+<text x="619.5" y="165" font-size="13" font-weight="700" fill="#141413">7,804 萬／月</text>
+<text x="894" y="165" text-anchor="end" font-size="11.5" fill="#77766f">1.3 個月</text>
+<text x="140" y="204" text-anchor="end" font-size="13.5" fill="#141413">5 億 → 7 億</text>
+<rect x="150" y="188" width="295.1" height="24" rx="5" fill="#2a78d6" opacity="0.88"/>
+<text x="453.1" y="205" font-size="13" font-weight="700" fill="#141413">4,990 萬／月</text>
+<text x="894" y="205" text-anchor="end" font-size="11.5" fill="#77766f">4.0 個月</text>
+<text x="140" y="244" text-anchor="end" font-size="13.5" fill="#141413">7 億 → 8 億</text>
+<rect x="150" y="228" width="268.7" height="24" rx="5" fill="#2a78d6" opacity="0.88"/>
+<text x="426.7" y="245" font-size="13" font-weight="700" fill="#141413">4,543 萬／月</text>
+<text x="894" y="245" text-anchor="end" font-size="11.5" fill="#77766f">2.2 個月</text>
+<text x="140" y="284" text-anchor="end" font-size="13.5" fill="#141413">8 億 → 9 億</text>
+<rect x="150" y="268" width="125.0" height="24" rx="5" fill="#eb6834" opacity="0.88"/>
+<text x="283.0" y="285" font-size="13" font-weight="700" fill="#141413">2,114 萬／月</text>
+<text x="894" y="285" text-anchor="end" font-size="11.5" fill="#77766f">4.7 個月</text>
+<text x="140" y="324" text-anchor="end" font-size="13.5" fill="#141413">9 億 → 10 億</text>
+<rect x="150" y="308" width="116.9" height="24" rx="5" fill="#eb6834" opacity="0.88"/>
+<text x="274.9" y="325" font-size="13" font-weight="700" fill="#141413">1,976 萬／月</text>
+<text x="894" y="325" text-anchor="end" font-size="11.5" fill="#77766f">5.1 個月</text>
+<text x="140" y="364" text-anchor="end" font-size="13.5" fill="#141413">10 億 → 12 億</text>
+<rect x="150" y="348" width="600.0" height="24" rx="5" fill="#2a78d6" opacity="0.88"/>
+<text x="758.0" y="365" font-size="13" font-weight="700" fill="#141413">10,146 萬／月</text>
+<text x="894" y="365" text-anchor="end" font-size="11.5" fill="#77766f">2.0 個月</text>
+</svg></div></figure>
+</section>
+
+<section class="block">
+  <div>
     <div>
       <h2>用途</h2>
-      <figure class="fig"><div class="svg-wrap sm"><svg viewBox="0 0 520 184" role="img" aria-label="用途別用戶數" font-family="Noto Sans TC, sans-serif">
-<text x="108" y="34" text-anchor="end" font-size="15" font-weight="700" fill="#141413">健康</text>
-<text x="108" y="53" text-anchor="end" font-size="12" fill="#77766f">每週・2026/07</text>
-<rect x="120" y="20" width="254.5" height="30" rx="6" fill="#d03b3a" opacity="0.88"/>
-<text x="382.5" y="41" font-size="14.5" font-weight="800" fill="#141413">3 億+</text>
-<text x="108" y="90" text-anchor="end" font-size="15" font-weight="700" fill="#141413">理財</text>
-<text x="108" y="109" text-anchor="end" font-size="12" fill="#77766f">每月・2026/05</text>
-<rect x="120" y="76" width="169.7" height="30" rx="6" fill="#eb6834" opacity="0.88"/>
-<text x="297.7" y="97" font-size="14.5" font-weight="800" fill="#141413">2 億+</text>
-<text x="108" y="146" text-anchor="end" font-size="15" font-weight="700" fill="#141413">數學與科學</text>
-<text x="108" y="165" text-anchor="end" font-size="12" fill="#77766f">每週・2026/03</text>
-<rect x="120" y="132" width="118.8" height="30" rx="6" fill="#2a78d6" opacity="0.88"/>
-<text x="246.8" y="153" font-size="14.5" font-weight="800" fill="#141413">1.4 億</text>
+      <figure class="fig"><div class="svg-wrap"><svg viewBox="0 0 900 284" role="img" aria-label="用途別用戶數，口徑與時間點不同" font-family="Noto Sans TC, sans-serif">
+<line x1="250.0" y1="38" x2="250.0" y2="278" stroke="#e6e5e0"/>
+<text x="250.0" y="30" text-anchor="middle" font-size="12" fill="#77766f">0 百萬</text>
+<line x1="413.6" y1="38" x2="413.6" y2="278" stroke="#e6e5e0"/>
+<text x="413.6" y="30" text-anchor="middle" font-size="12" fill="#77766f">100 百萬</text>
+<line x1="577.3" y1="38" x2="577.3" y2="278" stroke="#e6e5e0"/>
+<text x="577.3" y="30" text-anchor="middle" font-size="12" fill="#77766f">200 百萬</text>
+<line x1="740.9" y1="38" x2="740.9" y2="278" stroke="#e6e5e0"/>
+<text x="740.9" y="30" text-anchor="middle" font-size="12" fill="#77766f">300 百萬</text>
+<text x="238" y="68" text-anchor="end" font-size="14" font-weight="600" fill="#141413">問健康相關問題</text>
+<text x="238" y="86" text-anchor="end" font-size="11.5" fill="#77766f">ChatGPT</text>
+<rect x="250" y="54" width="490.9" height="30" rx="5" fill="#d03b3a" opacity="0.85"/>
+<text x="748.9" y="74" font-size="13.5" font-weight="700" fill="#141413">300 百萬+｜每週</text>
+<text x="495.5" y="98" text-anchor="middle" font-size="11" fill="#77766f"></text>
+<text x="238" y="126" text-anchor="end" font-size="14" font-weight="600" fill="#141413">找理財相關協助</text>
+<text x="238" y="144" text-anchor="end" font-size="11.5" fill="#77766f">ChatGPT</text>
+<rect x="250" y="112" width="327.3" height="30" rx="5" fill="#eb6834" opacity="0.85" stroke="#8f3a12" stroke-width="1.5" stroke-dasharray="5 3"/>
+<text x="585.3" y="132" font-size="13.5" font-weight="700" fill="#141413">200 百萬+｜每月</text>
+<text x="413.6" y="156" text-anchor="middle" font-size="11" fill="#77766f"></text>
+<text x="238" y="184" text-anchor="end" font-size="14" font-weight="600" fill="#141413">理解數學與科學概念</text>
+<text x="238" y="202" text-anchor="end" font-size="11.5" fill="#77766f">ChatGPT</text>
+<rect x="250" y="170" width="229.1" height="30" rx="5" fill="#2a78d6" opacity="0.85"/>
+<text x="487.1" y="190" font-size="13.5" font-weight="700" fill="#141413">140 百萬+｜每週</text>
+<text x="364.5" y="214" text-anchor="middle" font-size="11" fill="#77766f"></text>
+<text x="238" y="242" text-anchor="end" font-size="14" font-weight="600" fill="#141413">美國：規劃／創立／經營事業</text>
+<text x="238" y="260" text-anchor="end" font-size="11.5" fill="#77766f">ChatGPT（美國）</text>
+<rect x="250" y="228" width="6.5" height="30" rx="5" fill="#1f8a4c" opacity="0.85"/>
+<text x="264.5" y="248" font-size="13.5" font-weight="700" fill="#141413">4 百萬+｜未註明週期</text>
+<text x="250.0" y="272" text-anchor="start" font-size="11" fill="#77766f"></text>
 </svg></div></figure>
     </div>
     <div>
       <h2>競品比較</h2>
-      <figure class="fig"><div class="svg-wrap sm"><svg viewBox="0 0 520 240" role="img" aria-label="主要 AI 助理用戶規模" font-family="Noto Sans TC, sans-serif">
-<text x="108" y="34" text-anchor="end" font-size="15" font-weight="700" fill="#141413">ChatGPT</text>
-<text x="108" y="53" text-anchor="end" font-size="12" fill="#77766f">每週・2026/10</text>
-<rect x="120" y="20" width="258.5" height="30" rx="6" fill="#eb6834" opacity="0.88"/>
-<text x="386.5" y="41" font-size="14.5" font-weight="800" fill="#141413">12 億</text>
-<text x="108" y="90" text-anchor="end" font-size="15" font-weight="700" fill="#141413">Gemini App</text>
-<text x="108" y="109" text-anchor="end" font-size="12" fill="#77766f">每月・2026/10</text>
-<rect x="120" y="76" width="215.4" height="30" rx="6" fill="#2a78d6" opacity="0.88"/>
-<text x="343.4" y="97" font-size="14.5" font-weight="800" fill="#141413">10 億</text>
-<text x="108" y="146" text-anchor="end" font-size="15" font-weight="700" fill="#141413">Meta AI</text>
-<text x="108" y="165" text-anchor="end" font-size="12" fill="#77766f">每月・2025/05</text>
-<rect x="120" y="132" width="215.4" height="30" rx="6" fill="#2a78d6" opacity="0.88"/>
-<text x="343.4" y="153" font-size="14.5" font-weight="800" fill="#141413">10 億</text>
-<text x="108" y="202" text-anchor="end" font-size="15" font-weight="700" fill="#141413">Grok</text>
-<text x="108" y="221" text-anchor="end" font-size="12" fill="#77766f">每月・2026/03</text>
-<rect x="120" y="188" width="25.2" height="30" rx="6" fill="#7a6fd6" opacity="0.88"/>
-<text x="153.2" y="209" font-size="14.5" font-weight="800" fill="#141413">1.17 億</text>
+      <figure class="fig"><div class="svg-wrap"><svg viewBox="0 0 900 240" role="img" aria-label="主要 AI 助理用戶規模，口徑不同" font-family="Noto Sans TC, sans-serif">
+<text x="218" y="40" text-anchor="end" font-size="14" font-weight="600" fill="#141413">ChatGPT（OpenAI）</text>
+<text x="218" y="58" text-anchor="end" font-size="11.5" fill="#77766f">公司自述・2026-10</text>
+<rect x="230" y="26" width="443.1" height="28" rx="5" fill="#eb6834" opacity="0.88"/>
+<text x="681.1" y="45" font-size="13.5" font-weight="700" fill="#141413">12.00 億｜每週</text>
+<text x="218" y="94" text-anchor="end" font-size="14" font-weight="600" fill="#141413">Gemini App（Google）</text>
+<text x="218" y="112" text-anchor="end" font-size="11.5" fill="#77766f">公司自述・2026-10-28</text>
+<rect x="230" y="80" width="369.2" height="28" rx="5" fill="#2a78d6" opacity="0.88"/>
+<text x="607.2" y="99" font-size="13.5" font-weight="700" fill="#141413">10.00 億｜每月</text>
+<text x="218" y="148" text-anchor="end" font-size="14" font-weight="600" fill="#141413">Meta AI（Meta）</text>
+<text x="218" y="166" text-anchor="end" font-size="11.5" fill="#77766f">公司自述・2025-05（舊）</text>
+<rect x="230" y="134" width="369.2" height="28" rx="5" fill="#2a78d6" opacity="0.88"/>
+<text x="607.2" y="153" font-size="13.5" font-weight="700" fill="#141413">10.00 億｜每月</text>
+<text x="218" y="202" text-anchor="end" font-size="14" font-weight="600" fill="#141413">Grok（xAI／SpaceX）</text>
+<text x="218" y="220" text-anchor="end" font-size="11.5" fill="#77766f">IPO 申報・2026-03-31</text>
+<rect x="230" y="188" width="43.2" height="28" rx="5" fill="#7a6fd6" opacity="0.88"/>
+<text x="281.2" y="207" font-size="13.5" font-weight="700" fill="#141413">1.17 億｜每月</text>
 </svg></div></figure>
     </div>
   </div>
 </section>
 
 <section class="block">
-  <h2>重點</h2>
-  <ul class="take">
-    <li>OpenAI 每週用戶三年從 1 億成長到 12 億。</li>
-    <li>用戶以美國以外為主，印度是最大市場。</li>
-    <li>付費訂閱超過 1 億。</li>
-  </ul>
+  <h2>免費與付費</h2>
+  <figure class="fig"><div class="svg-wrap"><svg viewBox="0 0 900 250" role="img" aria-label="免費與付費比例示意" font-family="Noto Sans TC, sans-serif">
+<text x="216" y="50" text-anchor="end" font-size="14" font-weight="700" fill="#141413">週活用戶（2026-09）</text>
+<rect x="230" y="20" width="558.0" height="46" rx="6" fill="#c9dcf5"/>
+<rect x="788.0" y="20" width="62.0" height="46" rx="6" fill="#eb6834"/>
+<text x="244" y="49" font-size="14" font-weight="700" fill="#184f95">免費 90% 以上</text>
+<text x="850" y="86" text-anchor="end" font-size="12.5" fill="#8f3a12">付費 ≤ 10%</text>
+<text x="216" y="160" text-anchor="end" font-size="14" font-weight="700" fill="#141413">付費訂閱（2026-12）</text>
+<rect x="230" y="130" width="568.4" height="46" rx="6" fill="#c9dcf5"/>
+<rect x="798.4" y="130" width="51.6" height="46" rx="6" fill="#eb6834"/>
+<text x="244" y="159" font-size="14" font-weight="700" fill="#184f95">免費 約 91.7%</text>
+<text x="850" y="196" text-anchor="end" font-size="12.5" fill="#8f3a12">約 8.3%</text>
+</svg></div></figure>
 </section>
 
 <section class="block">
@@ -348,6 +420,7 @@
     <li><a href="https://www.theverge.com/2024/12/4/24313097/chatgpt-300-million-weekly-users">The Verge：3 億週活</a>（2024-12-04）</li>
     <li><a href="https://www.cnbc.com/2025/02/20/openai-tops-400-million-users-despite-deepseeks-emergence.html">CNBC：4 億週活</a>（2025-02-20）</li>
     <li><a href="https://techcrunch.com/2025/08/04/openai-says-chatgpt-is-on-track-to-reach-700m-weekly-users/">TechCrunch：5 億週活</a>（2025-08-04）</li>
+    <li><a href="https://factsfigs.com/projects/ai-tools/how-many-weekly-users-does-chatgpt-have">FactsFigs：OpenAI 歷次週活整理（7 億）</a>（2026-12-10）</li>
     <li><a href="https://techcrunch.com/2025/10/06/sam-altman-says-chatgpt-has-hit-800m-weekly-active-users/">TechCrunch：8 億週活</a>（2025-10-06）</li>
     <li><a href="https://www.theverge.com/ai-artificial-intelligence/978113/chatgpt-gemini-1-billion-users">The Verge：ChatGPT 每週 10 億</a>（2026-08-11）</li>
     <li><a href="https://blog.google/company-news/inside-google/message-ceo/alphabet-earnings-q3-2026/">Alphabet：Gemini App 10 億用戶</a>（2026-10-28）</li>
